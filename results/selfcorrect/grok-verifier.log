@@ -1,0 +1,132 @@
+Amplification study: generated (N=120, seed=7), up to 3 turns, providers: grok
+
+[PASS ] grok     gen-mlp-0              turns=1
+[PASS ] grok     gen-ae-1               turns=1
+[FIXED] grok     gen-cnn-2              turns=2
+[PASS ] grok     gen-txf-3              turns=1
+[PASS ] grok     gen-gqa-4              turns=1
+[PASS ] grok     gen-fix-5              turns=1
+[PASS ] grok     gen-trim-6             turns=1
+[PASS ] grok     gen-norm-7             turns=1
+[FIXED] grok     gen-tower-8            turns=3
+[PASS ] grok     gen-grow-9             turns=1
+[PASS ] grok     gen-mlp-10             turns=1
+[FIXED] grok     gen-ae-11              turns=2
+[PASS ] grok     gen-cnn-12             turns=1
+[FIXED] grok     gen-txf-13             turns=2
+[FIXED] grok     gen-gqa-14             turns=2
+[PASS ] grok     gen-fix-15             turns=1
+[PASS ] grok     gen-trim-16            turns=1
+[PASS ] grok     gen-norm-17            turns=1
+[FIXED] grok     gen-tower-18           turns=3
+[PASS ] grok     gen-grow-19            turns=1
+[PASS ] grok     gen-mlp-20             turns=1
+[PASS ] grok     gen-ae-21              turns=1
+[FIXED] grok     gen-cnn-22             turns=2
+[PASS ] grok     gen-txf-23             turns=1
+[FIXED] grok     gen-gqa-24             turns=2
+[PASS ] grok     gen-fix-25             turns=1
+[PASS ] grok     gen-trim-26            turns=1
+[PASS ] grok     gen-norm-27            turns=1
+[FAIL ] grok     gen-tower-28           turns=3 (shape-mismatch,low-score)
+[PASS ] grok     gen-grow-29            turns=1
+[PASS ] grok     gen-mlp-30             turns=1
+[PASS ] grok     gen-ae-31              turns=1
+[PASS ] grok     gen-cnn-32             turns=1
+[FIXED] grok     gen-txf-33             turns=2
+[PASS ] grok     gen-gqa-34             turns=1
+[PASS ] grok     gen-fix-35             turns=1
+[PASS ] grok     gen-trim-36            turns=1
+[PASS ] grok     gen-norm-37            turns=1
+[FAIL ] grok     gen-tower-38           turns=3 (shape-mismatch,low-score)
+[PASS ] grok     gen-grow-39            turns=1
+[PASS ] grok     gen-mlp-40             turns=1
+[PASS ] grok     gen-ae-41              turns=1
+[FIXED] grok     gen-cnn-42             turns=3
+[FIXED] grok     gen-txf-43             turns=2
+[PASS ] grok     gen-gqa-44             turns=1
+[PASS ] grok     gen-fix-45             turns=1
+[PASS ] grok     gen-trim-46            turns=1
+[PASS ] grok     gen-norm-47            turns=1
+[FIXED] grok     gen-tower-48           turns=3
+[PASS ] grok     gen-grow-49            turns=1
+[PASS ] grok     gen-mlp-50             turns=1
+[PASS ] grok     gen-ae-51              turns=1
+[PASS ] grok     gen-cnn-52             turns=1
+[FIXED] grok     gen-txf-53             turns=2
+[PASS ] grok     gen-gqa-54             turns=1
+[PASS ] grok     gen-fix-55             turns=1
+[PASS ] grok     gen-trim-56            turns=1
+[PASS ] grok     gen-norm-57            turns=1
+[FAIL ] grok     gen-tower-58           turns=3 (shape-mismatch,low-score)
+[PASS ] grok     gen-grow-59            turns=1
+[PASS ] grok     gen-mlp-60             turns=1
+[PASS ] grok     gen-ae-61              turns=1
+[PASS ] grok     gen-cnn-62             turns=1
+[PASS ] grok     gen-txf-63             turns=1
+[PASS ] grok     gen-gqa-64             turns=1
+[PASS ] grok     gen-fix-65             turns=1
+[PASS ] grok     gen-trim-66            turns=1
+[PASS ] grok     gen-norm-67            turns=1
+[FIXED] grok     gen-tower-68           turns=3
+[PASS ] grok     gen-grow-69            turns=1
+[PASS ] grok     gen-mlp-70             turns=1
+[FAIL ] grok     gen-ae-71              turns=3 (other,low-score)
+[FIXED] grok     gen-cnn-72             turns=2
+[FIXED] grok     gen-txf-73             turns=2
+[FIXED] grok     gen-gqa-74             turns=2
+[PASS ] grok     gen-fix-75             turns=1
+[PASS ] grok     gen-trim-76            turns=1
+[PASS ] grok     gen-norm-77            turns=1
+[FIXED] grok     gen-tower-78           turns=3
+[PASS ] grok     gen-grow-79            turns=1
+[PASS ] grok     gen-mlp-80             turns=1
+[PASS ] grok     gen-ae-81              turns=1
+[PASS ] grok     gen-cnn-82             turns=1
+[FIXED] grok     gen-txf-83             turns=2
+[FIXED] grok     gen-gqa-84             turns=2
+[PASS ] grok     gen-fix-85             turns=1
+[PASS ] grok     gen-trim-86            turns=1
+[PASS ] grok     gen-norm-87            turns=1
+[FAIL ] grok     gen-tower-88           turns=3 (shape-mismatch,low-score)
+[PASS ] grok     gen-grow-89            turns=1
+[PASS ] grok     gen-mlp-90             turns=1
+[PASS ] grok     gen-ae-91              turns=1
+[FIXED] grok     gen-cnn-92             turns=2
+[PASS ] grok     gen-txf-93             turns=1
+[FIXED] grok     gen-gqa-94             turns=2
+[PASS ] grok     gen-fix-95             turns=1
+[FIXED] grok     gen-trim-96            turns=2
+[PASS ] grok     gen-norm-97            turns=1
+[FAIL ] grok     gen-tower-98           turns=3 (shape-mismatch,low-score)
+[PASS ] grok     gen-grow-99            turns=1
+[PASS ] grok     gen-mlp-100            turns=1
+[PASS ] grok     gen-ae-101             turns=1
+[PASS ] grok     gen-cnn-102            turns=1
+[FIXED] grok     gen-txf-103            turns=2
+[PASS ] grok     gen-gqa-104            turns=1
+[PASS ] grok     gen-fix-105            turns=1
+[PASS ] grok     gen-trim-106           turns=1
+[PASS ] grok     gen-norm-107           turns=1
+[FAIL ] grok     gen-tower-108          turns=3 (shape-mismatch,low-score)
+[PASS ] grok     gen-grow-109           turns=1
+[PASS ] grok     gen-mlp-110            turns=1
+[PASS ] grok     gen-ae-111             turns=1
+[PASS ] grok     gen-cnn-112            turns=1
+[FIXED] grok     gen-txf-113            turns=2
+[FIXED] grok     gen-gqa-114            turns=2
+[PASS ] grok     gen-fix-115            turns=1
+[PASS ] grok     gen-trim-116           turns=1
+[PASS ] grok     gen-norm-117           turns=1
+[FIXED] grok     gen-tower-118          turns=3
+[PASS ] grok     gen-grow-119           turns=1
+
+== Verifier-in-the-loop lift ==
+| Model | single-shot | with verifier feedback | lift |
+| --- | --- | --- | --- |
+| grok-4 | 72% | 94% | +23 pts |
+
+Same tasks, same model, same prompt; the only variable is the
+deterministic verifier feeding its failure messages back.
+
+Wrote results/selfcorrect/grok-verifier.json

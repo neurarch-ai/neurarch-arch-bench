@@ -1,0 +1,624 @@
+{
+  "split": {
+    "kind": "generated",
+    "count": 120,
+    "seed": 7
+  },
+  "turns": 3,
+  "feedback": "failed-only",
+  "generatedAt": "2026-12-02T08:49:13.869Z",
+  "results": [
+    {
+      "provider": "claude",
+      "model": "claude-sonnet-4-6",
+      "n": 120,
+      "singleShot": 0,
+      "withVerifier": 0,
+      "liftPoints": 0,
+      "errors": 120,
+      "rescuedBy": {}
+    }
+  ],
+  "rows": [
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-0",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-1",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-2",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-3",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-4",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-5",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-6",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-7",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-8",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-9",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-10",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-11",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-12",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-13",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-14",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-15",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-16",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-17",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-18",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-19",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-20",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-21",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-22",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-23",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-24",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-25",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-26",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-27",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-28",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-29",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-30",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-31",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-32",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-33",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-34",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-35",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-36",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-37",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-38",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-39",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-40",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-41",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-42",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-43",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-44",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-45",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-46",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-47",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-48",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-49",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-50",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-51",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-52",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-53",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-54",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-55",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-56",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-57",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-58",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-59",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-60",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-61",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-62",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-63",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-64",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-65",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-66",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-67",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-68",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-69",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-70",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-71",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-72",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-73",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-74",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-75",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-76",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-77",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-78",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-79",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-80",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-81",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-82",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-83",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-84",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-85",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-86",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-87",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-88",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-89",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-90",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-91",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-92",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-93",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-94",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-95",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-96",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-97",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-98",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-99",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-100",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-101",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-102",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-103",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-104",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-105",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-106",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-107",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-108",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-109",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-110",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-111",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-112",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-113",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-114",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-115",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-116",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-117",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-118",
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-119",
+      "error": "TypeError: fetch failed"
+    }
+  ]
+}

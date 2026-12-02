@@ -1,0 +1,132 @@
+Amplification study: generated (N=120, seed=7), up to 3 turns, providers: grok
+
+[PASS ] grok     gen-mlp-0              turns=1
+[PASS ] grok     gen-ae-1               turns=1
+[PASS ] grok     gen-cnn-2              turns=1
+[FIXED] grok     gen-txf-3              turns=2
+[PASS ] grok     gen-gqa-4              turns=1
+[PASS ] grok     gen-fix-5              turns=1
+[PASS ] grok     gen-trim-6             turns=1
+[PASS ] grok     gen-norm-7             turns=1
+[FAIL ] grok     gen-tower-8            turns=3 (shape-mismatch,low-score)
+[PASS ] grok     gen-grow-9             turns=1
+[PASS ] grok     gen-mlp-10             turns=1
+[PASS ] grok     gen-ae-11              turns=1
+[FIXED] grok     gen-cnn-12             turns=3
+[ERR  ] grok     gen-txf-13             fetch failed
+[ERR  ] grok     gen-gqa-14             fetch failed
+[ERR  ] grok     gen-fix-15             fetch failed
+[ERR  ] grok     gen-trim-16            fetch failed
+[ERR  ] grok     gen-norm-17            fetch failed
+[ERR  ] grok     gen-tower-18           fetch failed
+[ERR  ] grok     gen-grow-19            fetch failed
+[ERR  ] grok     gen-mlp-20             fetch failed
+[ERR  ] grok     gen-ae-21              fetch failed
+[ERR  ] grok     gen-cnn-22             fetch failed
+[ERR  ] grok     gen-txf-23             fetch failed
+[ERR  ] grok     gen-gqa-24             fetch failed
+[ERR  ] grok     gen-fix-25             fetch failed
+[ERR  ] grok     gen-trim-26            fetch failed
+[ERR  ] grok     gen-norm-27            fetch failed
+[ERR  ] grok     gen-tower-28           fetch failed
+[ERR  ] grok     gen-grow-29            fetch failed
+[ERR  ] grok     gen-mlp-30             fetch failed
+[ERR  ] grok     gen-ae-31              fetch failed
+[ERR  ] grok     gen-cnn-32             fetch failed
+[ERR  ] grok     gen-txf-33             fetch failed
+[ERR  ] grok     gen-gqa-34             fetch failed
+[ERR  ] grok     gen-fix-35             fetch failed
+[ERR  ] grok     gen-trim-36            fetch failed
+[ERR  ] grok     gen-norm-37            fetch failed
+[ERR  ] grok     gen-tower-38           fetch failed
+[ERR  ] grok     gen-grow-39            fetch failed
+[ERR  ] grok     gen-mlp-40             fetch failed
+[ERR  ] grok     gen-ae-41              fetch failed
+[ERR  ] grok     gen-cnn-42             fetch failed
+[ERR  ] grok     gen-txf-43             fetch failed
+[ERR  ] grok     gen-gqa-44             fetch failed
+[ERR  ] grok     gen-fix-45             fetch failed
+[ERR  ] grok     gen-trim-46            fetch failed
+[ERR  ] grok     gen-norm-47            fetch failed
+[ERR  ] grok     gen-tower-48           fetch failed
+[ERR  ] grok     gen-grow-49            fetch failed
+[ERR  ] grok     gen-mlp-50             fetch failed
+[ERR  ] grok     gen-ae-51              fetch failed
+[ERR  ] grok     gen-cnn-52             fetch failed
+[ERR  ] grok     gen-txf-53             fetch failed
+[ERR  ] grok     gen-gqa-54             fetch failed
+[ERR  ] grok     gen-fix-55             fetch failed
+[ERR  ] grok     gen-trim-56            fetch failed
+[ERR  ] grok     gen-norm-57            fetch failed
+[ERR  ] grok     gen-tower-58           fetch failed
+[ERR  ] grok     gen-grow-59            fetch failed
+[ERR  ] grok     gen-mlp-60             fetch failed
+[ERR  ] grok     gen-ae-61              fetch failed
+[ERR  ] grok     gen-cnn-62             fetch failed
+[ERR  ] grok     gen-txf-63             fetch failed
+[ERR  ] grok     gen-gqa-64             fetch failed
+[ERR  ] grok     gen-fix-65             fetch failed
+[ERR  ] grok     gen-trim-66            fetch failed
+[ERR  ] grok     gen-norm-67            fetch failed
+[ERR  ] grok     gen-tower-68           fetch failed
+[ERR  ] grok     gen-grow-69            fetch failed
+[ERR  ] grok     gen-mlp-70             fetch failed
+[ERR  ] grok     gen-ae-71              fetch failed
+[ERR  ] grok     gen-cnn-72             fetch failed
+[ERR  ] grok     gen-txf-73             fetch failed
+[ERR  ] grok     gen-gqa-74             fetch failed
+[ERR  ] grok     gen-fix-75             fetch failed
+[ERR  ] grok     gen-trim-76            fetch failed
+[ERR  ] grok     gen-norm-77            fetch failed
+[ERR  ] grok     gen-tower-78           fetch failed
+[ERR  ] grok     gen-grow-79            fetch failed
+[ERR  ] grok     gen-mlp-80             fetch failed
+[ERR  ] grok     gen-ae-81              fetch failed
+[ERR  ] grok     gen-cnn-82             fetch failed
+[ERR  ] grok     gen-txf-83             fetch failed
+[ERR  ] grok     gen-gqa-84             fetch failed
+[ERR  ] grok     gen-fix-85             fetch failed
+[ERR  ] grok     gen-trim-86            fetch failed
+[ERR  ] grok     gen-norm-87            fetch failed
+[ERR  ] grok     gen-tower-88           fetch failed
+[ERR  ] grok     gen-grow-89            fetch failed
+[ERR  ] grok     gen-mlp-90             fetch failed
+[ERR  ] grok     gen-ae-91              fetch failed
+[ERR  ] grok     gen-cnn-92             fetch failed
+[ERR  ] grok     gen-txf-93             fetch failed
+[ERR  ] grok     gen-gqa-94             fetch failed
+[ERR  ] grok     gen-fix-95             fetch failed
+[ERR  ] grok     gen-trim-96            fetch failed
+[ERR  ] grok     gen-norm-97            fetch failed
+[ERR  ] grok     gen-tower-98           fetch failed
+[ERR  ] grok     gen-grow-99            fetch failed
+[ERR  ] grok     gen-mlp-100            fetch failed
+[ERR  ] grok     gen-ae-101             fetch failed
+[ERR  ] grok     gen-cnn-102            fetch failed
+[ERR  ] grok     gen-txf-103            fetch failed
+[ERR  ] grok     gen-gqa-104            fetch failed
+[ERR  ] grok     gen-fix-105            fetch failed
+[ERR  ] grok     gen-trim-106           fetch failed
+[ERR  ] grok     gen-norm-107           fetch failed
+[ERR  ] grok     gen-tower-108          fetch failed
+[ERR  ] grok     gen-grow-109           fetch failed
+[ERR  ] grok     gen-mlp-110            fetch failed
+[ERR  ] grok     gen-ae-111             fetch failed
+[ERR  ] grok     gen-cnn-112            fetch failed
+[ERR  ] grok     gen-txf-113            fetch failed
+[ERR  ] grok     gen-gqa-114            fetch failed
+[ERR  ] grok     gen-fix-115            fetch failed
+[ERR  ] grok     gen-trim-116           fetch failed
+[ERR  ] grok     gen-norm-117           fetch failed
+[ERR  ] grok     gen-tower-118          fetch failed
+[ERR  ] grok     gen-grow-119           fetch failed
+
+== Verifier-in-the-loop lift ==
+| Model | single-shot | with verifier feedback | lift |
+| --- | --- | --- | --- |
+| grok-4 | 8% | 10% | +2 pts |
+
+Same tasks, same model, same prompt; the only variable is the
+deterministic verifier feeding its failure messages back.
+
+Wrote results/selfcorrect/grok-verifier.json

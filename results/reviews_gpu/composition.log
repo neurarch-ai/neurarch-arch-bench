@@ -1,0 +1,1290 @@
+✓ Initialized. View run at 
+https://modal.com/apps/neurarch-ai/main/ap-S5iI7LXInVVoVxYPAV22ks
+Building image im-E1TtuateKRhmXdfnqddF6u
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install accelerate==1.3.0 datasets==3.2.0 'numpy<2' peft==0.14.0 transformers==4.51.3 trl==0.14.0
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting accelerate==1.3.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/accelerate/accelerate-1.3.0-py3-none-any.whl.metadata (19 kB)
+Collecting datasets==3.2.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/datasets/datasets-3.2.0-py3-none-any.whl.metadata (20 kB)
+Collecting numpy<2
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting peft==0.14.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/peft/peft-0.14.0-py3-none-any.whl.metadata (13 kB)
+Collecting transformers==4.51.3
+  Downloading http://pypi-mirror.modal.local:5555/simple/transformers/transformers-4.51.3-py3-none-any.whl.metadata (38 kB)
+Collecting trl==0.14.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/trl/trl-0.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting packaging>=20.0 (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting psutil (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/psutil/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting pyyaml (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.11/site-packages (from accelerate==1.3.0) (2.5.1+cu124)
+Collecting huggingface-hub>=0.21.0 (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.5.0-py3-none-any.whl.metadata (16 kB)
+Collecting safetensors>=0.4.3 (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/safetensors/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Requirement already satisfied: filelock in /usr/local/lib/python3.11/site-packages (from datasets==3.2.0) (3.32.3)
+Collecting pyarrow>=15.0.0 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting dill<0.3.9,>=0.3.0 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/dill/dill-0.3.8-py3-none-any.whl.metadata (10 kB)
+Collecting pandas (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting requests>=2.32.2 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm>=4.66.3 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting xxhash (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/xxhash/xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess<0.70.17 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/multiprocess/multiprocess-0.70.16-py311-none-any.whl.metadata (7.2 kB)
+Collecting fsspec<=2024.9.0,>=2023.1.0 (from fsspec[http]<=2024.9.0,>=2023.1.0->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2024.9.0-py3-none-any.whl.metadata (11 kB)
+Collecting aiohttp (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/aiohttp/aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting huggingface-hub>=0.21.0 (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting regex!=2019.12.17 (from transformers==4.51.3)
+  Downloading http://pypi-mirror.modal.local:5555/simple/regex/regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting tokenizers<0.22,>=0.21 (from transformers==4.51.3)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tokenizers/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting rich (from trl==0.14.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/rich/rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub>=0.21.0->accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.11/site-packages (from huggingface-hub>=0.21.0->accelerate==1.3.0) (4.16.0)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/aiohappyeyeballs/aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/aiosignal/aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/attrs/attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/frozenlist/frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/multidict/multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/propcache/propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/yarl/yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.32.2->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.32.2->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests>=2.32.2->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: networkx in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.3.1.170)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: triton==3.1.0 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (3.1.0)
+Requirement already satisfied: sympy==1.13.1 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.11/site-packages (from sympy==1.13.1->torch>=2.0.0->accelerate==1.3.0) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.11/site-packages (from jinja2->torch>=2.0.0->accelerate==1.3.0) (3.0.3)
+INFO: pip is looking at multiple versions of pandas to determine which version is compatible with other requirements. This could take a while.
+Collecting pandas (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.1.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting python-dateutil>=2.8.2 (from pandas->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/python-dateutil/python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->pandas->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tzdata/tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->trl==0.14.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/markdown-it-py/markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->trl==0.14.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pygments/pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->trl==0.14.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/mdurl/mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/accelerate/accelerate-1.3.0-py3-none-any.whl (336 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/datasets/datasets-3.2.0-py3-none-any.whl (480 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/peft/peft-0.14.0-py3-none-any.whl (374 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/transformers/transformers-4.51.3-py3-none-any.whl (10.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 386.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/trl/trl-0.14.0-py3-none-any.whl (313 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 419.9 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/dill/dill-0.3.8-py3-none-any.whl (116 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2024.9.0-py3-none-any.whl (179 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 684.8 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 404.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/multiprocess/multiprocess-0.70.16-py311-none-any.whl (143 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tokenizers/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 466.1 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/aiohttp/aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 426.1 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/multidict/multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/yarl/yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/aiohappyeyeballs/aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/aiosignal/aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/attrs/attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/frozenlist/frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.20-py3-none-any.whl (69 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl (140 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/propcache/propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 322.7 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 392.1 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/regex/regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (813 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 813.5/813.5 kB 313.4 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/safetensors/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.1/11.1 MB 293.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/python-dateutil/python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/psutil/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/rich/rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pygments/pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 311.0 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/markdown-it-py/markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/mdurl/mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tzdata/tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/xxhash/xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+Installing collected packages: xxhash, urllib3, tzdata, tqdm, safetensors, regex, pyyaml, pygments, pyarrow, psutil, propcache, packaging, numpy, multidict, mdurl, idna, hf-xet, fsspec, frozenlist, dill, charset_normalizer, certifi, attrs, aiohappyeyeballs, yarl, requests, python-dateutil, multiprocess, markdown-it-py, aiosignal, rich, pandas, huggingface-hub, aiohttp, tokenizers, accelerate, transformers, datasets, trl, peft
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.7.0
+    Uninstalling fsspec-2026.7.0:
+      Successfully uninstalled fsspec-2026.7.0
+
+Successfully installed accelerate-1.3.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 datasets-3.2.0 dill-0.3.8 frozenlist-1.8.0 fsspec-2024.9.0 hf-xet-1.8.0 huggingface-hub-0.36.2 idna-3.20 markdown-it-py-4.3.0 mdurl-0.1.2 multidict-7.2.1 multiprocess-0.70.16 numpy-1.26.4 packaging-26.4 pandas-3.0.6 peft-0.14.0 propcache-0.5.4 psutil-7.2.2 pyarrow-26.0.1 pygments-2.21.0 python-dateutil-4.0.0 pyyaml-6.0.4 regex-2026.11.30 requests-2.34.2 rich-15.0.0 safetensors-0.8.0 tokenizers-0.21.4 tqdm-4.70.1 transformers-4.51.3 trl-0.14.0 tzdata-2026.6 urllib3-2.8.0 xxhash-4.1.0 yarl-1.25.1
+
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 2.94s
+
+Built image im-E1TtuateKRhmXdfnqddF6u in 27.21s
+
+
+Building image im-f1YIHOkmxvBQ0XXFZcsQxJ
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/hf
+
+=> Step 2: ENV TOKENIZERS_PARALLELISM=false
+Saving image...
+Image saved, took 560.79ms
+
+Built image im-f1YIHOkmxvBQ0XXFZcsQxJ in 1.79s
+
+
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/xingao/Projects/ab-wt-faketensor/training/modal_reviews.py
+├── 🔨 Created mount /Users/xingao/Projects/ab-wt-faketensor
+├── 🔨 Created function evaluate.
+├── 🔨 Created function evaluate_new.
+└── 🔨 Created function sft_new.
+[run] python -u training/train_grpo.py --eval-only --model Qwen/Qwen2.5-1.5B-Instruct --env-url http://127.0.0.1:8737 --seed 999 --count 256 --split composition --max-completion 384 --dump /runs/reviews/dumps/comp-untrained-1.5b.jsonl
+[run] python -u training/train_grpo.py --eval-only --model /runs/ood/sft/checkpoint-final --env-url http://127.0.0.1:8737 --seed 999 --count 256 --split composition --max-completion 384 --dump /runs/reviews/dumps/comp-sft6-1.5b.jsonl
+[run] python -u training/train_grpo.py --eval-only --model /runs/qwen1.5b-v3/sft/checkpoint-final --env-url http://127.0.0.1:8737 --seed 999 --count 256 --split composition --max-completion 384 --dump /runs/reviews/dumps/comp-sft10-1.5b.jsonl
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[FAIL] gen-ctrim-ae-0 score=53 reward=0.27  (params 2922290 > budget 730572)
+[FAIL] gen-cgrow-cnn-1 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 2 but upstream emits 3; score 15 < min 50)
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[FAIL] gen-ctrim-ae-0 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[PARSE-FAIL] gen-cband-cnn-2
+[FAIL] gen-ctrim-ae-0 score=58 reward=0.29  (params 1030050 > budget 730572)
+[FAIL] gen-cgrow-cnn-1 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 2 but upstream emits 100; score 5 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-1
+[PARSE-FAIL] gen-cband-ae-3
+[FAIL] gen-ctrim-ae-4 score=10 reward=0.05  (structural blocker: enc1: linear declares input width 147 but upstream emits 569; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-5
+[FAIL] gen-cband-cnn-2 score=84 reward=0.42  (params 6206 < required minimum 35000)
+[FAIL] gen-cband-cnn-2 score=84 reward=0.42  (params 31338 < required minimum 35000)
+[PARSE-FAIL] gen-cband-cnn-6
+[FAIL] gen-cband-ae-3 score=15 reward=0.07  (structural blocker: cycle through enc1, enc2, dec1, dec2, output; score 15 < min 50)
+[FAIL] gen-cband-ae-3 score=63 reward=0.32  (params 43560 < required minimum 457000)
+[PASS] gen-ctrim-ae-4 score=63 reward=1.31
+[PASS] gen-ctrim-ae-4 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-ae-7
+[PARSE-FAIL] gen-cgrow-cnn-5
+[FAIL] gen-ctrim-ae-8 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 2176 but upstream emits 33; score 10 < min 50)
+[FAIL] gen-cgrow-cnn-9 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cgrow-cnn-5 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[FAIL] gen-cband-cnn-6 score=80 reward=0.40  (params 4759 < required minimum 106000)
+[PARSE-FAIL] gen-cband-cnn-10
+[FAIL] gen-cband-cnn-6 score=80 reward=0.40  (params 4759 < required minimum 106000)
+[FAIL] gen-cband-ae-7 score=63 reward=0.32  (params 14868 < required minimum 172000)
+[FAIL] gen-ctrim-ae-8 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2176 but upstream emits 940; score 10 < min 50)
+[PARSE-FAIL] gen-cband-ae-11
+[FAIL] gen-cband-ae-7 score=63 reward=0.32  (params 14868 < required minimum 172000)
+[PARSE-FAIL] gen-cgrow-cnn-9
+[FAIL] gen-ctrim-ae-12 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3862 but upstream emits 547; score 10 < min 50)
+[PASS] gen-ctrim-ae-8 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-9
+[FAIL] gen-cgrow-cnn-13 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cband-cnn-10 score=80 reward=0.40  (params 7623 < required minimum 40000)
+[FAIL] gen-cband-cnn-10 score=80 reward=0.40  (params 7434 < required minimum 40000)
+[PARSE-FAIL] gen-cband-cnn-14
+[FAIL] gen-cband-ae-11 score=63 reward=0.32  (params 45888 < required minimum 95000)
+[FAIL] gen-cband-ae-11 score=53 reward=0.27  (params 465572 > budget 177000)
+[PARSE-FAIL] gen-cband-ae-15
+[PASS] gen-ctrim-ae-12 score=63 reward=1.31
+[PASS] gen-ctrim-ae-12 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-16 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 547 but upstream emits 39; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-13
+[FAIL] gen-cgrow-cnn-17 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-13
+[PARSE-FAIL] gen-cband-cnn-18
+[FAIL] gen-cband-cnn-14 score=78 reward=0.39  (params 205710 > budget 85000)
+[PASS] gen-cband-cnn-14 score=88 reward=1.44
+[PARSE-FAIL] gen-cband-ae-19
+[FAIL] gen-ctrim-ae-20 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 256 but upstream emits 18; score 10 < min 50)
+[PASS] gen-cband-ae-15 score=63 reward=1.31
+[PASS] gen-cband-ae-15 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-21 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PASS] gen-ctrim-ae-16 score=63 reward=1.31
+[PASS] gen-ctrim-ae-16 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-17
+[PARSE-FAIL] gen-cgrow-cnn-17
+[PARSE-FAIL] gen-cband-cnn-22
+[FAIL] gen-cband-cnn-18 score=84 reward=0.42  (params 5751 < required minimum 136000)
+[PARSE-FAIL] gen-cband-ae-23
+[FAIL] gen-cband-cnn-18 score=84 reward=0.42  (params 34090 < required minimum 136000)
+[FAIL] gen-cband-ae-19 score=63 reward=0.32  (params 118332 < required minimum 158000)
+[FAIL] gen-ctrim-ae-24 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 512 but upstream emits 11; score 10 < min 50)
+[FAIL] gen-cgrow-cnn-25 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-ae-19 score=63 reward=0.32  (params 15732 < required minimum 158000)
+[FAIL] gen-ctrim-ae-20 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[PASS] gen-ctrim-ae-20 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-21
+[PARSE-FAIL] gen-cband-cnn-26
+[FAIL] gen-cgrow-cnn-21 score=80 reward=0.40  (params 30240 < required minimum 109000; used forbidden action "replace_model")
+[PARSE-FAIL] gen-cband-ae-27
+[FAIL] gen-cband-cnn-22 score=80 reward=0.40  (params 42010 < required minimum 107000)
+[FAIL] gen-cband-cnn-22 score=80 reward=0.40  (params 42010 < required minimum 107000)
+[PARSE-FAIL] gen-ctrim-ae-28
+[FAIL] gen-cgrow-cnn-29 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-ae-23 score=63 reward=0.32  (params 21712 < required minimum 152000)
+[FAIL] gen-cband-ae-23 score=63 reward=0.32  (params 21712 < required minimum 152000)
+[FAIL] gen-ctrim-ae-24 score=60 reward=0.30  (params 598372 > budget 472160)
+[FAIL] gen-ctrim-ae-24 score=62 reward=0.31  (params 516652 > budget 472160)
+[PARSE-FAIL] gen-cgrow-cnn-25
+[PARSE-FAIL] gen-cband-cnn-30
+[PARSE-FAIL] gen-cgrow-cnn-25
+[PARSE-FAIL] gen-cband-ae-31
+[FAIL] gen-cband-cnn-26 score=84 reward=0.42  (params 6453 < required minimum 148000)
+[PARSE-FAIL] gen-ctrim-ae-32
+[FAIL] gen-cband-cnn-26 score=84 reward=0.42  (params 6470 < required minimum 148000)
+[FAIL] gen-cgrow-cnn-33 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cband-ae-27 score=63 reward=0.32  (params 792234 < required minimum 1010000)
+[PASS] gen-ctrim-ae-28 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-29
+[FAIL] gen-cband-ae-27 score=63 reward=0.32  (params 792234 < required minimum 1010000)
+[PARSE-FAIL] gen-cband-cnn-34
+[FAIL] gen-ctrim-ae-28 score=53 reward=0.27  (params 1465460 > budget 759822)[FAIL] gen-cband-cnn-30 score=80 reward=0.40  (params 4653 < required minimum 33000)
+
+[PARSE-FAIL] gen-cband-ae-35
+[PARSE-FAIL] gen-cgrow-cnn-29
+[FAIL] gen-ctrim-ae-36 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 1024 but upstream emits 24; score 10 < min 50)
+[FAIL] gen-cband-ae-31 score=53 reward=0.27  (params 340032 > budget 81000)
+[FAIL] gen-cgrow-cnn-37 score=0 reward=0.00  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 0 < min 50)
+[FAIL] gen-cband-cnn-30 score=80 reward=0.40  (params 5069 < required minimum 33000)
+[FAIL] gen-ctrim-ae-32 score=15 reward=-0.03  (structural blocker: dec1: linear declares input width 59 but upstream emits 47; score 15 < min 50)
+[PARSE-FAIL] gen-cband-cnn-38
+[FAIL] gen-cband-ae-31 score=63 reward=0.32  (params 25088 < required minimum 43000)
+[PARSE-FAIL] gen-cgrow-cnn-33
+[PARSE-FAIL] gen-cband-ae-39
+[PASS] gen-ctrim-ae-32 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-33
+[FAIL] gen-ctrim-ae-40 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 2994 but upstream emits 36; score 10 < min 50)
+[FAIL] gen-cband-cnn-34 score=80 reward=0.40  (params 5643 < required minimum 90000)
+[FAIL] gen-cgrow-cnn-41 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 4 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cband-ae-35 score=63 reward=0.32  (params 77928 < required minimum 484000)
+[FAIL] gen-cband-cnn-34 score=80 reward=0.40  (params 527 < required minimum 90000)
+[PASS] gen-ctrim-ae-36 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-42
+[FAIL] gen-cband-ae-35 score=63 reward=0.32  (params 76400 < required minimum 484000)
+[PARSE-FAIL] gen-cband-ae-43
+[PASS] gen-ctrim-ae-36 score=63 reward=1.31[FAIL] gen-ctrim-ae-44 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 3429 but upstream emits 61; score 15 < min 50)
+
+[PARSE-FAIL] gen-cgrow-cnn-37
+[PARSE-FAIL] gen-cgrow-cnn-37
+[PARSE-FAIL] gen-cgrow-cnn-45
+[PARSE-FAIL] gen-cband-cnn-46
+[FAIL] gen-cband-cnn-38 score=15 reward=0.07  (structural blocker: act4: no incoming connection (orphaned); score 15 < min 50)
+[PARSE-FAIL] gen-cband-ae-47
+[FAIL] gen-cband-ae-39 score=63 reward=0.32  (params 119132 < required minimum 629000)
+[FAIL] gen-cband-cnn-38 score=79 reward=0.40  (params 188640 > budget 98000)
+[FAIL] gen-ctrim-ae-40 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2994 but upstream emits 72; score 10 < min 50)
+[FAIL] gen-ctrim-ae-48 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 1210 but upstream emits 53; score 10 < min 50)
+[FAIL] gen-cgrow-cnn-49 score=84 reward=0.42  (params 2112 < required minimum 191000)
+[PARSE-FAIL] gen-cgrow-cnn-41
+[FAIL] gen-cband-ae-39 score=62 reward=0.31  (params 1207752 > budget 1170000)
+[PASS] gen-ctrim-ae-40 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-50
+[PARSE-FAIL] gen-cgrow-cnn-41
+[FAIL] gen-cband-cnn-42 score=88 reward=0.44  (params 4770 < required minimum 82000)
+[PARSE-FAIL] gen-cband-ae-51
+[FAIL] gen-cband-ae-43 score=63 reward=0.32  (params 30820 < required minimum 120000)
+[FAIL] gen-ctrim-ae-52 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 689 but upstream emits 35; score 15 < min 50)
+[FAIL] gen-ctrim-ae-44 score=10 reward=-0.05  (structural blocker: enc2: linear declares input width 3429 but upstream emits 82; score 10 < min 50)
+[FAIL] gen-cgrow-cnn-53 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PASS] gen-cband-cnn-42 score=88 reward=1.44
+[PARSE-FAIL] gen-cband-cnn-54
+[PARSE-FAIL] gen-cgrow-cnn-45
+[FAIL] gen-cband-ae-43 score=63 reward=0.32  (params 30820 < required minimum 120000)
+[PARSE-FAIL] gen-cband-ae-55
+[PASS] gen-ctrim-ae-44 score=63 reward=1.31
+[FAIL] gen-cband-cnn-46 score=80 reward=0.40  (params 5502 < required minimum 169000)
+[FAIL] gen-ctrim-ae-56 score=53 reward=0.27  (params 2198340 > budget 549585)
+[FAIL] gen-cgrow-cnn-45 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 17; score 5 < min 50)
+[FAIL] gen-cgrow-cnn-57 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-ae-47 score=63 reward=0.32  (params 130732 < required minimum 564000)
+[PASS] gen-ctrim-ae-48 score=63 reward=1.31
+[FAIL] gen-cband-cnn-46 score=80 reward=0.40  (params 5502 < required minimum 169000)
+[PARSE-FAIL] gen-cband-cnn-58
+[FAIL] gen-cgrow-cnn-49 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[PARSE-FAIL] gen-cband-ae-59
+[FAIL] gen-cband-ae-47 score=63 reward=0.32  (params 118726 < required minimum 564000)
+[FAIL] gen-ctrim-ae-60 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 573 but upstream emits 38; score 15 < min 50)
+[PASS] gen-ctrim-ae-48 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-61 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cband-cnn-50 score=84 reward=0.42  (params 4104 < required minimum 251000)
+[PARSE-FAIL] gen-cgrow-cnn-49
+[FAIL] gen-cband-ae-51 score=63 reward=0.32  (params 86602 < required minimum 1065000)
+[PARSE-FAIL] gen-cband-cnn-62
+[PASS] gen-ctrim-ae-52 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-53
+[FAIL] gen-cband-cnn-50 score=84 reward=0.42  (params 7916 < required minimum 251000)
+[PARSE-FAIL] gen-cband-ae-63
+[FAIL] gen-ctrim-ae-64 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3646 but upstream emits 3000; score 10 < min 50)
+[FAIL] gen-cband-cnn-54 score=80 reward=0.40  (params 4838 < required minimum 156000)
+[FAIL] gen-cband-ae-51 score=63 reward=0.32  (params 86602 < required minimum 1065000)
+[FAIL] gen-cgrow-cnn-65 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PASS] gen-cband-ae-55 score=63 reward=1.31
+[PASS] gen-ctrim-ae-52 score=63 reward=1.31
+[FAIL] gen-cband-cnn-66 score=15 reward=0.07  (structural blocker: fc: linear declares input width 4096 but upstream emits 16; score 15 < min 50)
+[FAIL] gen-cgrow-cnn-53 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 74; score 10 < min 50)
+[FAIL] gen-ctrim-ae-56 score=10 reward=-0.05  (structural blocker: enc2: linear declares input width 4071 but upstream emits 98; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-57
+[PARSE-FAIL] gen-cband-ae-67
+[FAIL] gen-cband-cnn-54 score=80 reward=0.40  (params 4489 < required minimum 156000)
+[FAIL] gen-ctrim-ae-68 score=53 reward=0.27  (params 2195368 > budget 548842)
+[FAIL] gen-cband-cnn-58 score=88 reward=0.44  (params 23490 < required minimum 410000)
+[FAIL] gen-cgrow-cnn-69 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PASS] gen-cband-ae-55 score=63 reward=1.31
+[FAIL] gen-cband-ae-59 score=63 reward=0.32  (params 72672 < required minimum 639000)
+[PARSE-FAIL] gen-cband-cnn-70
+[PASS] gen-ctrim-ae-60 score=63 reward=1.31
+[PASS] gen-ctrim-ae-56 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-61
+[PARSE-FAIL] gen-cband-ae-71
+[FAIL] gen-ctrim-ae-72 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3581 but upstream emits 190; score 10 < min 50)
+[FAIL] gen-cgrow-cnn-73 score=80 reward=0.40  (params 2040 < required minimum 197000)
+[PARSE-FAIL] gen-cgrow-cnn-57
+[FAIL] gen-cband-cnn-62 score=88 reward=0.44  (params 61623 < required minimum 334000)
+[PARSE-FAIL] gen-cband-cnn-74
+[FAIL] gen-cband-ae-63 score=63 reward=0.32  (params 295812 < required minimum 789000)
+[PASS] gen-ctrim-ae-64 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-ae-75
+[PARSE-FAIL] gen-cgrow-cnn-65
+[FAIL] gen-cband-cnn-58 score=88 reward=0.44  (params 7363 < required minimum 410000)
+[FAIL] gen-ctrim-ae-76 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 1000 but upstream emits 11; score 15 < min 50)
+[FAIL] gen-cband-cnn-66 score=80 reward=0.40  (params 16965 < required minimum 113000)
+[FAIL] gen-cgrow-cnn-77 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PASS] gen-cband-ae-59 score=63 reward=1.31
+[FAIL] gen-cband-ae-67 score=63 reward=0.32  (params 919590 < required minimum 1080000)
+[PASS] gen-ctrim-ae-60 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-78
+[PARSE-FAIL] gen-cgrow-cnn-61
+[FAIL] gen-ctrim-ae-68 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[PARSE-FAIL] gen-cband-ae-79
+[PARSE-FAIL] gen-ctrim-ae-80
+[FAIL] gen-cgrow-cnn-81 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cgrow-cnn-69 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[FAIL] gen-cband-cnn-62 score=88 reward=0.44  (params 230526 < required minimum 334000)
+[PARSE-FAIL] gen-cband-cnn-82
+[FAIL] gen-cband-cnn-70 score=80 reward=0.40  (params 21726 < required minimum 27000)
+[FAIL] gen-cband-ae-63 score=63 reward=0.32  (params 295812 < required minimum 789000)
+[FAIL] gen-cband-ae-71 score=63 reward=0.32  (params 89544 < required minimum 333000)
+[PARSE-FAIL] gen-cband-ae-83
+[FAIL] gen-ctrim-ae-84 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 4083 but upstream emits 63; score 15 < min 50)
+[PASS] gen-ctrim-ae-64 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-72 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3581 but upstream emits 104; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-65
+[PARSE-FAIL] gen-cgrow-cnn-73
+[FAIL] gen-cgrow-cnn-85 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-cnn-66 score=80 reward=0.40  (params 24503 < required minimum 113000)
+[PARSE-FAIL] gen-cband-cnn-86
+[FAIL] gen-cband-cnn-74 score=84 reward=0.42  (params 5958 < required minimum 266000)
+[FAIL] gen-cband-ae-75 score=63 reward=0.32  (params 575120 < required minimum 1112000)
+[PARSE-FAIL] gen-cband-ae-87
+[FAIL] gen-cband-ae-67 score=63 reward=0.32  (params 919590 < required minimum 1080000)
+[PASS] gen-ctrim-ae-76 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-88 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3266 but upstream emits 1000; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-77
+[PASS] gen-ctrim-ae-68 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-89
+[PARSE-FAIL] gen-cgrow-cnn-69
+[FAIL] gen-cband-cnn-78 score=88 reward=0.44  (params 8694 < required minimum 57000)
+[PARSE-FAIL] gen-cband-cnn-90
+[FAIL] gen-cband-cnn-70 score=80 reward=0.40  (params 4810 < required minimum 27000)
+[FAIL] gen-cband-ae-91 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[FAIL] gen-cband-ae-79 score=63 reward=0.32  (params 159520 < required minimum 657000)
+[FAIL] gen-ctrim-ae-92 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 800 but upstream emits 43; score 10 < min 50)
+[FAIL] gen-ctrim-ae-80 score=10 reward=-0.05  (structural blocker: enc2: linear declares input width 3641 but upstream emits 76; score 10 < min 50)
+[FAIL] gen-cband-ae-71 score=63 reward=0.32  (params 87360 < required minimum 333000)
+[FAIL] gen-cgrow-cnn-93 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PASS] gen-ctrim-ae-72 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-73
+[PARSE-FAIL] gen-cband-cnn-94
+[PARSE-FAIL] gen-cgrow-cnn-81
+[FAIL] gen-cband-ae-95 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[PARSE-FAIL] gen-ctrim-ae-96
+[FAIL] gen-cband-cnn-74 score=84 reward=0.42  (params 6330 < required minimum 266000)
+[FAIL] gen-cband-cnn-82 score=84 reward=0.42  (params 1215 < required minimum 243000)
+[FAIL] gen-cgrow-cnn-97 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-ae-83 score=63 reward=0.32  (params 144900 < required minimum 785000)
+[FAIL] gen-cband-ae-75 score=63 reward=0.32  (params 72680 < required minimum 1112000)
+[PASS] gen-ctrim-ae-84 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-98
+[PARSE-FAIL] gen-cgrow-cnn-85
+[PASS] gen-ctrim-ae-76 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-77 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 3 but upstream emits 90; score 10 < min 50)
+[PARSE-FAIL] gen-cband-ae-99
+[FAIL] gen-cband-cnn-86 score=84 reward=0.42  (params 24570 < required minimum 122000)
+[FAIL] gen-ctrim-ae-100 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2908 but upstream emits 2500; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-101
+[PASS] gen-cband-ae-87 score=63 reward=1.31
+[PASS] gen-ctrim-ae-88 score=63 reward=1.31
+[FAIL] gen-cband-cnn-78 score=88 reward=0.44  (params 31584 < required minimum 57000)
+[PARSE-FAIL] gen-cband-cnn-102
+[FAIL] gen-cband-ae-79 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[FAIL] gen-cgrow-cnn-89 score=84 reward=0.42  (params 97230 < required minimum 159000; used forbidden action "replace_model")
+[PARSE-FAIL] gen-cband-ae-103
+[PASS] gen-ctrim-ae-80 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-104 score=53 reward=0.27  (params 2638196 > budget 659549)
+[PARSE-FAIL] gen-cgrow-cnn-81
+[FAIL] gen-cband-cnn-90 score=80 reward=0.40  (params 28011 < required minimum 131000)
+[FAIL] gen-cgrow-cnn-105 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PASS] gen-cband-ae-91 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-106
+[PASS] gen-ctrim-ae-92 score=63 reward=1.31
+[FAIL] gen-cband-cnn-82 score=84 reward=0.42  (params 51500 < required minimum 243000)
+[PARSE-FAIL] gen-cgrow-cnn-93
+[PARSE-FAIL] gen-cband-ae-107
+[FAIL] gen-cband-cnn-94 score=80 reward=0.40  (params 15930 < required minimum 93000)
+[FAIL] gen-cband-ae-83 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[FAIL] gen-ctrim-ae-108 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3176 but upstream emits 400; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-109
+[PASS] gen-ctrim-ae-84 score=63 reward=1.31
+[FAIL] gen-cband-ae-95 score=63 reward=0.32  (params 33864 < required minimum 83000)
+[PARSE-FAIL] gen-cgrow-cnn-85
+[PASS] gen-ctrim-ae-96 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-97
+[PARSE-FAIL] gen-cband-cnn-110
+[PASS] gen-cband-cnn-86 score=84 reward=1.42
+[PARSE-FAIL] gen-cband-ae-111
+[FAIL] gen-ctrim-ae-112 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2271 but upstream emits 192; score 10 < min 50)
+[FAIL] gen-cband-cnn-98 score=88 reward=0.44  (params 9360 < required minimum 166000)
+[FAIL] gen-cgrow-cnn-113 score=80 reward=0.40  (params 1665 < required minimum 172000)
+[FAIL] gen-cband-ae-87 score=63 reward=0.32  (params 58500 < required minimum 528000)
+[PASS] gen-cband-ae-99 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-114[PASS] gen-ctrim-ae-88 score=63 reward=1.31
+
+[FAIL] gen-cgrow-cnn-89 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 17; score 5 < min 50)
+[FAIL] gen-ctrim-ae-100 score=5 reward=0.03  (structural blocker: input does not reach output (disconnected); score 5 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-101
+[PARSE-FAIL] gen-cband-ae-115
+[FAIL] gen-ctrim-ae-116 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2806 but upstream emits 1403; score 10 < min 50)
+[FAIL] gen-cband-cnn-90 score=80 reward=0.40  (params 28011 < required minimum 131000)
+[FAIL] gen-cgrow-cnn-117 score=10 reward=0.05  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 10 < min 50)
+[FAIL] gen-cband-cnn-102 score=88 reward=0.44  (params 7416 < required minimum 358000)
+[PASS] gen-cband-ae-91 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-118
+[PASS] gen-cband-ae-103 score=63 reward=1.31
+[PASS] gen-ctrim-ae-92 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-93
+[PASS] gen-ctrim-ae-104 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-ae-119
+[PARSE-FAIL] gen-cgrow-cnn-105
+[FAIL] gen-ctrim-ae-120 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3558 but upstream emits 1716; score 10 < min 50)
+[FAIL] gen-cgrow-cnn-121 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 5 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cband-cnn-94 score=80 reward=0.40  (params 30630 < required minimum 93000)
+[FAIL] gen-cband-cnn-106 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[PARSE-FAIL] gen-cband-cnn-122
+[FAIL] gen-cband-ae-95 score=63 reward=0.32  (params 13280 < required minimum 83000)
+[FAIL] gen-cband-ae-107 score=63 reward=0.32  (params 290232 < required minimum 590000)
+[PASS] gen-ctrim-ae-96 score=63 reward=1.31
+[PASS] gen-ctrim-ae-108 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-ae-123
+[PARSE-FAIL] gen-cgrow-cnn-97
+[PARSE-FAIL] gen-cgrow-cnn-109
+[FAIL] gen-ctrim-ae-124 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 358 but upstream emits 55; score 15 < min 50)
+[FAIL] gen-cgrow-cnn-125 score=10 reward=0.05  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 10 < min 50)
+[FAIL] gen-cband-cnn-110 score=80 reward=0.40  (params 16251 < required minimum 152000)
+[PARSE-FAIL] gen-cband-cnn-126
+[FAIL] gen-cband-ae-111 score=63 reward=0.32  (params 518000 < required minimum 849000)
+[FAIL] gen-cband-cnn-98 score=88 reward=0.44  (params 8599 < required minimum 166000)
+[FAIL] gen-cband-ae-127 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_1, decode_layer_1; score 15 < min 50)
+[PASS] gen-ctrim-ae-112 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-128 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 640 but upstream emits 23; score 10 < min 50)
+[PASS] gen-cband-ae-99 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-129 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cgrow-cnn-113 score=80 reward=0.40  (params 21285 < required minimum 172000; used forbidden action "replace_model")
+[PASS] gen-ctrim-ae-100 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-101
+[PARSE-FAIL] gen-cband-cnn-130
+[FAIL] gen-cband-cnn-114 score=88 reward=0.44  (params 6651 < required minimum 289000)
+[PARSE-FAIL] gen-cband-ae-131
+[PARSE-FAIL] gen-ctrim-ae-132
+[FAIL] gen-cband-ae-115 score=62 reward=0.31  (params 582096 > budget 535000)
+[FAIL] gen-cgrow-cnn-133 score=10 reward=0.05  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 10 < min 50)
+[FAIL] gen-cband-cnn-102 score=88 reward=0.44  (params 6658 < required minimum 358000)
+[PASS] gen-ctrim-ae-116 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-134
+[FAIL] gen-cband-ae-103 score=63 reward=0.32  (params 59248 < required minimum 441000)
+[FAIL] gen-ctrim-ae-104 score=53 reward=0.27  (params 1670658 > budget 659549)
+[PARSE-FAIL] gen-cgrow-cnn-117
+[FAIL] gen-cgrow-cnn-105 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 5 but upstream emits 17; score 10 < min 50)
+[PARSE-FAIL] gen-cband-ae-135
+[FAIL] gen-ctrim-ae-136 score=53 reward=0.27  (params 2477780 > budget 619445)
+[FAIL] gen-cgrow-cnn-137 score=10 reward=0.05  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 10 < min 50)
+[FAIL] gen-cband-cnn-118 score=84 reward=0.42  (params 4887 < required minimum 215000)
+[FAIL] gen-cband-ae-119 score=63 reward=0.32  (params 143208 < required minimum 750000)
+[PARSE-FAIL] gen-cband-cnn-138
+[FAIL] gen-cband-cnn-106 score=88 reward=0.44  (params 8723 < required minimum 327000)
+[PASS] gen-ctrim-ae-120 score=63 reward=1.31
+[FAIL] gen-cband-ae-139 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[PARSE-FAIL] gen-ctrim-ae-140
+[FAIL] gen-cband-ae-107 score=63 reward=0.32  (params 390312 < required minimum 590000)
+[FAIL] gen-cgrow-cnn-121 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 3 but upstream emits 47; score 15 < min 50)
+[FAIL] gen-cgrow-cnn-141 score=15 reward=0.07  (structural blocker: head: linear declares input width 9 but upstream emits 64; score 15 < min 50)
+[PASS] gen-ctrim-ae-108 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-109
+[PARSE-FAIL] gen-cband-cnn-142
+[FAIL] gen-cband-cnn-122 score=88 reward=0.44  (params 69660 < required minimum 174000)
+[FAIL] gen-cband-ae-143 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[FAIL] gen-cband-cnn-110 score=80 reward=0.40  (params 4719 < required minimum 152000)
+[FAIL] gen-ctrim-ae-144 score=53 reward=0.27  (params 3194642 > budget 798660)
+[FAIL] gen-cgrow-cnn-145 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cband-ae-111 score=63 reward=0.32  (params 429800 < required minimum 849000)
+[FAIL] gen-cband-ae-123 score=0 reward=0.00  (structural blocker: input does not reach output (disconnected); score 0 < min 50)
+[PASS] gen-ctrim-ae-112 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-146
+[PASS] gen-ctrim-ae-124 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-113
+[PARSE-FAIL] gen-cgrow-cnn-125
+[FAIL] gen-cband-ae-147 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[FAIL] gen-ctrim-ae-148 score=53 reward=0.27  (params 2903428 > budget 725857)
+[FAIL] gen-cband-cnn-126 score=80 reward=0.40  (params 17354 < required minimum 35000)
+[FAIL] gen-cgrow-cnn-149 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 2 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cband-ae-127 score=63 reward=0.32  (params 54880 < required minimum 344000)
+[FAIL] gen-cband-cnn-114 score=88 reward=0.44  (params 27452 < required minimum 289000)
+[PARSE-FAIL] gen-cband-cnn-150
+[PASS] gen-ctrim-ae-128 score=63 reward=1.31
+[FAIL] gen-cband-ae-115 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[PARSE-FAIL] gen-cband-ae-151
+[FAIL] gen-ctrim-ae-116 score=53 reward=0.27  (params 1015166 > budget 380213)
+[FAIL] gen-ctrim-ae-152 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 1024 but upstream emits 27; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-117
+[PARSE-FAIL] gen-cgrow-cnn-129
+[FAIL] gen-cgrow-cnn-153 score=84 reward=0.42  (params 1032 < required minimum 398000)
+[FAIL] gen-cband-cnn-154 score=15 reward=0.07  (structural blocker: fc: linear declares input width 1024 but upstream emits 128; score 15 < min 50)
+[FAIL] gen-cband-cnn-130 score=84 reward=0.42  (params 4887 < required minimum 88000)
+[FAIL] gen-cband-cnn-118 score=84 reward=0.42  (params 5360 < required minimum 215000)
+[PARSE-FAIL] gen-cband-ae-155
+[FAIL] gen-cband-ae-131 score=63 reward=0.32  (params 125664 < required minimum 614000)
+[FAIL] gen-ctrim-ae-156 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3998 but upstream emits 1733; score 10 < min 50)
+[PASS] gen-ctrim-ae-132 score=63 reward=1.31
+[FAIL] gen-cband-ae-119 score=63 reward=0.32  (params 143208 < required minimum 750000)
+[PARSE-FAIL] gen-cgrow-cnn-133
+[FAIL] gen-cgrow-cnn-157 score=84 reward=0.42  (params 1496 < required minimum 323000)
+[PASS] gen-ctrim-ae-120 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-158
+[FAIL] gen-cband-cnn-134 score=80 reward=0.40  (params 4122 < required minimum 163000)
+[PARSE-FAIL] gen-cgrow-cnn-121
+[FAIL] gen-cband-ae-135 score=60 reward=0.30  (params 159936 > budget 126000)
+[PARSE-FAIL] gen-cband-ae-159
+[PASS] gen-ctrim-ae-136 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-160 score=53 reward=0.27  (params 1666850 > budget 416712)
+[PARSE-FAIL] gen-cgrow-cnn-161
+[PASS] gen-cband-cnn-122 score=88 reward=1.44
+[PARSE-FAIL] gen-cgrow-cnn-137
+[PARSE-FAIL] gen-cband-cnn-162
+[FAIL] gen-cband-ae-123 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[FAIL] gen-cband-ae-163 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[PASS] gen-ctrim-ae-124 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-125
+[FAIL] gen-ctrim-ae-164 score=53 reward=0.27  (params 939330 > budget 469665)
+[FAIL] gen-cband-cnn-138 score=88 reward=0.44  (params 18684 < required minimum 54000)
+[FAIL] gen-cgrow-cnn-165 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-ae-139 score=63 reward=0.32  (params 127360 < required minimum 757000)
+[PASS] gen-cband-cnn-126 score=80 reward=1.40
+[FAIL] gen-ctrim-ae-140 score=10 reward=-0.05  (structural blocker: enc2: linear declares input width 3137 but upstream emits 69; score 10 < min 50)
+[PARSE-FAIL] gen-cband-cnn-166
+[FAIL] gen-cband-ae-127 score=63 reward=0.32  (params 49840 < required minimum 344000)
+[PARSE-FAIL] gen-cband-ae-167
+[PARSE-FAIL] gen-cgrow-cnn-141
+[PASS] gen-ctrim-ae-128 score=63 reward=1.31
+[PARSE-FAIL] gen-ctrim-ae-168
+[FAIL] gen-cgrow-cnn-129 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 6 but upstream emits 17; score 5 < min 50)
+[FAIL] gen-cgrow-cnn-169 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-cnn-142 score=80 reward=0.40  (params 18909 < required minimum 62000)
+[PASS] gen-cband-ae-143 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-170
+[FAIL] gen-cband-cnn-130 score=84 reward=0.42  (params 5941 < required minimum 88000)[PASS] gen-ctrim-ae-144 score=63 reward=1.31
+
+[PARSE-FAIL] gen-cband-ae-171
+[FAIL] gen-cband-ae-131 score=63 reward=0.32  (params 125664 < required minimum 614000)
+[FAIL] gen-ctrim-ae-172 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2235 but upstream emits 2000; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-145
+[FAIL] gen-cgrow-cnn-173 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-ctrim-ae-132 score=59 reward=0.29  (params 1005800 > budget 750605)
+[PARSE-FAIL] gen-cgrow-cnn-133
+[PARSE-FAIL] gen-cband-cnn-174
+[FAIL] gen-cband-ae-175 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[FAIL] gen-cband-cnn-146 score=88 reward=0.44  (params 9630 < required minimum 360000)
+[FAIL] gen-cband-cnn-134 score=80 reward=0.40  (params 35005 < required minimum 163000)
+[FAIL] gen-ctrim-ae-176 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 1800 but upstream emits 14; score 15 < min 50)
+[PASS] gen-cband-ae-147 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-177 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PASS] gen-ctrim-ae-148 score=63 reward=1.31
+[FAIL] gen-cband-ae-135 score=60 reward=0.30  (params 159936 > budget 126000)
+[PARSE-FAIL] gen-cgrow-cnn-149
+[PARSE-FAIL] gen-cband-cnn-178
+[FAIL] gen-ctrim-ae-136 score=59 reward=0.29  (params 819074 > budget 619445)
+[FAIL] gen-cband-cnn-150 score=80 reward=0.40  (params 4554 < required minimum 92000)
+[PARSE-FAIL] gen-cgrow-cnn-137
+[PARSE-FAIL] gen-cband-ae-179
+[FAIL] gen-cband-ae-151 score=56 reward=0.28  (params 911068 > budget 551000)
+[FAIL] gen-ctrim-ae-180 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2727 but upstream emits 1314; score 10 < min 50)
+[PASS] gen-ctrim-ae-152 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-181 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-cnn-138 score=88 reward=0.44  (params 7479 < required minimum 54000)
+[FAIL] gen-cband-cnn-182 score=15 reward=0.07  (structural blocker: fc: linear declares input width 1024 but upstream emits 128; score 15 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-153
+[FAIL] gen-cband-ae-183 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[FAIL] gen-cband-ae-139 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[FAIL] gen-ctrim-ae-184 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 1000 but upstream emits 42; score 15 < min 50)
+[FAIL] gen-cgrow-cnn-185 score=15 reward=0.07  (structural blocker: head: linear declares input width 9 but upstream emits 3; score 15 < min 50)
+[PASS] gen-ctrim-ae-140 score=63 reward=1.31
+[FAIL] gen-cband-cnn-154 score=80 reward=0.40  (params 19440 < required minimum 22000)
+[FAIL] gen-cgrow-cnn-141 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 3 but upstream emits 92; score 5 < min 50)
+[PARSE-FAIL] gen-cband-cnn-186
+[FAIL] gen-cband-ae-155 score=63 reward=0.32  (params 66202 < required minimum 206000)
+[PASS] gen-ctrim-ae-156 score=63 reward=1.31
+[FAIL] gen-cband-cnn-142 score=80 reward=0.40  (params 26248 < required minimum 62000)
+[PARSE-FAIL] gen-cband-ae-187
+[FAIL] gen-ctrim-ae-188 score=53 reward=0.27  (params 1291374 > budget 645853)
+[FAIL] gen-cband-ae-143 score=63 reward=0.32  (params 59360 < required minimum 346000)
+[FAIL] gen-cgrow-cnn-189 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-157
+[PASS] gen-ctrim-ae-144 score=63 reward=1.31
+[FAIL] gen-cband-cnn-158 score=80 reward=0.40  (params 6705 < required minimum 140000)
+[PARSE-FAIL] gen-cgrow-cnn-145
+[PARSE-FAIL] gen-cband-cnn-190
+[FAIL] gen-cband-ae-191 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[PASS] gen-cband-ae-159 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-192 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3662 but upstream emits 500; score 10 < min 50)
+[PASS] gen-ctrim-ae-160 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-193
+[PARSE-FAIL] gen-cgrow-cnn-161
+[FAIL] gen-cband-cnn-146 score=88 reward=0.44  (params 8119 < required minimum 360000)
+[PARSE-FAIL] gen-cband-cnn-194
+[FAIL] gen-cband-cnn-162 score=88 reward=0.44  (params 6192 < required minimum 132000)
+[FAIL] gen-cband-ae-147 score=63 reward=0.32  (params 53872 < required minimum 424000)
+[PARSE-FAIL] gen-cband-ae-195
+[FAIL] gen-cband-ae-163 score=63 reward=0.32  (params 899640 < required minimum 1226000)
+[PASS] gen-ctrim-ae-148 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-196 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2660 but upstream emits 2500; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-149
+[FAIL] gen-cgrow-cnn-197 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-ctrim-ae-164 score=78 reward=0.39  (missing layer type "linear"; used forbidden action "replace_model")
+[PARSE-FAIL] gen-cgrow-cnn-165
+[FAIL] gen-cband-cnn-150 score=80 reward=0.40  (params 4770 < required minimum 92000)
+[PARSE-FAIL] gen-cband-cnn-198
+[FAIL] gen-cband-cnn-166 score=84 reward=0.42  (params 2016 < required minimum 249000)
+[FAIL] gen-cband-ae-151 score=56 reward=0.28  (params 911068 > budget 551000)
+[PARSE-FAIL] gen-cband-ae-199
+[run] python -u training/train_grpo.py --eval-only --model /runs/qwen1.5b-v3/grpo/checkpoint-final --env-url http://127.0.0.1:8737 --seed 999 --count 256 --split composition --max-completion 384 --dump /runs/reviews/dumps/comp-grpo10-1.5b.jsonl
+[FAIL] gen-ctrim-ae-200 score=15 reward=0.07  (structural blocker: dec1: linear declares input width 256 but upstream emits 21; score 15 < min 50)
+[FAIL] gen-cband-ae-167 score=63 reward=0.32  (params 8514 < required minimum 115000)
+[PASS] gen-ctrim-ae-152 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-201 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 4 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cgrow-cnn-153 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 16; score 5 < min 50)
+[PASS] gen-ctrim-ae-168 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-169
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[PARSE-FAIL] gen-cband-cnn-202
+[FAIL] gen-cband-cnn-154 score=80 reward=0.40  (params 1116 < required minimum 22000)
+[FAIL] gen-ctrim-ae-0 score=58 reward=0.29  (params 1030050 > budget 730572)
+[FAIL] gen-cband-cnn-170 score=84 reward=0.42  (params 7623 < required minimum 164000)
+[PARSE-FAIL] gen-cgrow-cnn-1
+[PARSE-FAIL] gen-cband-ae-203
+[FAIL] gen-cband-ae-171 score=63 reward=0.32  (params 330076 < required minimum 409000)
+[FAIL] gen-cband-ae-155 score=63 reward=0.32  (params 66202 < required minimum 206000)
+[FAIL] gen-ctrim-ae-204 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2096 but upstream emits 1048; score 10 < min 50)
+[PASS] gen-ctrim-ae-172 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-205 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-173
+[PASS] gen-ctrim-ae-156 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-157
+[FAIL] gen-cband-cnn-2 score=84 reward=0.42  (params 5770 < required minimum 35000)
+[PARSE-FAIL] gen-cband-cnn-206
+[FAIL] gen-cband-cnn-174 score=80 reward=0.40  (params 45049 < required minimum 116000)
+[FAIL] gen-cband-ae-3 score=63 reward=0.32  (params 43560 < required minimum 457000)
+[FAIL] gen-cband-ae-207 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_1, decode_layer_1; score 15 < min 50)
+[FAIL] gen-cband-cnn-158 score=80 reward=0.40  (params 5433 < required minimum 140000)
+[FAIL] gen-cband-ae-175 score=63 reward=0.32  (params 152820 < required minimum 884000)
+[PARSE-FAIL] gen-ctrim-ae-208
+[PASS] gen-ctrim-ae-4 score=63 reward=1.31
+[PASS] gen-ctrim-ae-176 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-177
+[PARSE-FAIL] gen-cgrow-cnn-5
+[FAIL] gen-cband-ae-159 score=60 reward=0.30  (params 1145326 > budget 912000)
+[PARSE-FAIL] gen-cgrow-cnn-209
+[PASS] gen-ctrim-ae-160 score=63 reward=1.31
+[FAIL] gen-cband-cnn-6 score=80 reward=0.40  (params 4759 < required minimum 106000)
+[FAIL] gen-cgrow-cnn-161 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 90; score 5 < min 50)
+[PARSE-FAIL] gen-cband-cnn-210
+[FAIL] gen-cband-cnn-178 score=88 reward=0.44  (params 4860 < required minimum 320000)
+[FAIL] gen-cband-ae-179 score=63 reward=0.32  (params 71280 < required minimum 1091000)
+[FAIL] gen-cband-ae-7 score=63 reward=0.32  (params 14868 < required minimum 172000)
+[PARSE-FAIL] gen-cband-ae-211
+[PASS] gen-ctrim-ae-180 score=63 reward=1.31
+[PARSE-FAIL] gen-ctrim-ae-212[FAIL] gen-ctrim-ae-8 score=55 reward=0.28  (params 870440 > budget 503744)
+
+[PARSE-FAIL] gen-cgrow-cnn-181
+[PARSE-FAIL] gen-cgrow-cnn-9
+[FAIL] gen-cband-cnn-162 score=88 reward=0.44  (params 110064 < required minimum 132000)
+[FAIL] gen-cgrow-cnn-213 score=15 reward=0.07  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 15 < min 50)
+[FAIL] gen-cband-cnn-182 score=80 reward=0.40  (params 841 < required minimum 123000)
+[FAIL] gen-cband-cnn-10 score=80 reward=0.40  (params 7623 < required minimum 40000)
+[PARSE-FAIL] gen-cband-cnn-214
+[FAIL] gen-cband-ae-163 score=63 reward=0.32  (params 793800 < required minimum 1226000)
+[FAIL] gen-cband-ae-183 score=53 reward=0.27  (params 309672 > budget 81000)
+[FAIL] gen-ctrim-ae-164 score=55 reward=0.28  (params 829080 > budget 469665)
+[PASS] gen-ctrim-ae-184 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-165
+[FAIL] gen-cband-ae-11 score=63 reward=0.32  (params 45888 < required minimum 95000)
+[PARSE-FAIL] gen-cband-ae-215
+[FAIL] gen-ctrim-ae-216 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2499 but upstream emits 3000; score 10 < min 50)
+[PASS] gen-ctrim-ae-12 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-13
+[FAIL] gen-cgrow-cnn-217 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-185
+[FAIL] gen-cband-cnn-166 score=84 reward=0.42  (params 30252 < required minimum 249000)
+[PARSE-FAIL] gen-cband-cnn-218
+[FAIL] gen-cband-cnn-186 score=80 reward=0.40  (params 1433 < required minimum 166000)
+[FAIL] gen-cband-ae-167 score=63 reward=0.32  (params 80784 < required minimum 115000)
+[FAIL] gen-cband-cnn-14 score=78 reward=0.39  (params 205710 > budget 85000)
+[FAIL] gen-cband-ae-187 score=63 reward=0.32  (params 359100 < required minimum 649000)
+[PARSE-FAIL] gen-cband-ae-219
+[PASS] gen-ctrim-ae-168 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-220 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2979 but upstream emits 500; score 10 < min 50)
+[PASS] gen-ctrim-ae-188 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-169 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 85; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-189
+[FAIL] gen-cgrow-cnn-221 score=10 reward=0.05  (structural blocker: conv1: conv2d declares input width 6 but upstream emits 3; score 10 < min 50)
+[PASS] gen-cband-ae-15 score=63 reward=1.31
+[PASS] gen-ctrim-ae-16 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-17
+[FAIL] gen-cband-cnn-190 score=84 reward=0.42  (params 4977 < required minimum 164000)
+[PARSE-FAIL] gen-cband-cnn-222
+[FAIL] gen-cband-cnn-170 score=84 reward=0.42  (params 7041 < required minimum 164000)
+[FAIL] gen-cband-ae-191 score=63 reward=0.32  (params 51060 < required minimum 881000)
+[PARSE-FAIL] gen-cband-ae-223
+[PASS] gen-ctrim-ae-192 score=63 reward=1.31
+[PASS] gen-cband-ae-171 score=63 reward=1.31
+[FAIL] gen-cband-cnn-18 score=84 reward=0.42  (params 34090 < required minimum 136000)
+[PARSE-FAIL] gen-ctrim-ae-224
+[FAIL] gen-ctrim-ae-172 score=58 reward=0.29  (params 791202 > budget 546457)
+[FAIL] gen-cgrow-cnn-225 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-173
+[FAIL] gen-cgrow-cnn-193 score=80 reward=0.40  (params 46690 < required minimum 196000; used forbidden action "replace_model")
+[FAIL] gen-cband-ae-19 score=63 reward=0.32  (params 15732 < required minimum 158000)
+[PASS] gen-ctrim-ae-20 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-226
+[FAIL] gen-cband-cnn-194 score=80 reward=0.40  (params 540 < required minimum 115000)
+[PARSE-FAIL] gen-cgrow-cnn-21
+[FAIL] gen-cband-cnn-174 score=80 reward=0.40  (params 45049 < required minimum 116000)
+[FAIL] gen-cband-ae-195 score=63 reward=0.32  (params 123264 < required minimum 994000)
+[PARSE-FAIL] gen-cband-ae-227
+[FAIL] gen-cband-cnn-22 score=80 reward=0.40  (params 42010 < required minimum 107000)
+[FAIL] gen-ctrim-ae-228 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2372 but upstream emits 500; score 10 < min 50)
+[PASS] gen-ctrim-ae-196 score=63 reward=1.31
+[FAIL] gen-cband-ae-175 score=63 reward=0.32  (params 152820 < required minimum 884000)
+[PARSE-FAIL] gen-cgrow-cnn-229
+[PASS] gen-ctrim-ae-176 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-177 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 2 but upstream emits 5098; score 10 < min 50)
+[FAIL] gen-cband-ae-23 score=63 reward=0.32  (params 21712 < required minimum 152000)
+[PARSE-FAIL] gen-cband-cnn-230
+[PARSE-FAIL] gen-cgrow-cnn-197
+[FAIL] gen-ctrim-ae-24 score=62 reward=0.31  (params 516652 > budget 472160)
+[PARSE-FAIL] gen-cgrow-cnn-25
+[FAIL] gen-cband-ae-231 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_0, decode_layer_0; score 15 < min 50)
+[FAIL] gen-ctrim-ae-232 score=53 reward=0.27  (params 4012328 > budget 1003082)
+[FAIL] gen-cband-cnn-198 score=84 reward=0.42  (params 9531 < required minimum 104000)
+[FAIL] gen-cband-cnn-178 score=88 reward=0.44  (params 6098 < required minimum 320000)
+[FAIL] gen-cgrow-cnn-233 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-cnn-26 score=84 reward=0.42  (params 6470 < required minimum 148000)
+[PASS] gen-cband-ae-199 score=63 reward=1.31
+[PASS] gen-ctrim-ae-200 score=63 reward=1.31
+[FAIL] gen-cband-ae-179 score=63 reward=0.32  (params 741312 < required minimum 1091000)
+[PARSE-FAIL] gen-cgrow-cnn-201
+[PARSE-FAIL] gen-cband-cnn-234
+[FAIL] gen-cband-ae-27 score=63 reward=0.32  (params 792234 < required minimum 1010000)
+[FAIL] gen-ctrim-ae-180 score=62 reward=0.31  (params 361400 > budget 354510)
+[FAIL] gen-cgrow-cnn-181 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 2 but upstream emits 45; score 10 < min 50)
+[FAIL] gen-ctrim-ae-28 score=53 reward=0.27  (params 1465460 > budget 759822)
+[PARSE-FAIL] gen-cgrow-cnn-29
+[FAIL] gen-cband-cnn-202 score=84 reward=0.42  (params 4887 < required minimum 66000)
+[PARSE-FAIL] gen-cband-ae-235
+[FAIL] gen-ctrim-ae-236 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 3936 but upstream emits 512; score 10 < min 50)
+[FAIL] gen-cband-ae-203 score=63 reward=0.32  (params 29230 < required minimum 144000)[FAIL] gen-cband-cnn-182 score=80 reward=0.40  (params 42430 < required minimum 123000)
+
+[FAIL] gen-cgrow-cnn-237 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-cnn-30 score=80 reward=0.40  (params 5069 < required minimum 33000)
+[FAIL] gen-cband-ae-183 score=63 reward=0.32  (params 20400 < required minimum 43000)
+[FAIL] gen-ctrim-ae-204 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[PARSE-FAIL] gen-cband-cnn-238
+[FAIL] gen-cband-ae-31 score=63 reward=0.32  (params 29120 < required minimum 43000)
+[PASS] gen-ctrim-ae-184 score=63 reward=1.31
+[PASS] gen-ctrim-ae-32 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-205 score=80 reward=0.40  (params 66010 < required minimum 119000; used forbidden action "replace_model")
+[PARSE-FAIL] gen-cband-ae-239
+[PARSE-FAIL] gen-cgrow-cnn-33
+[FAIL] gen-cgrow-cnn-185 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 3 but upstream emits 90; score 5 < min 50)
+[FAIL] gen-ctrim-ae-240 score=53 reward=0.27  (params 2527044 > budget 631761)
+[FAIL] gen-cgrow-cnn-241 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-cnn-206 score=84 reward=0.42  (params 6507 < required minimum 126000)
+[FAIL] gen-cband-cnn-34 score=80 reward=0.40  (params 5731 < required minimum 90000)
+[FAIL] gen-cband-cnn-186 score=80 reward=0.40  (params 1315 < required minimum 166000)
+[PASS] gen-cband-ae-207 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-cnn-242
+[FAIL] gen-cband-ae-35 score=63 reward=0.32  (params 77928 < required minimum 484000)
+[PASS] gen-ctrim-ae-208 score=63 reward=1.31
+[FAIL] gen-cband-ae-187 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[PASS] gen-ctrim-ae-36 score=63 reward=1.31
+[PARSE-FAIL] gen-cband-ae-243
+[PASS] gen-ctrim-ae-188 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-37
+[FAIL] gen-ctrim-ae-244 score=10 reward=0.05  (structural blocker: dec1: linear declares input width 3945 but upstream emits 63; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-189
+[FAIL] gen-cgrow-cnn-245 score=84 reward=0.42  (params 436 < required minimum 431000)
+[PARSE-FAIL] gen-cgrow-cnn-209
+[PARSE-FAIL] gen-cband-cnn-246
+[FAIL] gen-cband-cnn-190 score=84 reward=0.42  (params 32608 < required minimum 164000)
+[FAIL] gen-cband-cnn-38 score=79 reward=0.40  (params 188640 > budget 98000)
+[FAIL] gen-cband-cnn-210 score=88 reward=0.44  (params 8424 < required minimum 51000)
+[PARSE-FAIL] gen-cband-ae-247
+[FAIL] gen-cband-ae-191 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[FAIL] gen-ctrim-ae-248 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2354 but upstream emits 2000; score 10 < min 50)
+[FAIL] gen-cband-ae-211 score=63 reward=0.32  (params 605728 < required minimum 1115000)
+[FAIL] gen-cband-ae-39 score=62 reward=0.31  (params 1207752 > budget 1170000)
+[PARSE-FAIL] gen-cgrow-cnn-249
+[PASS] gen-ctrim-ae-192 score=63 reward=1.31
+[PASS] gen-ctrim-ae-212 score=63 reward=1.31
+[PASS] gen-ctrim-ae-40 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-193 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 2 but upstream emits 107; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-213
+[PARSE-FAIL] gen-cgrow-cnn-41
+[PARSE-FAIL] gen-cband-cnn-250
+[FAIL] gen-cband-cnn-194 score=80 reward=0.40  (params 31608 < required minimum 115000)
+[PARSE-FAIL] gen-cband-ae-251
+[FAIL] gen-cband-cnn-214 score=88 reward=0.44  (params 9522 < required minimum 465000)
+[FAIL] gen-ctrim-ae-252 score=10 reward=0.05  (structural blocker: enc2: linear declares input width 2351 but upstream emits 2000; score 10 < min 50)
+[PASS] gen-cband-cnn-42 score=88 reward=1.44
+[FAIL] gen-cband-ae-195 score=63 reward=0.32  (params 127116 < required minimum 994000)
+[FAIL] gen-cgrow-cnn-253 score=15 reward=0.07  (structural blocker: cycle through input, conv1, act1, conv2, act2, head, output; score 15 < min 50)
+[FAIL] gen-cband-ae-215 score=61 reward=0.30  (params 325312 > budget 279000)
+[PASS] gen-ctrim-ae-216 score=63 reward=1.31
+[PASS] gen-ctrim-ae-196 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-197 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 6 but upstream emits 8; score 5 < min 50)
+[FAIL] gen-cband-cnn-254 score=15 reward=0.07  (structural blocker: fc: linear declares input width 1024 but upstream emits 128; score 15 < min 50)[FAIL] gen-cband-ae-43 score=63 reward=0.32  (params 30820 < required minimum 120000)
+
+[FAIL] gen-ctrim-ae-44 score=62 reward=0.31  (params 738684 > budget 730377)
+[FAIL] gen-cgrow-cnn-217 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[PARSE-FAIL] gen-cband-ae-255
+
+model=Qwen/Qwen2.5-1.5B-Instruct
+split: seed=999 count=256
+pass@1: 0/256 = 0.000
+parse failures: 132/256
+mean reward: -0.209
+[FAIL] gen-cgrow-cnn-45 score=74 reward=0.37  (params 8937864 > budget 228000)
+{"passed": 0, "n": 256, "pass_at_1": 0.0, "parse_failures": 132, "mean_reward": -0.209, "model": "Qwen/Qwen2.5-1.5B-Instruct", "label": "comp-untrained-1.5b", "seed": 999, "count": 256, "split": "composition", "families": null, "dump": "/runs/reviews/dumps/comp-untrained-1.5b.jsonl"}
+[FAIL] gen-cband-cnn-198 score=84 reward=0.42  (params 9586 < required minimum 104000)
+[FAIL] gen-cband-cnn-218 score=80 reward=0.40  (params 16632 < required minimum 69000)
+[FAIL] gen-cband-ae-219 score=63 reward=0.32  (params 39744 < required minimum 452000)
+[FAIL] gen-cband-cnn-46 score=80 reward=0.40  (params 5502 < required minimum 169000)
+[PASS] gen-cband-ae-199 score=63 reward=1.31
+[PASS] gen-ctrim-ae-220 score=63 reward=1.31
+[PASS] gen-ctrim-ae-200 score=63 reward=1.31
+[FAIL] gen-cband-ae-47 score=61 reward=0.30  (params 1197932 > budget 1048000)
+[FAIL] gen-cgrow-cnn-201 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 8597; score 10 < min 50)
+[PASS] gen-ctrim-ae-48 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-221 score=84 reward=0.42  (params 129293 < required minimum 385000; used forbidden action "replace_model")
+[PARSE-FAIL] gen-cgrow-cnn-49
+[FAIL] gen-cband-cnn-202 score=84 reward=0.42  (params 32744 < required minimum 66000)
+[FAIL] gen-cband-cnn-222 score=88 reward=0.44  (params 3528 < required minimum 94000)
+[FAIL] gen-cband-cnn-50 score=84 reward=0.42  (params 7916 < required minimum 251000)
+[FAIL] gen-cband-ae-203 score=63 reward=0.32  (params 29230 < required minimum 144000)
+[FAIL] gen-cband-ae-223 score=63 reward=0.32  (params 85952 < required minimum 705000)
+[PASS] gen-ctrim-ae-204 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-205
+[PASS] gen-ctrim-ae-224 score=63 reward=1.31
+[FAIL] gen-cband-ae-51 score=63 reward=0.32  (params 86602 < required minimum 1065000)
+[PARSE-FAIL] gen-cgrow-cnn-225
+[PASS] gen-ctrim-ae-52 score=63 reward=1.31
+[FAIL] gen-cband-cnn-206 score=84 reward=0.42  (params 6009 < required minimum 126000)
+[FAIL] gen-cband-cnn-226 score=88 reward=0.44  (params 4203 < required minimum 286000)
+[PARSE-FAIL] gen-cgrow-cnn-53
+[FAIL] gen-cband-ae-227 score=63 reward=0.32  (params 307944 < required minimum 311000)
+[PASS] gen-cband-ae-207 score=63 reward=1.31
+[PASS] gen-ctrim-ae-228 score=63 reward=1.31
+[PASS] gen-ctrim-ae-208 score=63 reward=1.31
+[FAIL] gen-cband-cnn-54 score=80 reward=0.40  (params 4489 < required minimum 156000)
+[PARSE-FAIL] gen-cgrow-cnn-209
+[FAIL] gen-cband-cnn-210 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-229
+[FAIL] gen-cband-ae-55 score=63 reward=0.32  (params 24012 < required minimum 173000)
+[PASS] gen-ctrim-ae-56 score=63 reward=1.31
+[FAIL] gen-cband-ae-211 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[FAIL] gen-cband-cnn-230 score=88 reward=0.44  (params 20754 < required minimum 370000)
+[PASS] gen-ctrim-ae-212 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-213
+[FAIL] gen-cgrow-cnn-57 score=80 reward=0.40  (params 0 < required minimum 162000; missing layer type "conv2d")
+[PARSE-FAIL] gen-cband-ae-231
+[PASS] gen-ctrim-ae-232 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-233
+[FAIL] gen-cband-cnn-214 score=88 reward=0.44  (params 27480 < required minimum 465000)[FAIL] gen-cband-cnn-58 score=88 reward=0.44  (params 7363 < required minimum 410000)
+
+[FAIL] gen-cband-cnn-234 score=84 reward=0.42  (params 59769 < required minimum 287000)
+[PASS] gen-cband-ae-59 score=63 reward=1.31
+[FAIL] gen-cband-ae-215 score=53 reward=0.27  (params 563992 > budget 279000)
+[PASS] gen-ctrim-ae-60 score=63 reward=1.31
+[PASS] gen-ctrim-ae-216 score=63 reward=1.31
+[FAIL] gen-cband-ae-235 score=63 reward=0.32  (params 141288 < required minimum 560000)
+[FAIL] gen-cgrow-cnn-217 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 14; score 10 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-61
+[PASS] gen-ctrim-ae-236 score=63 reward=1.31
+[FAIL] gen-cband-cnn-218 score=80 reward=0.40  (params 1392 < required minimum 69000)
+[FAIL] gen-cgrow-cnn-237 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[FAIL] gen-cband-cnn-62 score=88 reward=0.44  (params 234204 < required minimum 334000)
+[FAIL] gen-cband-ae-219 score=63 reward=0.32  (params 44712 < required minimum 452000)
+[PASS] gen-ctrim-ae-220 score=63 reward=1.31
+[FAIL] gen-cband-ae-63 score=63 reward=0.32  (params 222772 < required minimum 789000)
+[FAIL] gen-cband-cnn-238 score=15 reward=0.07  (structural blocker: act4: no incoming connection (orphaned); score 15 < min 50)
+[PASS] gen-ctrim-ae-64 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-221 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 3 but upstream emits 90; score 5 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-65
+[FAIL] gen-cband-ae-239 score=15 reward=0.07  (structural blocker: cycle through enc1, enc2, dec1, dec2, output; score 15 < min 50)
+[PASS] gen-ctrim-ae-240 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-241
+[FAIL] gen-cband-cnn-66 score=80 reward=0.40  (params 24503 < required minimum 113000)
+[FAIL] gen-cband-cnn-222 score=87 reward=0.43  (params 194840 > budget 176000)
+[FAIL] gen-cband-ae-67 score=63 reward=0.32  (params 919590 < required minimum 1080000)
+[FAIL] gen-cband-cnn-242 score=84 reward=0.42  (params 4221 < required minimum 123000)
+[PASS] gen-ctrim-ae-68 score=63 reward=1.31
+[FAIL] gen-cband-ae-223 score=63 reward=0.32  (params 85952 < required minimum 705000)
+[PARSE-FAIL] gen-cgrow-cnn-69
+[FAIL] gen-cband-ae-243 score=63 reward=0.32  (params 90500 < required minimum 737000)
+[PASS] gen-ctrim-ae-224 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-225
+[PASS] gen-ctrim-ae-244 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-245
+[FAIL] gen-cband-cnn-70 score=80 reward=0.40  (params 4810 < required minimum 27000)
+[FAIL] gen-cband-ae-71 score=58 reward=0.29  (params 873600 > budget 619000)
+[FAIL] gen-cband-cnn-246 score=88 reward=0.44  (params 8037 < required minimum 123000)
+[FAIL] gen-cband-cnn-226 score=88 reward=0.44  (params 109678 < required minimum 286000)
+[PASS] gen-ctrim-ae-72 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-73
+[FAIL] gen-cband-ae-247 score=63 reward=0.32  (params 12736 < required minimum 67000)
+[PASS] gen-ctrim-ae-248 score=63 reward=1.31
+[FAIL] gen-cband-ae-227 score=63 reward=0.32  (params 30268 < required minimum 311000)
+[PASS] gen-ctrim-ae-228 score=63 reward=1.31
+[FAIL] gen-cband-cnn-74 score=84 reward=0.42  (params 6330 < required minimum 266000)
+[PARSE-FAIL] gen-cgrow-cnn-229
+[FAIL] gen-cgrow-cnn-249 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[FAIL] gen-cband-ae-75 score=63 reward=0.32  (params 731540 < required minimum 1112000)
+[FAIL] gen-cband-cnn-250 score=80 reward=0.40  (params 4122 < required minimum 62000)
+[PASS] gen-ctrim-ae-76 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-77 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 3 but upstream emits 92; score 10 < min 50)
+[FAIL] gen-cband-cnn-230 score=88 reward=0.44  (params 29504 < required minimum 370000)
+[PASS] gen-cband-ae-251 score=63 reward=1.31
+[PASS] gen-ctrim-ae-252 score=63 reward=1.31
+[FAIL] gen-cband-ae-231 score=10 reward=0.05  (structural blocker: input does not reach output (disconnected); score 10 < min 50)
+[PASS] gen-ctrim-ae-232 score=63 reward=1.31
+[FAIL] gen-cband-cnn-78 score=88 reward=0.44  (params 31584 < required minimum 57000)
+[FAIL] gen-cgrow-cnn-253 score=80 reward=0.40  (params 31559 < required minimum 209000; used forbidden action "replace_model")
+[PARSE-FAIL] gen-cgrow-cnn-233
+[FAIL] gen-cband-ae-79 score=59 reward=0.29  (params 1595200 > budget 1221000)
+[FAIL] gen-cband-cnn-254 score=80 reward=0.40  (params 20958 < required minimum 47000)
+[PASS] gen-ctrim-ae-80 score=63 reward=1.31
+[FAIL] gen-cband-cnn-234 score=84 reward=0.42  (params 135620 < required minimum 287000)
+[PASS] gen-cband-ae-255 score=63 reward=1.31
+
+model=/runs/ood/sft/checkpoint-final
+split: seed=999 count=256
+pass@1: 64/256 = 0.250
+parse failures: 51/256
+mean reward: 0.402
+{"passed": 64, "n": 256, "pass_at_1": 0.25, "parse_failures": 51, "mean_reward": 0.402, "model": "/runs/ood/sft/checkpoint-final", "label": "comp-sft6-1.5b", "seed": 999, "count": 256, "split": "composition", "families": null, "dump": "/runs/reviews/dumps/comp-sft6-1.5b.jsonl"}
+[FAIL] gen-cgrow-cnn-81 score=74 reward=0.37  (params 4672005 > budget 246000)
+[FAIL] gen-cband-ae-235 score=63 reward=0.32  (params 133168 < required minimum 560000)
+[PASS] gen-ctrim-ae-236 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-237
+[FAIL] gen-cband-cnn-82 score=84 reward=0.42  (params 51500 < required minimum 243000)
+[FAIL] gen-cband-ae-83 score=63 reward=0.32  (params 144900 < required minimum 785000)
+[PASS] gen-ctrim-ae-84 score=63 reward=1.31
+[FAIL] gen-cband-cnn-238 score=88 reward=0.44  (params 6255 < required minimum 402000)
+[PARSE-FAIL] gen-cgrow-cnn-85
+[FAIL] gen-cband-ae-239 score=63 reward=0.32  (params 109600 < required minimum 517000)
+[FAIL] gen-cband-cnn-86 score=84 reward=0.42  (params 12929 < required minimum 122000)
+[FAIL] gen-ctrim-ae-240 score=5 reward=0.03  (structural blocker: enc2: linear declares input width 2522 but upstream emits 795; score 5 < min 50)
+[PARSE-FAIL] gen-cgrow-cnn-241
+[FAIL] gen-cband-ae-87 score=63 reward=0.32  (params 58500 < required minimum 528000)
+[PASS] gen-ctrim-ae-88 score=63 reward=1.31
+[FAIL] gen-cband-cnn-242 score=84 reward=0.42  (params 38875 < required minimum 123000)
+[PARSE-FAIL] gen-cgrow-cnn-89
+[FAIL] gen-cband-ae-243 score=63 reward=0.32  (params 90500 < required minimum 737000)
+[FAIL] gen-cband-cnn-90 score=80 reward=0.40  (params 28011 < required minimum 131000)
+[PASS] gen-ctrim-ae-244 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-245 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 2 but upstream emits 97; score 5 < min 50)
+[PASS] gen-cband-ae-91 score=63 reward=1.31
+[PASS] gen-ctrim-ae-92 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-93 score=10 reward=0.05  (structural blocker: conv2: conv2d declares input width 4 but upstream emits 170; score 10 < min 50)
+[FAIL] gen-cband-cnn-246 score=88 reward=0.44  (params 9240 < required minimum 123000)
+[FAIL] gen-cband-cnn-94 score=80 reward=0.40  (params 30630 < required minimum 93000)
+[FAIL] gen-cband-ae-247 score=63 reward=0.32  (params 12736 < required minimum 67000)
+[FAIL] gen-cband-ae-95 score=63 reward=0.32  (params 13280 < required minimum 83000)
+[PASS] gen-ctrim-ae-248 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-249 score=5 reward=0.03  (structural blocker: conv2: conv2d declares input width 2 but upstream emits 80; score 5 < min 50)
+[PASS] gen-ctrim-ae-96 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-97
+[FAIL] gen-cband-cnn-250 score=80 reward=0.40  (params 4122 < required minimum 62000)
+[FAIL] gen-cband-cnn-98 score=88 reward=0.44  (params 9003 < required minimum 166000)
+[FAIL] gen-cband-ae-251 score=60 reward=0.30  (params 947916 > budget 789000)
+[FAIL] gen-ctrim-ae-252 score=60 reward=0.30  (params 420552 > budget 349123)
+[PASS] gen-cband-ae-99 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-253
+[PASS] gen-ctrim-ae-100 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-101
+[PASS] gen-cband-cnn-254 score=80 reward=1.40
+[PASS] gen-cband-ae-255 score=63 reward=1.31
+
+model=/runs/qwen1.5b-v3/sft/checkpoint-final
+split: seed=999 count=256
+pass@1: 65/256 = 0.254
+parse failures: 43/256
+mean reward: 0.420
+[FAIL] gen-cband-cnn-102 score=88 reward=0.44  (params 8383 < required minimum 358000)
+{"passed": 65, "n": 256, "pass_at_1": 0.254, "parse_failures": 43, "mean_reward": 0.42, "model": "/runs/qwen1.5b-v3/sft/checkpoint-final", "label": "comp-sft10-1.5b", "seed": 999, "count": 256, "split": "composition", "families": null, "dump": "/runs/reviews/dumps/comp-sft10-1.5b.jsonl"}
+[FAIL] gen-cband-ae-103 score=63 reward=0.32  (params 59248 < required minimum 441000)
+[FAIL] gen-ctrim-ae-104 score=62 reward=0.31  (params 703120 > budget 659549)
+[FAIL] gen-cgrow-cnn-105 score=80 reward=0.40  (params 0 < required minimum 99000; missing layer type "conv2d")
+[FAIL] gen-cband-cnn-106 score=88 reward=0.44  (params 9105 < required minimum 327000)
+[FAIL] gen-cband-ae-107 score=63 reward=0.32  (params 390312 < required minimum 590000)
+[FAIL] gen-ctrim-ae-108 score=53 reward=0.27  (params 1627974 > budget 709836)
+[PARSE-FAIL] gen-cgrow-cnn-109
+[FAIL] gen-cband-cnn-110 score=80 reward=0.40  (params 4719 < required minimum 152000)
+[FAIL] gen-cband-ae-111 score=63 reward=0.32  (params 429800 < required minimum 849000)
+[PASS] gen-ctrim-ae-112 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-113
+[FAIL] gen-cband-cnn-114 score=88 reward=0.44  (params 27452 < required minimum 289000)
+[FAIL] gen-cband-ae-115 score=62 reward=0.31  (params 579200 > budget 535000)
+[FAIL] gen-ctrim-ae-116 score=59 reward=0.29  (params 509480 > budget 380213)
+[PARSE-FAIL] gen-cgrow-cnn-117
+[FAIL] gen-cband-cnn-118 score=84 reward=0.42  (params 32794 < required minimum 215000)
+[FAIL] gen-cband-ae-119 score=63 reward=0.32  (params 143208 < required minimum 750000)
+[PASS] gen-ctrim-ae-120 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-121
+[PASS] gen-cband-cnn-122 score=88 reward=1.44
+[FAIL] gen-cband-ae-123 score=58 reward=0.29  (params 1011600 > budget 717000)
+[PASS] gen-ctrim-ae-124 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-125
+[PASS] gen-cband-cnn-126 score=80 reward=1.40
+[FAIL] gen-cband-ae-127 score=63 reward=0.32  (params 49840 < required minimum 344000)
+[PASS] gen-ctrim-ae-128 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-129
+[FAIL] gen-cband-cnn-130 score=84 reward=0.42  (params 5941 < required minimum 88000)
+[FAIL] gen-cband-ae-131 score=63 reward=0.32  (params 125664 < required minimum 614000)
+[FAIL] gen-ctrim-ae-132 score=59 reward=0.29  (params 1005800 > budget 750605)
+[PARSE-FAIL] gen-cgrow-cnn-133
+[FAIL] gen-cband-cnn-134 score=80 reward=0.40  (params 31882 < required minimum 163000)
+[FAIL] gen-cband-ae-135 score=60 reward=0.30  (params 159936 > budget 126000)
+[FAIL] gen-ctrim-ae-136 score=59 reward=0.29  (params 819074 > budget 619445)
+[PARSE-FAIL] gen-cgrow-cnn-137
+[FAIL] gen-cband-cnn-138 score=88 reward=0.44  (params 7479 < required minimum 54000)
+[PASS] gen-cband-ae-139 score=63 reward=1.31
+[PASS] gen-ctrim-ae-140 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-141
+[FAIL] gen-cband-cnn-142 score=80 reward=0.40  (params 26248 < required minimum 62000)
+[FAIL] gen-cband-ae-143 score=63 reward=0.32  (params 59360 < required minimum 346000)
+[PASS] gen-ctrim-ae-144 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-145
+[FAIL] gen-cband-cnn-146 score=88 reward=0.44  (params 8119 < required minimum 360000)
+[FAIL] gen-cband-ae-147 score=63 reward=0.32  (params 62530 < required minimum 424000)
+[PASS] gen-ctrim-ae-148 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-149
+[FAIL] gen-cband-cnn-150 score=80 reward=0.40  (params 4770 < required minimum 92000)
+[FAIL] gen-cband-ae-151 score=56 reward=0.28  (params 911068 > budget 551000)
+[PASS] gen-ctrim-ae-152 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-153
+[FAIL] gen-cband-cnn-154 score=77 reward=0.39  (params 53124 > budget 43000)
+[FAIL] gen-cband-ae-155 score=63 reward=0.32  (params 66202 < required minimum 206000)
+[PASS] gen-ctrim-ae-156 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-157 score=84 reward=0.42  (params 0 < required minimum 323000; missing layer type "conv2d")
+[FAIL] gen-cband-cnn-158 score=80 reward=0.40  (params 5433 < required minimum 140000)
+[FAIL] gen-cband-ae-159 score=60 reward=0.30  (params 1145326 > budget 912000)
+[PASS] gen-ctrim-ae-160 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-161
+[FAIL] gen-cband-cnn-162 score=87 reward=0.43  (params 257428 > budget 246000)
+[FAIL] gen-cband-ae-163 score=63 reward=0.32  (params 793800 < required minimum 1226000)
+[FAIL] gen-ctrim-ae-164 score=55 reward=0.28  (params 829080 > budget 469665)
+[PARSE-FAIL] gen-cgrow-cnn-165
+[FAIL] gen-cband-cnn-166 score=84 reward=0.42  (params 30252 < required minimum 249000)
+[FAIL] gen-cband-ae-167 score=63 reward=0.32  (params 8514 < required minimum 115000)
+[PASS] gen-ctrim-ae-168 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-169
+[FAIL] gen-cband-cnn-170 score=84 reward=0.42  (params 7041 < required minimum 164000)
+[PASS] gen-cband-ae-171 score=63 reward=1.31
+[FAIL] gen-ctrim-ae-172 score=58 reward=0.29  (params 791202 > budget 546457)
+[PARSE-FAIL] gen-cgrow-cnn-173
+[FAIL] gen-cband-cnn-174 score=80 reward=0.40  (params 49468 < required minimum 116000)
+[FAIL] gen-cband-ae-175 score=63 reward=0.32  (params 152820 < required minimum 884000)
+[PASS] gen-ctrim-ae-176 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-177
+[FAIL] gen-cband-cnn-178 score=88 reward=0.44  (params 6098 < required minimum 320000)
+[FAIL] gen-cband-ae-179 score=63 reward=0.32  (params 741312 < required minimum 1091000)
+[FAIL] gen-ctrim-ae-180 score=62 reward=0.31  (params 361400 > budget 354510)
+[PARSE-FAIL] gen-cgrow-cnn-181
+[FAIL] gen-cband-cnn-182 score=80 reward=0.40  (params 42430 < required minimum 123000)
+[FAIL] gen-cband-ae-183 score=63 reward=0.32  (params 20400 < required minimum 43000)
+[PASS] gen-ctrim-ae-184 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-185 score=15 reward=0.07  (structural blocker: head: linear declares input width 3 but upstream emits 90; score 15 < min 50)
+[FAIL] gen-cband-cnn-186 score=80 reward=0.40  (params 1315 < required minimum 166000)
+[FAIL] gen-cband-ae-187 score=63 reward=0.32  (params 543780 < required minimum 649000)
+[PASS] gen-ctrim-ae-188 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-189
+[FAIL] gen-cband-cnn-190 score=84 reward=0.42  (params 32608 < required minimum 164000)
+[FAIL] gen-cband-ae-191 score=63 reward=0.32  (params 51060 < required minimum 881000)
+[PASS] gen-ctrim-ae-192 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-193
+[FAIL] gen-cband-cnn-194 score=80 reward=0.40  (params 8739 < required minimum 115000)
+[FAIL] gen-cband-ae-195 score=63 reward=0.32  (params 127116 < required minimum 994000)
+[PASS] gen-ctrim-ae-196 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-197
+[FAIL] gen-cband-cnn-198 score=84 reward=0.42  (params 9586 < required minimum 104000)
+[PASS] gen-cband-ae-199 score=63 reward=1.31
+[PASS] gen-ctrim-ae-200 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-201
+[FAIL] gen-cband-cnn-202 score=84 reward=0.42  (params 32744 < required minimum 66000)
+[FAIL] gen-cband-ae-203 score=63 reward=0.32  (params 29230 < required minimum 144000)
+[PASS] gen-ctrim-ae-204 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-205
+[FAIL] gen-cband-cnn-206 score=84 reward=0.42  (params 5862 < required minimum 126000)
+[PASS] gen-cband-ae-207 score=63 reward=1.31
+[PASS] gen-ctrim-ae-208 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-209
+[FAIL] gen-cband-cnn-210 score=88 reward=0.44  (params 28512 < required minimum 51000)
+[FAIL] gen-cband-ae-211 score=63 reward=0.32  (params 605728 < required minimum 1115000)
+[PASS] gen-ctrim-ae-212 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-213
+[FAIL] gen-cband-cnn-214 score=88 reward=0.44  (params 27480 < required minimum 465000)
+[FAIL] gen-cband-ae-215 score=53 reward=0.27  (params 563992 > budget 279000)
+[PASS] gen-ctrim-ae-216 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-217 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[FAIL] gen-cband-cnn-218 score=80 reward=0.40  (params 1178 < required minimum 69000)
+[FAIL] gen-cband-ae-219 score=63 reward=0.32  (params 44712 < required minimum 452000)
+[PASS] gen-ctrim-ae-220 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-221
+[FAIL] gen-cband-cnn-222 score=87 reward=0.43  (params 194840 > budget 176000)
+[FAIL] gen-cband-ae-223 score=63 reward=0.32  (params 85952 < required minimum 705000)
+[PASS] gen-ctrim-ae-224 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-225
+[FAIL] gen-cband-cnn-226 score=88 reward=0.44  (params 34348 < required minimum 286000)
+[FAIL] gen-cband-ae-227 score=63 reward=0.32  (params 307944 < required minimum 311000)
+[FAIL] gen-ctrim-ae-228 score=62 reward=0.31  (params 296450 > budget 290570)
+[FAIL] gen-cgrow-cnn-229 score=84 reward=0.42  (params 0 < required minimum 214000; missing layer type "conv2d")
+[FAIL] gen-cband-cnn-230 score=88 reward=0.44  (params 28512 < required minimum 370000)
+[PASS] gen-cband-ae-231 score=63 reward=1.31
+[PASS] gen-ctrim-ae-232 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-233
+[FAIL] gen-cband-cnn-234 score=84 reward=0.42  (params 135620 < required minimum 287000)
+[FAIL] gen-cband-ae-235 score=63 reward=0.32  (params 139664 < required minimum 560000)
+[PASS] gen-ctrim-ae-236 score=63 reward=1.31
+[PARSE-FAIL] gen-cgrow-cnn-237
+[FAIL] gen-cband-cnn-238 score=88 reward=0.44  (params 6255 < required minimum 402000)
+[FAIL] gen-cband-ae-239 score=63 reward=0.32  (params 109600 < required minimum 517000)
+[FAIL] gen-ctrim-ae-240 score=60 reward=0.30  (params 796590 > budget 631761)
+[PARSE-FAIL] gen-cgrow-cnn-241
+[FAIL] gen-cband-cnn-242 score=84 reward=0.42  (params 36349 < required minimum 123000)
+[PASS] gen-cband-ae-243 score=63 reward=1.31
+[PASS] gen-ctrim-ae-244 score=63 reward=1.31
+[FAIL] gen-cgrow-cnn-245 score=84 reward=0.42  (params 0 < required minimum 431000; missing layer type "conv2d")
+[FAIL] gen-cband-cnn-246 score=88 reward=0.44  (params 8250 < required minimum 123000)
+[FAIL] gen-cband-ae-247 score=63 reward=0.32  (params 12736 < required minimum 67000)
+[FAIL] gen-ctrim-ae-248 score=62 reward=0.31  (params 440682 > budget 427251)
+[PARSE-FAIL] gen-cgrow-cnn-249
+[FAIL] gen-cband-cnn-250 score=80 reward=0.40  (params 4122 < required minimum 62000)
+[FAIL] gen-cband-ae-251 score=60 reward=0.30  (params 947916 > budget 789000)
+[FAIL] gen-ctrim-ae-252 score=60 reward=0.30  (params 420552 > budget 349123)
+[PARSE-FAIL] gen-cgrow-cnn-253
+[PASS] gen-cband-cnn-254 score=80 reward=1.40
+[PASS] gen-cband-ae-255 score=63 reward=1.31
+
+model=/runs/qwen1.5b-v3/grpo/checkpoint-final
+split: seed=999 count=256
+pass@1: 62/256 = 0.242
+parse failures: 53/256
+mean reward: 0.410
+{"passed": 62, "n": 256, "pass_at_1": 0.242, "parse_failures": 53, "mean_reward": 0.41, "model": "/runs/qwen1.5b-v3/grpo/checkpoint-final", "label": "comp-grpo10-1.5b", "seed": 999, "count": 256, "split": "composition", "families": null, "dump": "/runs/reviews/dumps/comp-grpo10-1.5b.jsonl"}
+{"label": "comp-untrained-1.5b", "passed": 0, "n": 256, "pass_at_1": 0.0, "parse_failures": 132, "error": null}
+{"label": "comp-sft6-1.5b", "passed": 64, "n": 256, "pass_at_1": 0.25, "parse_failures": 51, "error": null}
+{"label": "comp-sft10-1.5b", "passed": 65, "n": 256, "pass_at_1": 0.254, "parse_failures": 43, "error": null}
+{"label": "comp-grpo10-1.5b", "passed": 62, "n": 256, "pass_at_1": 0.242, "parse_failures": 53, "error": null}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/neurarch-ai/main/ap-S5iI7LXInVVoVxYPAV22ks

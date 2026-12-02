@@ -1,0 +1,132 @@
+Amplification study: generated (N=120, seed=7), up to 3 turns, providers: claude
+
+[ERR  ] claude   gen-mlp-0              fetch failed
+[ERR  ] claude   gen-ae-1               fetch failed
+[ERR  ] claude   gen-cnn-2              fetch failed
+[ERR  ] claude   gen-txf-3              fetch failed
+[ERR  ] claude   gen-gqa-4              fetch failed
+[ERR  ] claude   gen-fix-5              fetch failed
+[ERR  ] claude   gen-trim-6             fetch failed
+[ERR  ] claude   gen-norm-7             fetch failed
+[ERR  ] claude   gen-tower-8            fetch failed
+[ERR  ] claude   gen-grow-9             fetch failed
+[ERR  ] claude   gen-mlp-10             fetch failed
+[ERR  ] claude   gen-ae-11              fetch failed
+[ERR  ] claude   gen-cnn-12             fetch failed
+[ERR  ] claude   gen-txf-13             fetch failed
+[ERR  ] claude   gen-gqa-14             fetch failed
+[ERR  ] claude   gen-fix-15             fetch failed
+[ERR  ] claude   gen-trim-16            fetch failed
+[ERR  ] claude   gen-norm-17            fetch failed
+[ERR  ] claude   gen-tower-18           fetch failed
+[ERR  ] claude   gen-grow-19            fetch failed
+[ERR  ] claude   gen-mlp-20             fetch failed
+[ERR  ] claude   gen-ae-21              fetch failed
+[ERR  ] claude   gen-cnn-22             fetch failed
+[ERR  ] claude   gen-txf-23             fetch failed
+[ERR  ] claude   gen-gqa-24             fetch failed
+[ERR  ] claude   gen-fix-25             fetch failed
+[ERR  ] claude   gen-trim-26            fetch failed
+[ERR  ] claude   gen-norm-27            fetch failed
+[ERR  ] claude   gen-tower-28           fetch failed
+[ERR  ] claude   gen-grow-29            fetch failed
+[ERR  ] claude   gen-mlp-30             fetch failed
+[ERR  ] claude   gen-ae-31              fetch failed
+[ERR  ] claude   gen-cnn-32             fetch failed
+[ERR  ] claude   gen-txf-33             fetch failed
+[ERR  ] claude   gen-gqa-34             fetch failed
+[ERR  ] claude   gen-fix-35             fetch failed
+[ERR  ] claude   gen-trim-36            fetch failed
+[ERR  ] claude   gen-norm-37            fetch failed
+[ERR  ] claude   gen-tower-38           fetch failed
+[ERR  ] claude   gen-grow-39            fetch failed
+[ERR  ] claude   gen-mlp-40             fetch failed
+[ERR  ] claude   gen-ae-41              fetch failed
+[ERR  ] claude   gen-cnn-42             fetch failed
+[ERR  ] claude   gen-txf-43             fetch failed
+[ERR  ] claude   gen-gqa-44             fetch failed
+[ERR  ] claude   gen-fix-45             fetch failed
+[ERR  ] claude   gen-trim-46            fetch failed
+[ERR  ] claude   gen-norm-47            fetch failed
+[ERR  ] claude   gen-tower-48           fetch failed
+[ERR  ] claude   gen-grow-49            fetch failed
+[ERR  ] claude   gen-mlp-50             fetch failed
+[ERR  ] claude   gen-ae-51              fetch failed
+[ERR  ] claude   gen-cnn-52             fetch failed
+[ERR  ] claude   gen-txf-53             fetch failed
+[ERR  ] claude   gen-gqa-54             fetch failed
+[ERR  ] claude   gen-fix-55             fetch failed
+[ERR  ] claude   gen-trim-56            fetch failed
+[ERR  ] claude   gen-norm-57            fetch failed
+[ERR  ] claude   gen-tower-58           fetch failed
+[ERR  ] claude   gen-grow-59            fetch failed
+[ERR  ] claude   gen-mlp-60             fetch failed
+[ERR  ] claude   gen-ae-61              fetch failed
+[ERR  ] claude   gen-cnn-62             fetch failed
+[ERR  ] claude   gen-txf-63             fetch failed
+[ERR  ] claude   gen-gqa-64             fetch failed
+[ERR  ] claude   gen-fix-65             fetch failed
+[ERR  ] claude   gen-trim-66            fetch failed
+[ERR  ] claude   gen-norm-67            fetch failed
+[ERR  ] claude   gen-tower-68           fetch failed
+[ERR  ] claude   gen-grow-69            fetch failed
+[ERR  ] claude   gen-mlp-70             fetch failed
+[ERR  ] claude   gen-ae-71              fetch failed
+[ERR  ] claude   gen-cnn-72             fetch failed
+[ERR  ] claude   gen-txf-73             fetch failed
+[ERR  ] claude   gen-gqa-74             fetch failed
+[ERR  ] claude   gen-fix-75             fetch failed
+[ERR  ] claude   gen-trim-76            fetch failed
+[ERR  ] claude   gen-norm-77            fetch failed
+[ERR  ] claude   gen-tower-78           fetch failed
+[ERR  ] claude   gen-grow-79            fetch failed
+[ERR  ] claude   gen-mlp-80             fetch failed
+[ERR  ] claude   gen-ae-81              fetch failed
+[ERR  ] claude   gen-cnn-82             fetch failed
+[ERR  ] claude   gen-txf-83             fetch failed
+[ERR  ] claude   gen-gqa-84             fetch failed
+[ERR  ] claude   gen-fix-85             fetch failed
+[ERR  ] claude   gen-trim-86            fetch failed
+[ERR  ] claude   gen-norm-87            fetch failed
+[ERR  ] claude   gen-tower-88           fetch failed
+[ERR  ] claude   gen-grow-89            fetch failed
+[ERR  ] claude   gen-mlp-90             fetch failed
+[ERR  ] claude   gen-ae-91              fetch failed
+[ERR  ] claude   gen-cnn-92             fetch failed
+[ERR  ] claude   gen-txf-93             fetch failed
+[ERR  ] claude   gen-gqa-94             fetch failed
+[ERR  ] claude   gen-fix-95             fetch failed
+[ERR  ] claude   gen-trim-96            fetch failed
+[ERR  ] claude   gen-norm-97            fetch failed
+[ERR  ] claude   gen-tower-98           fetch failed
+[ERR  ] claude   gen-grow-99            fetch failed
+[ERR  ] claude   gen-mlp-100            fetch failed
+[ERR  ] claude   gen-ae-101             fetch failed
+[ERR  ] claude   gen-cnn-102            fetch failed
+[ERR  ] claude   gen-txf-103            fetch failed
+[ERR  ] claude   gen-gqa-104            fetch failed
+[ERR  ] claude   gen-fix-105            fetch failed
+[ERR  ] claude   gen-trim-106           fetch failed
+[ERR  ] claude   gen-norm-107           fetch failed
+[ERR  ] claude   gen-tower-108          fetch failed
+[ERR  ] claude   gen-grow-109           fetch failed
+[ERR  ] claude   gen-mlp-110            fetch failed
+[ERR  ] claude   gen-ae-111             fetch failed
+[ERR  ] claude   gen-cnn-112            fetch failed
+[ERR  ] claude   gen-txf-113            fetch failed
+[ERR  ] claude   gen-gqa-114            fetch failed
+[ERR  ] claude   gen-fix-115            fetch failed
+[ERR  ] claude   gen-trim-116           fetch failed
+[ERR  ] claude   gen-norm-117           fetch failed
+[ERR  ] claude   gen-tower-118          fetch failed
+[ERR  ] claude   gen-grow-119           fetch failed
+
+== Verifier-in-the-loop lift ==
+| Model | single-shot | with verifier feedback | lift |
+| --- | --- | --- | --- |
+| claude-sonnet-4-6 | 0% | 0% | +0 pts |
+
+Same tasks, same model, same prompt; the only variable is the
+deterministic verifier feeding its failure messages back.
+
+Wrote results/selfcorrect/claude-failed-only.json
