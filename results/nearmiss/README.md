@@ -45,7 +45,7 @@ real forward; all 100 originals run (`nm-v2.scored.json`).
 
 | Judge | Real-defect negatives approved | Valid designs rejected | Provider errors |
 |---|---|---|---|
-| claude-sonnet-4-6 | 1 of 95 | 10 of 96 | 9 (network) |
+| claude-sonnet-4-6 | 1 of 100 | 10 of 100 | 0 (re-run; the first run lost 9 to the network and read 1 of 95, 10 of 96) |
 | grok-4.3 | 1 of 100 | 12 of 100 | 0 |
 
 On near-misses that are broken in any framework, both judges are almost never
@@ -72,8 +72,9 @@ is a property of its definition, not a finding.
 - `nm.jsonl`, `nm100.jsonl` and `*.scored.json`: the v1 set (200 and 100
   tasks, seed 11) and its real-forward ground truth.
 - `nm-v2.jsonl`, `nm-v2.scored.json`: the v2 set and its ground truth.
-- `reward-{claude,grok}-v2.{json,log}`, `reward-claude-v1.{json,log}`: audits
-  with per-example `kind`.
+- `reward-claude-v2-rerun.{json,log}` (complete), `reward-claude-v2.{json,log}`
+  (first attempt, 9 network errors), `reward-grok-v2.{json,log}`,
+  `reward-claude-v1.{json,log}`: audits with per-example `kind`.
 
 ```
 node training/nearmiss_execution.mjs --tier=v2 --count=100 --seed=11 --out=results/nearmiss/nm-v2.jsonl
