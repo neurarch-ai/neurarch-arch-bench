@@ -287,6 +287,22 @@ function declaredOutWidth(c) {
   }
 }
 
+/** What an input node feeds its consumer, read only from the two shapes the
+ *  generator writes with a batch axis: [1, D] carries D, [1, C, H, W] carries
+ *  C. A three-axis shape stays unknown, because [C, H, W] without a batch and
+ *  [1, L, D] cannot be told apart. Random single edits (results/fuzz) found
+ *  first layers that disagreed with their input and passed, because the
+ *  input's width used to be unknown in every case. A token-id input feeds an
+ *  embedding, which declares no input width, so nothing is compared against
+ *  its sequence length. */
+function inputWidth(c) {
+  const shape = c.params?.shape;
+  if (!Array.isArray(shape) || shape[0] !== 1 || !shape.every(n => typeof n === 'number' && n > 0)) return null;
+  if (shape.length === 4) return shape[1];
+  if (shape.length === 2) return shape[1];
+  return null;
+}
+
 /** The input width a node explicitly declares, or null when it declares none. */
 function declaredInWidth(c) {
   const p = c.params ?? {};
@@ -310,7 +326,7 @@ function declaredInWidth(c) {
 /**
  * Propagate feature widths along the graph and report interface mismatches:
  * Algorithm 1's shapeMismatch check. Deliberately conservative — an unknown
- * upstream width (an `input` node's raw shape, an untyped layer) yields null
+ * upstream width (an input with no numeric shape, an untyped layer) yields null
  * and suppresses the check downstream, so a reference solution can never be
  * failed by a width this rubric merely could not infer. O(|V| + |E|).
  */
@@ -351,12 +367,18 @@ export function propagateWidths(model) {
     if (dIn !== null && inW !== null && dIn !== inW) {
       mismatches.push(`${c.name}: ${c.type} declares input width ${dIn} but upstream emits ${inW}`);
     }
-    const dOut = declaredOutWidth(c);
+    const dOut = declaredOutWidth(c) ?? (c.type === 'input' ? inputWidth(c) : null);
     width.set(id, dOut ?? (PASSTHROUGH.has(c.type) || c.type === 'concatenate' ? inW : null));
     for (const v of children.get(id)) {
       deg.set(v, deg.get(v) - 1);
       if (deg.get(v) === 0) queue.push(v);
     }
+  }
+  // Kahn leaves every node on a cycle unvisited. A forward pass cannot order
+  // them either, so a cycle is a blocker, not a width artifact to stay quiet on.
+  const unvisited = model.components.filter(c => deg.get(c.id) > 0);
+  if (unvisited.length) {
+    mismatches.push(`cycle through ${unvisited.map(c => c.name).join(', ')}`);
   }
   return { width, mismatches };
 }
