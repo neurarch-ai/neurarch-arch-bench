@@ -120,7 +120,7 @@ def save(name: str, payload: dict):
     runs.commit()
 
 
-def _eval(model, label, seed=999, count=192, split="generated", families=None):
+def _eval(model, label, seed=999, count=192, split="generated", families=None, repair=None):
     # A re-run resumes: an eval already saved under this label is not repeated.
     done = f"/runs/{OUT}/eval-{label}.json"
     if os.path.exists(done):
@@ -134,9 +134,11 @@ def _eval(model, label, seed=999, count=192, split="generated", families=None):
                "--split", split, "--max-completion", "384", "--dump", dump]
         if families:
             cmd += ["--families", families]
+        if repair:
+            cmd += ["--repair-prompts", repair]
         res = parse_eval(run(cmd))
         res |= {"model": model, "label": label, "seed": seed, "count": count, "split": split,
-                "families": families, "dump": dump}
+                "families": families, "repair": repair, "dump": dump}
         save(f"eval-{label}", res)
         print(json.dumps({k: v for k, v in res.items() if k != "per_family"}), flush=True)
         return res
@@ -146,14 +148,14 @@ def _eval(model, label, seed=999, count=192, split="generated", families=None):
 
 @app.function(image=image, gpu=["L4", "A10G"], volumes=VOLUMES, timeout=14400)
 def evaluate(model: str, label: str, seed: int = 999, count: int = 192,
-             split: str = "generated", families: str = ""):
-    return _eval(model, label, seed, count, split, families or None)
+             split: str = "generated", families: str = "", repair: str = ""):
+    return _eval(model, label, seed, count, split, families or None, repair or None)
 
 
 @app.function(image=image_new, gpu=["L4", "A10G"], volumes=VOLUMES, timeout=14400)
 def evaluate_new(model: str, label: str, seed: int = 999, count: int = 192,
-                 split: str = "generated", families: str = ""):
-    return _eval(model, label, seed, count, split, families or None)
+                 split: str = "generated", families: str = "", repair: str = ""):
+    return _eval(model, label, seed, count, split, families or None, repair or None)
 
 
 @app.function(image=image_new, gpu="A100-40GB", volumes=VOLUMES, timeout=28800)
@@ -219,6 +221,50 @@ def main(stage: str = "composition"):
             evaluate_new.spawn(six_ckpt, "q3-sft6-seen", seed=999, count=512, families=SEEN),
             evaluate_new.spawn(six_ckpt, "q3-sft6-comp", **COMP),
         ]
+    elif stage == "followup":
+        # Three questions the first round left open (results/followup/README.md).
+        # Data is built locally and uploaded first:
+        #   modal volume put archbench-runs results/followup/data /reviews/followup/data
+        F = f"/runs/{OUT}/followup"
+        FD = f"{F}/data"
+        HO = dict(seed=999, count=512, families=HELDOUT)
+        # (a) Does the policy's collapse on unseen families yield to verifier
+        #     feedback on its OWN failed reply? Same checkpoint the diagnosis used.
+        #     Each row is one repair turn; pass@1 counts over the rows.
+        pre = [
+            evaluate.spawn(OOD_CKPT, "fu-repair-sft6-verifier", repair=f"{FD}/repair-sft6-heldout-verifier.jsonl"),
+            evaluate.spawn(OOD_CKPT, "fu-repair-sft6-failedonly", repair=f"{FD}/repair-sft6-heldout-failed-only.jsonl"),
+            evaluate.spawn(BASE15, "fu-repair-untrained-verifier", repair=f"{FD}/repair-untrained-heldout-verifier.jsonl"),
+        ]
+        # (b) How many examples of an unseen family does it take? k=0 is retrained
+        #     under the same image as k=25/100, so the curve shares one recipe.
+        # (c) The data-scaling curve at HEAD (rubric v3), replacing the v1 logs.
+        sfts = {
+            "k0": sft_new.spawn(f"{FD}/sft6.chat.jsonl", f"{F}/sft6-k0", BASE15),
+            "k25": sft_new.spawn(f"{FD}/sft6-plus25.chat.jsonl", f"{F}/sft6-k25", BASE15),
+            "k100": sft_new.spawn(f"{FD}/sft6-plus100.chat.jsonl", f"{F}/sft6-k100", BASE15),
+            "n250": sft_new.spawn("/bench/training/sft-250.chat.jsonl", f"{F}/scale-250", BASE15),
+            "n500": sft_new.spawn("/bench/training/sft-500.chat.jsonl", f"{F}/scale-500", BASE15),
+            "n1k": sft_new.spawn("/bench/training/sft-1k.chat.jsonl", f"{F}/scale-1k", BASE15),
+            "n3k": sft_new.spawn(MAIN_DATA, f"{F}/scale-3k", BASE15),
+        }
+        ck = {}
+        for k, c in sfts.items():
+            try:
+                ck[k] = c.get()
+            except Exception as e:  # noqa: BLE001
+                print(json.dumps({"sft": k, "error": str(e)[:300]}))
+        calls = pre
+        for k in ("k0", "k25", "k100"):
+            if k in ck:
+                calls.append(evaluate_new.spawn(ck[k], f"fu-{k}-heldout", **HO))
+        if "k100" in ck:
+            calls.append(evaluate_new.spawn(ck["k100"], "fu-k100-seen", seed=999, count=512, families=SEEN))
+        if "k0" in ck:
+            calls.append(evaluate_new.spawn(ck["k0"], "fu-k0-seen", seed=999, count=512, families=SEEN))
+        for k in ("n250", "n500", "n1k", "n3k"):
+            if k in ck:
+                calls.append(evaluate_new.spawn(ck[k], f"fu-scale-{k}"))
     else:
         raise SystemExit(f"unknown stage {stage}")
     results = []

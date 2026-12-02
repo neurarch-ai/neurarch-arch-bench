@@ -1,0 +1,67 @@
+{
+  "passed": 44,
+  "n": 192,
+  "pass_at_1": 0.229,
+  "parse_failures": 42,
+  "mean_reward": 0.274,
+  "per_family": {
+    "mlp": {
+      "n": 20,
+      "pass": 7,
+      "parse_fail": 3
+    },
+    "ae": {
+      "n": 20,
+      "pass": 1,
+      "parse_fail": 12
+    },
+    "cnn": {
+      "n": 19,
+      "pass": 6,
+      "parse_fail": 9
+    },
+    "txf": {
+      "n": 19,
+      "pass": 0,
+      "parse_fail": 11
+    },
+    "gqa": {
+      "n": 19,
+      "pass": 0,
+      "parse_fail": 2
+    },
+    "fix": {
+      "n": 19,
+      "pass": 4,
+      "parse_fail": 0
+    },
+    "trim": {
+      "n": 19,
+      "pass": 5,
+      "parse_fail": 0
+    },
+    "norm": {
+      "n": 19,
+      "pass": 19,
+      "parse_fail": 0
+    },
+    "tower": {
+      "n": 19,
+      "pass": 2,
+      "parse_fail": 5
+    },
+    "grow": {
+      "n": 19,
+      "pass": 0,
+      "parse_fail": 0
+    }
+  },
+  "model": "/runs/reviews/followup/scale-1k/checkpoint-final",
+  "label": "fu-scale-n1k",
+  "seed": 999,
+  "count": 192,
+  "split": "generated",
+  "families": null,
+  "repair": null,
+  "dump": "/runs/reviews/dumps/fu-scale-n1k.jsonl"
+}
