@@ -294,6 +294,15 @@ function declaredInWidth(c) {
   switch (c.type) {
     case 'linear': return num(p, 'inFeatures') || null;
     case 'conv1d': case 'conv2d': case 'conv3d': return num(p, 'inChannels') || null;
+    // A norm sized for a width it does not receive fails the first forward:
+    // 8 of 8 such graphs in the grounding set did, and this rubric passed all
+    // 8 until it read the norm's own width (results/meta_baseline).
+    case 'layerNorm': case 'rmsNorm': {
+      const ns = Array.isArray(p.normalizedShape) ? p.normalizedShape[p.normalizedShape.length - 1] : p.normalizedShape;
+      return typeof ns === 'number' && ns > 0 ? ns : null;
+    }
+    case 'batchNorm1d': case 'batchNorm2d': case 'instanceNorm2d': return num(p, 'numFeatures') || null;
+    case 'groupNorm': return num(p, 'numChannels') || null;
     default: return null;
   }
 }

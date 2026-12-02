@@ -20,7 +20,8 @@ PyTorch can check shapes itself. This directory answers by measurement.
 
 | Arm | Caught (of 200 broken) | Missed | False alarms (of 112 that run) | Median ms | p95 ms |
 |---|---|---|---|---|---|
-| Verifier | 192 | 8 | 0 | 0.005 | 0.012 |
+| Verifier (before the fix) | 192 | 8 | 0 | 0.005 | 0.012 |
+| Verifier (norm width read, same commit as this file) | 200 | 0 | 0 | | |
 | Meta tensors | 200 | 0 | 0 | 0.88 | 4.3 |
 | FakeTensor | 200 | 0 | 0 | 2.0 | 7.4 |
 | Eager smoke test | 200 | 0 | 0 | 1.4 | 76 |
@@ -42,8 +43,13 @@ truth and every arm, verifier included, passes them.
    or for a reward loop scoring thousands of rollouts per step, that matters.
    At 1 ms per check, meta tensors are also cheap enough for most uses, so this
    is a modest advantage, not a decisive one.
-3. **The norm-width miss is a verifier bug to fix**, not a blind spot to
-   explain: the propagated shape is known at the norm, so the rule can check it.
+3. **The norm-width miss was a verifier bug, now fixed.** `declaredInWidth` in
+   `bench.mjs` did not read a norm's own width. With it, the verifier flags 8 of
+   8 `norm-dim` graphs and still passes all 80 clean ones; the reference policy
+   still scores 12/12 and calibration 40/40. The product engine had the same
+   gap (`shapeInference.ts`) and gets the same rule. After the fix, recall is
+   equal on this set, which says the set is too easy to separate the two, not
+   that the verifier matches meta execution in general.
 4. **None of this covers what the product checks.** Meta/FakeTensor answer
    "does the forward pass type-check". They do not answer whether the weights
    and KV cache fit the card, whether a tensor-parallel split is legal and
@@ -52,5 +58,6 @@ truth and every arm, verifier included, passes them.
    not this one.
 
 Quote it as: on 312 graphs, meta-device execution caught 200 of 200 forward-pass
-failures and the verifier 192 of 200, with zero false alarms each; the verifier
-ran in 0.005 ms median against 0.88 ms.
+failures and the verifier 192 of 200 before a fix to norm widths (200 of 200
+after), with zero false alarms each; the verifier ran in 0.005 ms median against
+0.88 ms. Quote the before number whenever the after number is quoted.
