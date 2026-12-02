@@ -1,0 +1,37 @@
+{
+  "passed": 16,
+  "n": 159,
+  "pass_at_1": 0.101,
+  "parse_failures": 78,
+  "mean_reward": -0.027,
+  "per_family": {
+    "txf": {
+      "n": 51,
+      "pass": 9,
+      "parse_fail": 30
+    },
+    "gqa": {
+      "n": 51,
+      "pass": 7,
+      "parse_fail": 17
+    },
+    "norm": {
+      "n": 6,
+      "pass": 0,
+      "parse_fail": 0
+    },
+    "tower": {
+      "n": 51,
+      "pass": 0,
+      "parse_fail": 31
+    }
+  },
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "label": "fu-repair-untrained-verifier",
+  "seed": 999,
+  "count": 192,
+  "split": "generated",
+  "families": null,
+  "repair": "/runs/reviews/followup/data/repair-untrained-heldout-verifier.jsonl",
+  "dump": "/runs/reviews/dumps/fu-repair-untrained-verifier.jsonl"
+}

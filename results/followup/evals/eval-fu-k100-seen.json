@@ -1,0 +1,47 @@
+{
+  "passed": 169,
+  "n": 308,
+  "pass_at_1": 0.549,
+  "parse_failures": 21,
+  "mean_reward": 0.741,
+  "per_family": {
+    "mlp": {
+      "n": 52,
+      "pass": 36,
+      "parse_fail": 16
+    },
+    "ae": {
+      "n": 52,
+      "pass": 48,
+      "parse_fail": 2
+    },
+    "cnn": {
+      "n": 51,
+      "pass": 3,
+      "parse_fail": 0
+    },
+    "fix": {
+      "n": 51,
+      "pass": 23,
+      "parse_fail": 0
+    },
+    "trim": {
+      "n": 51,
+      "pass": 41,
+      "parse_fail": 0
+    },
+    "grow": {
+      "n": 51,
+      "pass": 18,
+      "parse_fail": 3
+    }
+  },
+  "model": "/runs/reviews/followup/sft6-k100/checkpoint-final",
+  "label": "fu-k100-seen",
+  "seed": 999,
+  "count": 512,
+  "split": "generated",
+  "families": "mlp,ae,cnn,fix,trim,grow",
+  "repair": null,
+  "dump": "/runs/reviews/dumps/fu-k100-seen.jsonl"
+}

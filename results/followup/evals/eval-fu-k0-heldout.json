@@ -1,0 +1,37 @@
+{
+  "passed": 0,
+  "n": 204,
+  "pass_at_1": 0.0,
+  "parse_failures": 41,
+  "mean_reward": -0.055,
+  "per_family": {
+    "txf": {
+      "n": 51,
+      "pass": 0,
+      "parse_fail": 1
+    },
+    "gqa": {
+      "n": 51,
+      "pass": 0,
+      "parse_fail": 16
+    },
+    "norm": {
+      "n": 51,
+      "pass": 0,
+      "parse_fail": 8
+    },
+    "tower": {
+      "n": 51,
+      "pass": 0,
+      "parse_fail": 16
+    }
+  },
+  "model": "/runs/reviews/followup/sft6-k0/checkpoint-final",
+  "label": "fu-k0-heldout",
+  "seed": 999,
+  "count": 512,
+  "split": "generated",
+  "families": "txf,gqa,tower,norm",
+  "repair": null,
+  "dump": "/runs/reviews/dumps/fu-k0-heldout.jsonl"
+}

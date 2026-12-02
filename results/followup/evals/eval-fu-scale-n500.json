@@ -1,0 +1,67 @@
+{
+  "passed": 22,
+  "n": 192,
+  "pass_at_1": 0.115,
+  "parse_failures": 72,
+  "mean_reward": 0.028,
+  "per_family": {
+    "mlp": {
+      "n": 20,
+      "pass": 1,
+      "parse_fail": 5
+    },
+    "ae": {
+      "n": 20,
+      "pass": 0,
+      "parse_fail": 20
+    },
+    "cnn": {
+      "n": 19,
+      "pass": 0,
+      "parse_fail": 19
+    },
+    "txf": {
+      "n": 19,
+      "pass": 0,
+      "parse_fail": 3
+    },
+    "gqa": {
+      "n": 19,
+      "pass": 0,
+      "parse_fail": 7
+    },
+    "fix": {
+      "n": 19,
+      "pass": 1,
+      "parse_fail": 2
+    },
+    "trim": {
+      "n": 19,
+      "pass": 3,
+      "parse_fail": 3
+    },
+    "norm": {
+      "n": 19,
+      "pass": 17,
+      "parse_fail": 2
+    },
+    "tower": {
+      "n": 19,
+      "pass": 0,
+      "parse_fail": 1
+    },
+    "grow": {
+      "n": 19,
+      "pass": 0,
+      "parse_fail": 10
+    }
+  },
+  "model": "/runs/reviews/followup/scale-500/checkpoint-final",
+  "label": "fu-scale-n500",
+  "seed": 999,
+  "count": 192,
+  "split": "generated",
+  "families": null,
+  "repair": null,
+  "dump": "/runs/reviews/dumps/fu-scale-n500.jsonl"
+}

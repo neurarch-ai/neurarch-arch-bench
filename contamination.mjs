@@ -82,8 +82,12 @@ async function longestMatch(text) {
     if (n > words.length) continue;
     // Probe a few windows rather than all of them: a spec that appears online
     // appears as a whole, so any window suffices to detect it.
+    // --windows=every probes every window, which is what "no span of n words
+    // appears" actually claims; the other modes only sample one or three.
     const starts = new Set(
-      (args.windows === 'all'
+      (args.windows === 'every'
+        ? Array.from({ length: words.length - n + 1 }, (_, k) => k)
+        : args.windows === 'all'
         ? [0, Math.floor((words.length - n) / 2), words.length - n]
         : [Math.floor((words.length - n) / 2)]).filter(s => s >= 0));
     for (const s of starts) {
