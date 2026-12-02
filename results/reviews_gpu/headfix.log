@@ -1,0 +1,827 @@
+✓ Initialized. View run at 
+https://modal.com/apps/neurarch-ai/main/ap-fBP7M5slYOHsUDEj5lX1Xo
+Building image im-E1TtuateKRhmXdfnqddF6u
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install accelerate==1.3.0 datasets==3.2.0 'numpy<2' peft==0.14.0 transformers==4.51.3 trl==0.14.0
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting accelerate==1.3.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/accelerate/accelerate-1.3.0-py3-none-any.whl.metadata (19 kB)
+Collecting datasets==3.2.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/datasets/datasets-3.2.0-py3-none-any.whl.metadata (20 kB)
+Collecting numpy<2
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting peft==0.14.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/peft/peft-0.14.0-py3-none-any.whl.metadata (13 kB)
+Collecting transformers==4.51.3
+  Downloading http://pypi-mirror.modal.local:5555/simple/transformers/transformers-4.51.3-py3-none-any.whl.metadata (38 kB)
+Collecting trl==0.14.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/trl/trl-0.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting packaging>=20.0 (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting psutil (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/psutil/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting pyyaml (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.11/site-packages (from accelerate==1.3.0) (2.5.1+cu124)
+Collecting huggingface-hub>=0.21.0 (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.5.0-py3-none-any.whl.metadata (16 kB)
+Collecting safetensors>=0.4.3 (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/safetensors/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Requirement already satisfied: filelock in /usr/local/lib/python3.11/site-packages (from datasets==3.2.0) (3.32.3)
+Collecting pyarrow>=15.0.0 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting dill<0.3.9,>=0.3.0 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/dill/dill-0.3.8-py3-none-any.whl.metadata (10 kB)
+Collecting pandas (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting requests>=2.32.2 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm>=4.66.3 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting xxhash (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/xxhash/xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess<0.70.17 (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/multiprocess/multiprocess-0.70.16-py311-none-any.whl.metadata (7.2 kB)
+Collecting fsspec<=2024.9.0,>=2023.1.0 (from fsspec[http]<=2024.9.0,>=2023.1.0->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2024.9.0-py3-none-any.whl.metadata (11 kB)
+Collecting aiohttp (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/aiohttp/aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting huggingface-hub>=0.21.0 (from accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting regex!=2019.12.17 (from transformers==4.51.3)
+  Downloading http://pypi-mirror.modal.local:5555/simple/regex/regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting tokenizers<0.22,>=0.21 (from transformers==4.51.3)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tokenizers/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting rich (from trl==0.14.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/rich/rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub>=0.21.0->accelerate==1.3.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.11/site-packages (from huggingface-hub>=0.21.0->accelerate==1.3.0) (4.16.0)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/aiohappyeyeballs/aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/aiosignal/aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/attrs/attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/frozenlist/frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/multidict/multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/propcache/propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/yarl/yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.32.2->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.32.2->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests>=2.32.2->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: networkx in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.3.1.170)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (12.4.127)
+Requirement already satisfied: triton==3.1.0 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (3.1.0)
+Requirement already satisfied: sympy==1.13.1 in /usr/local/lib/python3.11/site-packages (from torch>=2.0.0->accelerate==1.3.0) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.11/site-packages (from sympy==1.13.1->torch>=2.0.0->accelerate==1.3.0) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.11/site-packages (from jinja2->torch>=2.0.0->accelerate==1.3.0) (3.0.3)
+INFO: pip is looking at multiple versions of pandas to determine which version is compatible with other requirements. This could take a while.
+Collecting pandas (from datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.1.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting python-dateutil>=2.8.2 (from pandas->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/python-dateutil/python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->pandas->datasets==3.2.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tzdata/tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->trl==0.14.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/markdown-it-py/markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->trl==0.14.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pygments/pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->trl==0.14.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/mdurl/mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/accelerate/accelerate-1.3.0-py3-none-any.whl (336 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/datasets/datasets-3.2.0-py3-none-any.whl (480 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/peft/peft-0.14.0-py3-none-any.whl (374 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/transformers/transformers-4.51.3-py3-none-any.whl (10.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 386.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/trl/trl-0.14.0-py3-none-any.whl (313 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 419.9 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/dill/dill-0.3.8-py3-none-any.whl (116 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2024.9.0-py3-none-any.whl (179 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 684.8 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 404.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/multiprocess/multiprocess-0.70.16-py311-none-any.whl (143 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tokenizers/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 466.1 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/aiohttp/aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 426.1 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/multidict/multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/yarl/yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/aiohappyeyeballs/aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/aiosignal/aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/attrs/attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/frozenlist/frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.20-py3-none-any.whl (69 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl (140 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/propcache/propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 322.7 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 392.1 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/regex/regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (813 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 813.5/813.5 kB 313.4 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/requests/requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/charset-normalizer/charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/urllib3/urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/safetensors/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.1/11.1 MB 293.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/python-dateutil/python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/psutil/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/rich/rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pygments/pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 311.0 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/markdown-it-py/markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/mdurl/mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tzdata/tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/xxhash/xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+Installing collected packages: xxhash, urllib3, tzdata, tqdm, safetensors, regex, pyyaml, pygments, pyarrow, psutil, propcache, packaging, numpy, multidict, mdurl, idna, hf-xet, fsspec, frozenlist, dill, charset_normalizer, certifi, attrs, aiohappyeyeballs, yarl, requests, python-dateutil, multiprocess, markdown-it-py, aiosignal, rich, pandas, huggingface-hub, aiohttp, tokenizers, accelerate, transformers, datasets, trl, peft
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.7.0
+    Uninstalling fsspec-2026.7.0:
+      Successfully uninstalled fsspec-2026.7.0
+
+Successfully installed accelerate-1.3.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 datasets-3.2.0 dill-0.3.8 frozenlist-1.8.0 fsspec-2024.9.0 hf-xet-1.8.0 huggingface-hub-0.36.2 idna-3.20 markdown-it-py-4.3.0 mdurl-0.1.2 multidict-7.2.1 multiprocess-0.70.16 numpy-1.26.4 packaging-26.4 pandas-3.0.6 peft-0.14.0 propcache-0.5.4 psutil-7.2.2 pyarrow-26.0.1 pygments-2.21.0 python-dateutil-4.0.0 pyyaml-6.0.4 regex-2026.11.30 requests-2.34.2 rich-15.0.0 safetensors-0.8.0 tokenizers-0.21.4 tqdm-4.70.1 transformers-4.51.3 trl-0.14.0 tzdata-2026.6 urllib3-2.8.0 xxhash-4.1.0 yarl-1.25.1
+
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 2.94s
+
+Built image im-E1TtuateKRhmXdfnqddF6u in 27.21s
+
+
+Building image im-f1YIHOkmxvBQ0XXFZcsQxJ
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/hf
+
+=> Step 2: ENV TOKENIZERS_PARALLELISM=false
+Saving image...
+Image saved, took 560.79ms
+
+Built image im-f1YIHOkmxvBQ0XXFZcsQxJ in 1.79s
+
+
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/xingao/Projects/ab-wt-faketensor/training/modal_reviews.py
+├── 🔨 Created mount /Users/xingao/Projects/ab-wt-faketensor
+├── 🔨 Created function evaluate.
+├── 🔨 Created function evaluate_new.
+└── 🔨 Created function sft_new.
+[run] python -u training/train_grpo.py --eval-only --model Qwen/Qwen2.5-1.5B-Instruct --env-url http://127.0.0.1:8737 --seed 999 --count 192 --split generated --max-completion 384 --dump /runs/reviews/dumps/headfix-untrained-1.5b.jsonl
+[run] python -u training/train_grpo.py --eval-only --model /runs/qwen1.5b-v3/sft/checkpoint-final --env-url http://127.0.0.1:8737 --seed 999 --count 192 --split generated --max-completion 384 --dump /runs/reviews/dumps/headfix-sft-1.5b.jsonl
+[run] python -u training/train_grpo.py --eval-only --model /runs/qwen1.5b-v3/grpo/checkpoint-final --env-url http://127.0.0.1:8737 --seed 999 --count 192 --split generated --max-completion 384 --dump /runs/reviews/dumps/headfix-grpo-1.5b.jsonl
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[FAIL] gen-mlp-0 score=80 reward=0.40  (7 components < min 9)
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[PASS] gen-mlp-0 score=84 reward=1.42
+[PARSE-FAIL] gen-ae-1
+[PASS] gen-ae-1 score=63 reward=1.31
+[PASS] gen-mlp-0 score=84 reward=1.42
+[PARSE-FAIL] gen-cnn-2
+[PASS] gen-cnn-2 score=80 reward=1.40
+[PASS] gen-ae-1 score=63 reward=1.31
+[PARSE-FAIL] gen-txf-3
+[PASS] gen-txf-3 score=63 reward=1.31
+[PASS] gen-cnn-2 score=80 reward=1.40
+[PARSE-FAIL] gen-gqa-4
+[FAIL] gen-fix-5 score=15 reward=0.07  (structural blocker: attn: embedDim 264 not divisible by numHeads 5; score 15 < min 50)
+[PASS] gen-gqa-4 score=77 reward=1.39
+[PASS] gen-trim-6 score=88 reward=1.44
+[PASS] gen-fix-5 score=60 reward=1.30
+[PASS] gen-txf-3 score=63 reward=1.31
+[FAIL] gen-norm-7 score=98 reward=0.49  (4 actions > max 3)
+[PASS] gen-trim-6 score=88 reward=1.44
+[PASS] gen-norm-7 score=94 reward=1.47
+[FAIL] gen-tower-8 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (19 vs 143); score 10 < min 50)
+[PARSE-FAIL] gen-grow-9
+[FAIL] gen-gqa-4 score=10 reward=0.05  (structural blocker: attn1: embedDim 25 not divisible by numHeads 4; score 10 < min 50)
+[PASS] gen-fix-5 score=60 reward=1.30
+[PARSE-FAIL] gen-mlp-10
+[PASS] gen-tower-8 score=88 reward=1.44
+[PASS] gen-trim-6 score=88 reward=1.44
+[PARSE-FAIL] gen-grow-9
+[PASS] gen-norm-7 score=94 reward=1.47
+[PARSE-FAIL] gen-ae-11
+[PARSE-FAIL] gen-mlp-10
+[PARSE-FAIL] gen-cnn-12
+[PASS] gen-tower-8 score=88 reward=1.44
+[PASS] gen-ae-11 score=63 reward=1.31
+[PASS] gen-grow-9 score=80 reward=1.40
+[PARSE-FAIL] gen-txf-13
+[FAIL] gen-gqa-14 score=15 reward=0.07  (structural blocker: gqa_block_1: groupedQueryAttention declares input width 512 but upstream emits 319; score 15 < min 50)
+[PARSE-FAIL] gen-fix-15
+[PASS] gen-cnn-12 score=84 reward=1.42
+[FAIL] gen-trim-16 score=78 reward=0.39  (params 8619986 > budget 2000000)
+[PASS] gen-norm-17 score=96 reward=1.48
+[PARSE-FAIL] gen-mlp-10
+[PASS] gen-txf-13 score=63 reward=1.31
+[PARSE-FAIL] gen-tower-18
+[PASS] gen-gqa-14 score=73 reward=1.36
+[FAIL] gen-grow-19 score=80 reward=0.40  (params 2096 < required minimum 400000)
+[FAIL] gen-fix-15 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 7; score 15 < min 50)
+[PASS] gen-ae-11 score=63 reward=1.31
+[PASS] gen-trim-16 score=88 reward=1.44
+[FAIL] gen-mlp-20 score=80 reward=0.40  (7 components < min 9)
+[PASS] gen-norm-17 score=94 reward=1.47
+[PASS] gen-cnn-12 score=84 reward=1.42
+[PARSE-FAIL] gen-ae-21
+[PASS] gen-tower-18 score=88 reward=1.44
+[PASS] gen-cnn-22 score=94 reward=1.47
+[FAIL] gen-grow-19 score=80 reward=0.40  (params 177744 < required minimum 400000)
+[PASS] gen-txf-13 score=63 reward=1.31
+[FAIL] gen-txf-23 score=15 reward=0.07  (structural blocker: cycle through linear_1, conv2d_1, conv2d_2, linear_2; score 15 < min 50)
+[PASS] gen-gqa-14 score=73 reward=1.36
+[PASS] gen-mlp-20 score=84 reward=1.42
+[FAIL] gen-fix-15 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 7; score 15 < min 50)
+[FAIL] gen-gqa-24 score=15 reward=0.07  (structural blocker: gqa_block_1: groupedQueryAttention declares input width 512 but upstream emits 308; score 15 < min 50)
+[PARSE-FAIL] gen-fix-25
+[PASS] gen-trim-16 score=88 reward=1.44
+[PASS] gen-ae-21 score=63 reward=1.31
+[PASS] gen-trim-26 score=80 reward=1.40
+[PASS] gen-norm-17 score=94 reward=1.47
+[FAIL] gen-norm-27 score=98 reward=0.49  (4 actions > max 3)
+[PASS] gen-cnn-22 score=80 reward=1.40
+[FAIL] gen-tower-28 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (99 vs 92); score 10 < min 50)
+[FAIL] gen-grow-29 score=80 reward=0.40  (params 1391 < required minimum 400000)
+[PASS] gen-txf-23 score=63 reward=1.31
+[PASS] gen-tower-18 score=88 reward=1.44
+[PARSE-FAIL] gen-mlp-30
+[PASS] gen-grow-19 score=80 reward=1.40
+[FAIL] gen-gqa-24 score=15 reward=0.07  (structural blocker: attn1: embedDim 13 not divisible by numHeads 2; score 15 < min 50)
+[FAIL] gen-fix-25 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 15 < min 50)
+[FAIL] gen-trim-26 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 1752 but upstream emits 408; score 10 < min 50)
+[PASS] gen-norm-27 score=94 reward=1.47
+[PARSE-FAIL] gen-ae-31
+[PASS] gen-mlp-20 score=84 reward=1.42
+[PARSE-FAIL] gen-cnn-32
+[PASS] gen-tower-28 score=88 reward=1.44
+[FAIL] gen-grow-29 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 13 but upstream emits 572; score 10 < min 50)
+[PASS] gen-ae-21 score=63 reward=1.31
+[PARSE-FAIL] gen-txf-33
+[PASS] gen-cnn-22 score=80 reward=1.40
+[PARSE-FAIL] gen-mlp-30
+[PARSE-FAIL] gen-gqa-34
+[PARSE-FAIL] gen-fix-35
+[FAIL] gen-trim-36 score=82 reward=0.41  (params 2297856 > budget 2000000)
+[PASS] gen-ae-31 score=63 reward=1.31
+[PASS] gen-txf-23 score=63 reward=1.31
+[PASS] gen-norm-37 score=100 reward=1.50
+[FAIL] gen-tower-38 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (244 vs 43); score 10 < min 50)
+[FAIL] gen-grow-39 score=80 reward=0.40  (params 1068 < required minimum 400000)
+[PASS] gen-cnn-32 score=84 reward=1.42
+[FAIL] gen-gqa-24 score=15 reward=0.07  (structural blocker: attn1: embedDim 13 not divisible by numHeads 2; score 15 < min 50)
+[FAIL] gen-fix-25 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 15 < min 50)
+[PASS] gen-trim-26 score=80 reward=1.40
+[FAIL] gen-mlp-40 score=80 reward=0.40  (7 components < min 9)
+[PASS] gen-txf-33 score=63 reward=1.31
+[PASS] gen-norm-27 score=94 reward=1.47
+[PARSE-FAIL] gen-ae-41
+[PARSE-FAIL] gen-gqa-34
+[FAIL] gen-fix-35 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 7; score 15 < min 50)
+[PARSE-FAIL] gen-cnn-42
+[PASS] gen-trim-36 score=84 reward=1.42
+[PASS] gen-tower-28 score=88 reward=1.44
+[FAIL] gen-grow-29 score=80 reward=0.40  (params 380952 < required minimum 400000)
+[PASS] gen-norm-37 score=100 reward=1.50
+[PARSE-FAIL] gen-txf-43
+[FAIL] gen-gqa-44 score=75 reward=0.38  (7 components < min 8; missing layer type "embedding")
+[FAIL] gen-fix-45 score=15 reward=0.07  (structural blocker: head: linear declares input width 120 but upstream emits 240; score 15 < min 50)
+[FAIL] gen-tower-38 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-grow-39 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 6 but upstream emits 72; score 10 < min 50)
+[PARSE-FAIL] gen-trim-46
+[PARSE-FAIL] gen-mlp-30
+[PASS] gen-norm-47 score=100 reward=1.50
+[FAIL] gen-tower-48 score=15 reward=0.07  (structural blocker: cycle through output, user_output_1, item_output_1, merge_layer; score 15 < min 50)
+[PASS] gen-mlp-40 score=84 reward=1.42
+[FAIL] gen-grow-49 score=80 reward=0.40  (params 656 < required minimum 400000)
+[PASS] gen-ae-31 score=63 reward=1.31
+[PASS] gen-ae-41 score=63 reward=1.31
+[FAIL] gen-mlp-50 score=80 reward=0.40  (7 components < min 9)
+[PASS] gen-cnn-32 score=84 reward=1.42
+[PARSE-FAIL] gen-ae-51
+[PASS] gen-cnn-42 score=84 reward=1.42
+[PARSE-FAIL] gen-cnn-52
+[PASS] gen-txf-33 score=63 reward=1.31
+[PASS] gen-txf-43 score=65 reward=1.32
+[PARSE-FAIL] gen-txf-53
+[PASS] gen-gqa-44 score=77 reward=1.39
+[PASS] gen-fix-45 score=60 reward=1.30
+[PASS] gen-trim-46 score=80 reward=1.40
+[PARSE-FAIL] gen-gqa-34
+[FAIL] gen-fix-35 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 7; score 15 < min 50)
+[PARSE-FAIL] gen-gqa-54
+[FAIL] gen-fix-55 score=15 reward=0.07  (structural blocker: attn: embedDim 232 not divisible by numHeads 6; score 15 < min 50)
+[PASS] gen-norm-47 score=100 reward=1.50
+[PASS] gen-trim-36 score=84 reward=1.42
+[FAIL] gen-trim-56 score=74 reward=0.37  (params 5622288 > budget 2000000)
+[PASS] gen-norm-57 score=96 reward=1.48
+[PASS] gen-norm-37 score=100 reward=1.50
+[FAIL] gen-tower-48 score=88 reward=0.44  (missing layer type "concatenate")[FAIL] gen-tower-58 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (193 vs 70); score 10 < min 50)
+
+[FAIL] gen-grow-49 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 7 but upstream emits 368; score 10 < min 50)
+[FAIL] gen-grow-59 score=80 reward=0.40  (params 6120 < required minimum 400000; 5 actions > max 4)
+[PASS] gen-mlp-50 score=84 reward=1.42
+[FAIL] gen-tower-38 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-mlp-60 score=80 reward=0.40  (7 components < min 9)
+[PASS] gen-grow-39 score=80 reward=1.40
+[PASS] gen-ae-51 score=63 reward=1.31
+[PARSE-FAIL] gen-ae-61
+[PASS] gen-mlp-40 score=84 reward=1.42
+[PASS] gen-cnn-52 score=84 reward=1.42
+[PARSE-FAIL] gen-cnn-62
+[PASS] gen-txf-53 score=60 reward=1.30
+[PASS] gen-ae-41 score=63 reward=1.31
+[PARSE-FAIL] gen-txf-63
+[FAIL] gen-gqa-64 score=58 reward=0.29  (4 components < min 6; missing layer type "embedding")
+[FAIL] gen-fix-65 score=15 reward=0.07  (structural blocker: attn: embedDim 488 not divisible by numHeads 5; score 15 < min 50)
+[PASS] gen-gqa-54 score=77 reward=1.39
+[FAIL] gen-fix-55 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 3; score 15 < min 50)
+[PASS] gen-trim-66 score=80 reward=1.40
+[PASS] gen-trim-56 score=84 reward=1.42
+[PASS] gen-norm-67 score=100 reward=1.50
+[PASS] gen-cnn-42 score=84 reward=1.42
+[PASS] gen-norm-57 score=94 reward=1.47
+[PARSE-FAIL] gen-tower-68
+[FAIL] gen-grow-69 score=80 reward=0.40  (params 1875 < required minimum 400000; 5 actions > max 4)
+[PASS] gen-txf-43 score=65 reward=1.32
+[PASS] gen-tower-58 score=88 reward=1.44
+[PARSE-FAIL] gen-grow-59
+[FAIL] gen-mlp-70 score=82 reward=0.41  (8 components < min 11)
+[PASS] gen-gqa-44 score=77 reward=1.39
+[FAIL] gen-ae-71 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_1, decode_layer_1; score 15 < min 50)
+[PASS] gen-mlp-60 score=84 reward=1.42
+[PASS] gen-fix-45 score=60 reward=1.30
+[PASS] gen-trim-46 score=80 reward=1.40
+[PASS] gen-ae-61 score=63 reward=1.31
+[PARSE-FAIL] gen-cnn-72
+[PASS] gen-norm-47 score=100 reward=1.50
+[PARSE-FAIL] gen-txf-73
+[PASS] gen-cnn-62 score=88 reward=1.44
+[FAIL] gen-gqa-74 score=77 reward=0.39  (8 components < min 10; missing layer type "groupedQueryAttention")
+[FAIL] gen-fix-75 score=15 reward=0.07  (structural blocker: attn: embedDim 510 not divisible by numHeads 7; score 15 < min 50)
+[FAIL] gen-tower-48 score=88 reward=0.44  (missing layer type "concatenate")
+[PASS] gen-trim-76 score=88 reward=1.44
+[PASS] gen-txf-63 score=65 reward=1.32
+[PASS] gen-norm-77 score=100 reward=1.50
+[PASS] gen-grow-49 score=80 reward=1.40
+[FAIL] gen-gqa-64 score=15 reward=0.07  (structural blocker: attn1: embedDim 124 not divisible by numHeads 16; score 15 < min 50)
+[FAIL] gen-tower-78 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (42 vs 236); score 10 < min 50)
+[PASS] gen-fix-65 score=60 reward=1.30
+[FAIL] gen-grow-79 score=80 reward=0.40  (params 5474 < required minimum 400000)
+[PASS] gen-trim-66 score=80 reward=1.40
+[PASS] gen-mlp-50 score=84 reward=1.42
+[PASS] gen-norm-67 score=100 reward=1.50
+[PARSE-FAIL] gen-mlp-80
+[PASS] gen-ae-51 score=63 reward=1.31
+[PARSE-FAIL] gen-ae-81
+[PASS] gen-tower-68 score=88 reward=1.44
+[FAIL] gen-grow-69 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 13 but upstream emits 578; score 10 < min 50)
+[PARSE-FAIL] gen-cnn-82
+[PASS] gen-cnn-52 score=84 reward=1.42
+[FAIL] gen-txf-83 score=63 reward=0.32  (missing layer type "embedding")
+[FAIL] gen-gqa-84 score=58 reward=0.29  (4 components < min 6; missing layer type "embedding")
+[PASS] gen-mlp-70 score=88 reward=1.44
+[PASS] gen-txf-53 score=60 reward=1.30
+[PARSE-FAIL] gen-fix-85
+[FAIL] gen-trim-86 score=70 reward=0.35  (params 5666066 > budget 2000000)
+[PASS] gen-ae-71 score=63 reward=1.31
+[PASS] gen-norm-87 score=100 reward=1.50
+[PASS] gen-gqa-54 score=77 reward=1.39
+[FAIL] gen-fix-55 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 3; score 15 < min 50)
+[PARSE-FAIL] gen-tower-88
+[PASS] gen-cnn-72 score=84 reward=1.42
+[PASS] gen-trim-56 score=84 reward=1.42
+[FAIL] gen-grow-89 score=80 reward=0.40  (params 6250 < required minimum 400000; 5 actions > max 4)
+[PASS] gen-norm-57 score=94 reward=1.47
+[PASS] gen-txf-73 score=63 reward=1.31
+[FAIL] gen-mlp-90 score=90 reward=0.45  (12 components < min 13)
+[PARSE-FAIL] gen-gqa-74
+[PASS] gen-fix-75 score=60 reward=1.30
+[PARSE-FAIL] gen-ae-91
+[PASS] gen-tower-58 score=88 reward=1.44
+[PASS] gen-trim-76 score=88 reward=1.44
+[PASS] gen-grow-59 score=80 reward=1.40
+[PASS] gen-norm-77 score=100 reward=1.50
+[PARSE-FAIL] gen-cnn-92
+[PARSE-FAIL] gen-txf-93
+[PASS] gen-mlp-60 score=84 reward=1.42
+[PASS] gen-tower-78 score=88 reward=1.44
+[FAIL] gen-grow-79 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 17 but upstream emits 386; score 10 < min 50)
+[FAIL] gen-gqa-94 score=77 reward=0.39  (8 components < min 10; missing layer type "groupedQueryAttention")
+[PARSE-FAIL] gen-fix-95
+[PASS] gen-ae-61 score=63 reward=1.31
+[FAIL] gen-trim-96 score=83 reward=0.41  (params 2236000 > budget 2000000)
+[PASS] gen-norm-97 score=100 reward=1.50
+[PASS] gen-mlp-80 score=90 reward=1.45
+[FAIL] gen-tower-98 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (117 vs 89); score 10 < min 50)
+[PASS] gen-ae-81 score=63 reward=1.31
+[FAIL] gen-grow-99 score=80 reward=0.40  (params 1000 < required minimum 400000)
+[PASS] gen-cnn-62 score=88 reward=1.44
+[PARSE-FAIL] gen-mlp-100
+[PASS] gen-cnn-82 score=88 reward=1.44
+[FAIL] gen-ae-101 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_1, decode_1; score 15 < min 50)
+[PASS] gen-txf-63 score=65 reward=1.32
+[PASS] gen-txf-83 score=60 reward=1.30
+[PASS] gen-cnn-102 score=94 reward=1.47
+[PASS] gen-gqa-64 score=73 reward=1.36
+[PASS] gen-fix-65 score=60 reward=1.30
+[PASS] gen-gqa-84 score=73 reward=1.36
+[FAIL] gen-fix-85 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 15 < min 50)
+[FAIL] gen-trim-86 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 2261 but upstream emits 754; score 10 < min 50)
+[PASS] gen-trim-66 score=80 reward=1.40
+[PARSE-FAIL] gen-txf-103
+[PASS] gen-norm-87 score=100 reward=1.50
+[FAIL] gen-gqa-104 score=15 reward=0.07  (structural blocker: gqa_block_1: groupedQueryAttention declares input width 512 but upstream emits 137; score 15 < min 50)
+[PASS] gen-norm-67 score=100 reward=1.50
+[FAIL] gen-fix-105 score=15 reward=0.07  (structural blocker: head: linear declares input width 81 but upstream emits 270; score 15 < min 50)
+[PASS] gen-trim-106 score=80 reward=1.40
+[PASS] gen-norm-107 score=100 reward=1.50
+[FAIL] gen-tower-88 score=15 reward=0.07  (structural blocker: head: linear declares input width 163 but upstream emits 162; score 15 < min 50)
+[FAIL] gen-tower-108 score=15 reward=0.07  (structural blocker: cycle through output, user_output_1, item_output_1, merge_layer; score 15 < min 50)
+[FAIL] gen-grow-89 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 23 but upstream emits 572; score 10 < min 50)
+[FAIL] gen-grow-109 score=80 reward=0.40  (params 9632 < required minimum 400000)
+[FAIL] gen-tower-68 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-grow-69 score=15 reward=0.07  (structural blocker: head: linear declares input width 13 but upstream emits 578; score 15 < min 50)
+[PASS] gen-mlp-110 score=84 reward=1.42
+[PARSE-FAIL] gen-mlp-90
+[FAIL] gen-ae-111 score=58 reward=0.29  (4 components < min 6)
+[PASS] gen-ae-91 score=63 reward=1.31
+[PASS] gen-cnn-112 score=94 reward=1.47[PASS] gen-mlp-70 score=88 reward=1.44
+
+[PARSE-FAIL] gen-txf-113
+[PASS] gen-ae-71 score=63 reward=1.31
+[PARSE-FAIL] gen-cnn-92
+[FAIL] gen-gqa-114 score=75 reward=0.38  (7 components < min 8; missing layer type "embedding")
+[PARSE-FAIL] gen-fix-115
+[PASS] gen-txf-93 score=63 reward=1.31
+[PARSE-FAIL] gen-trim-116
+[PASS] gen-cnn-72 score=84 reward=1.42
+[PASS] gen-norm-117 score=100 reward=1.50
+[PARSE-FAIL] gen-gqa-94
+[FAIL] gen-fix-95 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 15 < min 50)
+[PASS] gen-txf-73 score=63 reward=1.31
+[FAIL] gen-tower-118 score=15 reward=0.07  (structural blocker: cycle through output, user_output_1, item_output_1, merge_layer; score 15 < min 50)
+[FAIL] gen-trim-96 score=15 reward=0.07  (structural blocker: head: linear declares input width 3948 but upstream emits 707; score 15 < min 50)
+[FAIL] gen-grow-119 score=80 reward=0.40  (params 4680 < required minimum 400000; 5 actions > max 4)
+[PASS] gen-norm-97 score=100 reward=1.50
+[FAIL] gen-mlp-120 score=80 reward=0.40  (7 components < min 9)
+[PARSE-FAIL] gen-gqa-74
+[PASS] gen-fix-75 score=60 reward=1.30
+[PASS] gen-tower-98 score=88 reward=1.44[PARSE-FAIL] gen-ae-121
+
+[FAIL] gen-grow-99 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 6 but upstream emits 58; score 10 < min 50)
+[PASS] gen-trim-76 score=88 reward=1.44
+[PASS] gen-cnn-122 score=94 reward=1.47
+[PASS] gen-norm-77 score=100 reward=1.50
+[PARSE-FAIL] gen-txf-123
+[PARSE-FAIL] gen-mlp-100
+[FAIL] gen-gqa-124 score=15 reward=0.07  (structural blocker: cycle through input, output, gqa_block_1, linear_head; score 15 < min 50)
+[FAIL] gen-fix-125 score=15 reward=0.07  (structural blocker: attn: embedDim 302 not divisible by numHeads 5; score 15 < min 50)
+[PASS] gen-ae-101 score=63 reward=1.31
+[FAIL] gen-trim-126 score=74 reward=0.37  (params 5508796 > budget 2000000)
+[PASS] gen-tower-78 score=88 reward=1.44
+[PASS] gen-norm-127 score=100 reward=1.50
+[PASS] gen-grow-79 score=80 reward=1.40
+[PASS] gen-cnn-102 score=80 reward=1.40
+[FAIL] gen-tower-128 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (114 vs 188); score 10 < min 50)
+[FAIL] gen-grow-129 score=80 reward=0.40  (params 6750 < required minimum 400000)
+[PASS] gen-txf-103 score=65 reward=1.32
+[PARSE-FAIL] gen-mlp-130
+[PASS] gen-gqa-104 score=73 reward=1.36
+[PASS] gen-mlp-80 score=90 reward=1.45[PASS] gen-fix-105 score=60 reward=1.30
+
+[FAIL] gen-trim-106 score=15 reward=0.07  (structural blocker: head: linear declares input width 2173 but upstream emits 589; score 15 < min 50)
+[PARSE-FAIL] gen-ae-131
+[PASS] gen-norm-107 score=100 reward=1.50
+[PASS] gen-ae-81 score=63 reward=1.31
+[PARSE-FAIL] gen-cnn-132
+[FAIL] gen-tower-108 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-grow-109 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 21 but upstream emits 568; score 10 < min 50)
+[PARSE-FAIL] gen-txf-133
+[PASS] gen-cnn-82 score=88 reward=1.44
+[FAIL] gen-gqa-134 score=77 reward=0.39  (8 components < min 10; missing layer type "groupedQueryAttention")
+[FAIL] gen-fix-135 score=15 reward=0.07  (structural blocker: attn: embedDim 446 not divisible by numHeads 5; score 15 < min 50)
+[PASS] gen-mlp-110 score=84 reward=1.42
+[PASS] gen-trim-136 score=84 reward=1.42
+[PASS] gen-txf-83 score=60 reward=1.30
+[PASS] gen-norm-137 score=96 reward=1.48
+[PASS] gen-ae-111 score=63 reward=1.31
+[FAIL] gen-tower-138 score=15 reward=0.07  (structural blocker: cycle through output, user_output_1, item_output_1, user_output_2, item_output_2, merge; score 15 < min 50)
+[PASS] gen-gqa-84 score=73 reward=1.36
+[FAIL] gen-fix-85 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 15 < min 50)
+[FAIL] gen-grow-139 score=80 reward=0.40  (params 2144 < required minimum 400000)
+[PASS] gen-cnn-112 score=80 reward=1.40
+[PASS] gen-trim-86 score=80 reward=1.40
+[FAIL] gen-mlp-140 score=80 reward=0.40  (7 components < min 9)
+[PASS] gen-txf-113 score=63 reward=1.31
+[PASS] gen-norm-87 score=100 reward=1.50
+[FAIL] gen-ae-141 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_1, decode_layer_1; score 15 < min 50)
+[PASS] gen-gqa-114 score=77 reward=1.39
+[FAIL] gen-fix-115 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 7; score 15 < min 50)
+[FAIL] gen-trim-116 score=15 reward=0.07  (structural blocker: head: linear declares input width 1928 but upstream emits 470; score 15 < min 50)
+[PARSE-FAIL] gen-cnn-142
+[FAIL] gen-tower-88 score=15 reward=0.07  (structural blocker: head: linear declares input width 163 but upstream emits 162; score 15 < min 50)
+[PASS] gen-norm-117 score=100 reward=1.50
+[FAIL] gen-grow-89 score=15 reward=0.07  (structural blocker: head: linear declares input width 23 but upstream emits 572; score 15 < min 50)
+[PARSE-FAIL] gen-txf-143
+[FAIL] gen-gqa-144 score=15 reward=0.07  (structural blocker: gqa_block_1: groupedQueryAttention declares input width 768 but upstream emits 238; score 15 < min 50)
+[FAIL] gen-tower-118 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-fix-145 score=15 reward=0.07  (structural blocker: attn: embedDim 388 not divisible by numHeads 5; score 15 < min 50)
+[FAIL] gen-grow-119 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 11 but upstream emits 368; score 10 < min 50)
+[PARSE-FAIL] gen-trim-146
+[PASS] gen-norm-147 score=100 reward=1.50
+[PARSE-FAIL] gen-mlp-90
+[PASS] gen-mlp-120 score=84 reward=1.42
+[FAIL] gen-tower-148 score=15 reward=0.07  (structural blocker: cycle through output, user_output_linear, item_output_linear; score 15 < min 50)
+[PARSE-FAIL] gen-grow-149
+[PASS] gen-ae-91 score=63 reward=1.31
+[PASS] gen-ae-121 score=63 reward=1.31
+[PARSE-FAIL] gen-mlp-150[PASS] gen-cnn-122 score=80 reward=1.40
+
+[FAIL] gen-ae-151 score=15 reward=0.07  (structural blocker: cycle through input, output, encode_layer_1, decode_layer_1; score 15 < min 50)
+[PASS] gen-txf-123 score=60 reward=1.30
+[PASS] gen-cnn-92 score=88 reward=1.44
+[PASS] gen-gqa-124 score=73 reward=1.36
+[PASS] gen-fix-125 score=60 reward=1.30
+[PARSE-FAIL] gen-cnn-152
+[PASS] gen-trim-126 score=84 reward=1.42
+[PASS] gen-txf-93 score=63 reward=1.31
+[FAIL] gen-txf-153 score=60 reward=0.30  (missing layer type "embedding"; missing layer type "multiHeadAttention")
+[PASS] gen-norm-127 score=100 reward=1.50
+[PARSE-FAIL] gen-gqa-154
+[FAIL] gen-fix-155 score=10 reward=0.05  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 10 < min 50)
+[PASS] gen-trim-156 score=80 reward=1.40
+[PARSE-FAIL] gen-gqa-94
+[FAIL] gen-fix-95 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 15 < min 50)
+[FAIL] gen-tower-128 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-norm-157 score=98 reward=0.49  (4 actions > max 3)
+[PASS] gen-grow-129 score=80 reward=1.40
+[PASS] gen-trim-96 score=84 reward=1.42
+[FAIL] gen-tower-158 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (150 vs 99); score 10 < min 50)
+[PASS] gen-norm-97 score=100 reward=1.50
+[FAIL] gen-grow-159 score=80 reward=0.40  (params 4752 < required minimum 400000; 5 actions > max 4)
+[PARSE-FAIL] gen-mlp-130
+[PARSE-FAIL] gen-mlp-160
+[PASS] gen-ae-131 score=63 reward=1.31
+[PASS] gen-tower-98 score=88 reward=1.44
+[PARSE-FAIL] gen-ae-161
+[PASS] gen-grow-99 score=80 reward=1.40
+[PARSE-FAIL] gen-cnn-162
+[PARSE-FAIL] gen-cnn-132
+[FAIL] gen-txf-163 score=63 reward=0.32  (missing layer type "embedding")
+[PASS] gen-txf-133 score=65 reward=1.32
+[FAIL] gen-gqa-164 score=75 reward=0.38  (7 components < min 8; missing layer type "embedding")
+[PARSE-FAIL] gen-mlp-100
+[FAIL] gen-fix-165 score=15 reward=0.07  (structural blocker: attn: multiHeadAttention declares input width 480 but upstream emits 482; score 15 < min 50)
+[PASS] gen-trim-166 score=84 reward=1.42
+[PASS] gen-norm-167 score=100 reward=1.50
+[PASS] gen-ae-101 score=63 reward=1.31
+[FAIL] gen-gqa-134 score=5 reward=0.03  (structural blocker: attn1: embedDim 121 not divisible by numHeads 4; score 5 < min 50)
+[PASS] gen-fix-135 score=60 reward=1.30
+[FAIL] gen-tower-168 score=15 reward=0.07  (structural blocker: cycle through output, user_output_1, item_output_1, merge_layer; score 15 < min 50)
+[FAIL] gen-grow-169 score=80 reward=0.40  (params 5542 < required minimum 400000)
+[PASS] gen-trim-136 score=84 reward=1.42
+[PASS] gen-norm-137 score=94 reward=1.47
+[PASS] gen-cnn-102 score=80 reward=1.40
+[PARSE-FAIL] gen-mlp-170
+[PASS] gen-tower-138 score=88 reward=1.44
+[PASS] gen-txf-103 score=65 reward=1.32
+[FAIL] gen-grow-139 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 11 but upstream emits 562; score 10 < min 50)
+[PARSE-FAIL] gen-ae-171
+[PASS] gen-gqa-104 score=73 reward=1.36
+[PARSE-FAIL] gen-cnn-172
+[PASS] gen-fix-105 score=60 reward=1.30
+[PASS] gen-mlp-140 score=84 reward=1.42
+[PASS] gen-trim-106 score=80 reward=1.40
+[PARSE-FAIL] gen-txf-173
+[PASS] gen-ae-141 score=63 reward=1.31
+[PASS] gen-norm-107 score=100 reward=1.50
+[FAIL] gen-gqa-174 score=75 reward=0.38  (7 components < min 10; missing layer type "embedding")
+[FAIL] gen-fix-175 score=10 reward=0.05  (structural blocker: attn: embedDim 256 not divisible by numHeads 12; score 10 < min 50)
+[PASS] gen-cnn-142 score=84 reward=1.42
+[FAIL] gen-trim-176 score=82 reward=0.41  (params 2293760 > budget 2000000)
+[PASS] gen-norm-177 score=100 reward=1.50
+[PASS] gen-txf-143 score=63 reward=1.31
+[FAIL] gen-tower-108 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-tower-178 score=10 reward=0.05  (structural blocker: output: merges parents of differing widths (178 vs 86); score 10 < min 50)
+[PASS] gen-grow-109 score=80 reward=1.40
+[PASS] gen-gqa-144 score=73 reward=1.36
+[PASS] gen-fix-145 score=60 reward=1.30
+[FAIL] gen-grow-179 score=80 reward=0.40  (params 1344 < required minimum 400000; 5 actions > max 4)
+[FAIL] gen-trim-146 score=15 reward=0.07  (structural blocker: head: linear declares input width 2556 but upstream emits 708; score 15 < min 50)
+[FAIL] gen-mlp-180 score=80 reward=0.40  (7 components < min 9)
+[PASS] gen-norm-147 score=100 reward=1.50
+[PASS] gen-mlp-110 score=84 reward=1.42
+[PARSE-FAIL] gen-ae-181
+[PASS] gen-tower-148 score=88 reward=1.44
+[PASS] gen-ae-111 score=63 reward=1.31
+[FAIL] gen-grow-149 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 23 but upstream emits 568; score 10 < min 50)
+[PARSE-FAIL] gen-cnn-182
+[PASS] gen-cnn-112 score=80 reward=1.40
+[PASS] gen-mlp-150 score=88 reward=1.44
+[PARSE-FAIL] gen-txf-183
+[PASS] gen-txf-113 score=63 reward=1.31
+[PASS] gen-ae-151 score=63 reward=1.31
+[FAIL] gen-gqa-184 score=81 reward=0.41  (missing layer type "layerNorm")
+[FAIL] gen-fix-185 score=15 reward=0.07  (structural blocker: attn: embedDim 96 not divisible by numHeads 5; score 15 < min 50)
+[FAIL] gen-trim-186 score=74 reward=0.37  (params 3097850 > budget 2000000)
+[PASS] gen-norm-187 score=100 reward=1.50
+[PASS] gen-cnn-152 score=84 reward=1.42
+[FAIL] gen-tower-188 score=15 reward=0.07  (structural blocker: cycle through output, user_output_1, item_output_1, merge_layer; score 15 < min 50)
+[PASS] gen-gqa-114 score=77 reward=1.39
+[FAIL] gen-fix-115 score=15 reward=0.07  (structural blocker: attn: embedDim 416 not divisible by numHeads 7; score 15 < min 50)
+[FAIL] gen-grow-189 score=80 reward=0.40  (params 900 < required minimum 400000)
+[PASS] gen-txf-153 score=60 reward=1.30
+[FAIL] gen-trim-116 score=15 reward=0.07  (structural blocker: head: linear declares input width 1928 but upstream emits 470; score 15 < min 50)
+[PARSE-FAIL] gen-mlp-190
+[PASS] gen-norm-117 score=100 reward=1.50
+[PASS] gen-gqa-154 score=77 reward=1.39
+[FAIL] gen-fix-155 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 15 < min 50)
+[FAIL] gen-trim-156 score=15 reward=0.07  (structural blocker: head: linear declares input width 3101 but upstream emits 279; score 15 < min 50)
+[PASS] gen-norm-157 score=94 reward=1.47
+[PARSE-FAIL] gen-ae-191
+
+model=Qwen/Qwen2.5-1.5B-Instruct
+split: seed=999 count=192
+pass@1: 29/192 = 0.151
+parse failures: 72/192
+mean reward: 0.154
+{"passed": 29, "n": 192, "pass_at_1": 0.151, "parse_failures": 72, "mean_reward": 0.154, "model": "Qwen/Qwen2.5-1.5B-Instruct", "label": "headfix-untrained-1.5b", "seed": 999, "count": 192, "split": "generated", "families": null, "dump": "/runs/reviews/dumps/headfix-untrained-1.5b.jsonl"}
+[FAIL] gen-tower-118 score=88 reward=0.44  (missing layer type "concatenate")
+[PASS] gen-tower-158 score=88 reward=1.44
+[PASS] gen-grow-119 score=80 reward=1.40
+[FAIL] gen-grow-159 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 21 but upstream emits 368; score 10 < min 50)
+[PASS] gen-mlp-120 score=84 reward=1.42
+[PARSE-FAIL] gen-mlp-160
+[PASS] gen-ae-161 score=63 reward=1.31
+[PASS] gen-ae-121 score=63 reward=1.31
+[FAIL] gen-cnn-162 score=0 reward=0.00  (structural blocker: input does not reach output (disconnected); score 0 < min 50)
+[PASS] gen-cnn-122 score=80 reward=1.40
+[PASS] gen-txf-163 score=60 reward=1.30
+[PASS] gen-txf-123 score=60 reward=1.30
+[PASS] gen-gqa-164 score=77 reward=1.39
+[PASS] gen-fix-165 score=60 reward=1.30
+[PASS] gen-gqa-124 score=73 reward=1.36
+[PASS] gen-fix-125 score=60 reward=1.30
+[PASS] gen-trim-166 score=84 reward=1.42
+[PASS] gen-trim-126 score=84 reward=1.42
+[PASS] gen-norm-167 score=100 reward=1.50
+[PASS] gen-norm-127 score=100 reward=1.50
+[FAIL] gen-tower-168 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-grow-169 score=80 reward=0.40  (params 358846 < required minimum 400000)
+[FAIL] gen-tower-128 score=88 reward=0.44  (missing layer type "concatenate")
+[PASS] gen-grow-129 score=80 reward=1.40
+[PARSE-FAIL] gen-mlp-170
+[PASS] gen-ae-171 score=63 reward=1.31
+[PARSE-FAIL] gen-mlp-130
+[PASS] gen-cnn-172 score=80 reward=1.40
+[PASS] gen-txf-173 score=63 reward=1.31
+[PASS] gen-ae-131 score=63 reward=1.31
+[PARSE-FAIL] gen-gqa-174
+[FAIL] gen-fix-175 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 3; score 15 < min 50)
+[PASS] gen-trim-176 score=84 reward=1.42
+[PASS] gen-cnn-132 score=88 reward=1.44
+[PASS] gen-norm-177 score=100 reward=1.50
+[PASS] gen-txf-133 score=65 reward=1.32
+[PASS] gen-tower-178 score=88 reward=1.44
+[FAIL] gen-grow-179 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 11 but upstream emits 68; score 10 < min 50)
+[PASS] gen-mlp-180 score=84 reward=1.42
+[FAIL] gen-gqa-134 score=5 reward=0.03  (structural blocker: attn1: embedDim 121 not divisible by numHeads 2; score 5 < min 50)
+[PASS] gen-fix-135 score=60 reward=1.30
+[PASS] gen-trim-136 score=84 reward=1.42
+[PASS] gen-ae-181 score=63 reward=1.31
+[PASS] gen-norm-137 score=94 reward=1.47
+[PASS] gen-cnn-182 score=80 reward=1.40
+[PASS] gen-txf-183 score=63 reward=1.31
+[PASS] gen-tower-138 score=88 reward=1.44
+[PASS] gen-grow-139 score=80 reward=1.40
+[PASS] gen-gqa-184 score=77 reward=1.39
+[PASS] gen-fix-185 score=60 reward=1.30
+[FAIL] gen-trim-186 score=15 reward=0.07  (structural blocker: head: linear declares input width 1670 but upstream emits 345; score 15 < min 50)
+[PASS] gen-norm-187 score=100 reward=1.50
+[PASS] gen-mlp-140 score=84 reward=1.42
+[FAIL] gen-tower-188 score=88 reward=0.44  (missing layer type "concatenate")
+[PASS] gen-ae-141 score=63 reward=1.31
+[FAIL] gen-grow-189 score=10 reward=0.05  (structural blocker: fc2: linear declares input width 6 but upstream emits 32; score 10 < min 50)
+[PASS] gen-cnn-142 score=84 reward=1.42
+[PARSE-FAIL] gen-mlp-190
+[PASS] gen-ae-191 score=63 reward=1.31
+
+model=/runs/qwen1.5b-v3/sft/checkpoint-final
+split: seed=999 count=192
+pass@1: 131/192 = 0.682
+parse failures: 16/192
+mean reward: 0.936
+[PASS] gen-txf-143 score=63 reward=1.31
+{"passed": 131, "n": 192, "pass_at_1": 0.682, "parse_failures": 16, "mean_reward": 0.936, "model": "/runs/qwen1.5b-v3/sft/checkpoint-final", "label": "headfix-sft-1.5b", "seed": 999, "count": 192, "split": "generated", "families": null, "dump": "/runs/reviews/dumps/headfix-sft-1.5b.jsonl"}
+[PASS] gen-gqa-144 score=73 reward=1.36
+[PASS] gen-fix-145 score=60 reward=1.30
+[PASS] gen-trim-146 score=84 reward=1.42
+[PASS] gen-norm-147 score=100 reward=1.50
+[PASS] gen-tower-148 score=88 reward=1.44
+[FAIL] gen-grow-149 score=80 reward=0.40  (params 391230 < required minimum 400000)
+[PASS] gen-mlp-150 score=88 reward=1.44
+[PASS] gen-ae-151 score=63 reward=1.31
+[PASS] gen-cnn-152 score=84 reward=1.42
+[PASS] gen-txf-153 score=60 reward=1.30
+[PASS] gen-gqa-154 score=77 reward=1.39
+[FAIL] gen-fix-155 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 5; score 15 < min 50)
+[PASS] gen-trim-156 score=80 reward=1.40
+[PASS] gen-norm-157 score=94 reward=1.47
+[FAIL] gen-tower-158 score=88 reward=0.44  (missing layer type "concatenate")
+[PASS] gen-grow-159 score=80 reward=1.40
+[PARSE-FAIL] gen-mlp-160
+[PASS] gen-ae-161 score=63 reward=1.31
+[PASS] gen-cnn-162 score=88 reward=1.44
+[PASS] gen-txf-163 score=60 reward=1.30
+[PASS] gen-gqa-164 score=77 reward=1.39
+[PASS] gen-fix-165 score=60 reward=1.30
+[PASS] gen-trim-166 score=84 reward=1.42
+[PASS] gen-norm-167 score=100 reward=1.50
+[FAIL] gen-tower-168 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-grow-169 score=80 reward=0.40  (params 358846 < required minimum 400000)
+[PARSE-FAIL] gen-mlp-170
+[PASS] gen-ae-171 score=63 reward=1.31
+[PASS] gen-cnn-172 score=80 reward=1.40
+[PASS] gen-txf-173 score=63 reward=1.31
+[FAIL] gen-gqa-174 score=15 reward=0.07  (structural blocker: input does not reach output (disconnected); score 15 < min 50)
+[FAIL] gen-fix-175 score=15 reward=0.07  (structural blocker: attn: numHeads 4 not divisible by numKVHeads 3; score 15 < min 50)
+[PASS] gen-trim-176 score=84 reward=1.42
+[PASS] gen-norm-177 score=100 reward=1.50
+[PASS] gen-tower-178 score=88 reward=1.44
+[PASS] gen-grow-179 score=80 reward=1.40
+[PASS] gen-mlp-180 score=84 reward=1.42
+[PASS] gen-ae-181 score=63 reward=1.31
+[PASS] gen-cnn-182 score=80 reward=1.40
+[PASS] gen-txf-183 score=63 reward=1.31
+[PASS] gen-gqa-184 score=77 reward=1.39
+[PASS] gen-fix-185 score=60 reward=1.30
+[PASS] gen-trim-186 score=80 reward=1.40
+[PASS] gen-norm-187 score=100 reward=1.50
+[FAIL] gen-tower-188 score=88 reward=0.44  (missing layer type "concatenate")
+[FAIL] gen-grow-189 score=80 reward=0.40  (params 122560 < required minimum 400000)
+[PARSE-FAIL] gen-mlp-190
+[PASS] gen-ae-191 score=63 reward=1.31
+
+model=/runs/qwen1.5b-v3/grpo/checkpoint-final
+split: seed=999 count=192
+pass@1: 151/192 = 0.786
+parse failures: 11/192
+mean reward: 1.099
+{"passed": 151, "n": 192, "pass_at_1": 0.786, "parse_failures": 11, "mean_reward": 1.099, "model": "/runs/qwen1.5b-v3/grpo/checkpoint-final", "label": "headfix-grpo-1.5b", "seed": 999, "count": 192, "split": "generated", "families": null, "dump": "/runs/reviews/dumps/headfix-grpo-1.5b.jsonl"}
+{"label": "headfix-untrained-1.5b", "passed": 29, "n": 192, "pass_at_1": 0.151, "parse_failures": 72, "error": null}
+{"label": "headfix-sft-1.5b", "passed": 131, "n": 192, "pass_at_1": 0.682, "parse_failures": 16, "error": null}
+{"label": "headfix-grpo-1.5b", "passed": 151, "n": 192, "pass_at_1": 0.786, "parse_failures": 11, "error": null}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/neurarch-ai/main/ap-fBP7M5slYOHsUDEj5lX1Xo

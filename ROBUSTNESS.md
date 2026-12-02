@@ -135,7 +135,27 @@ fails or `noop` ever passes, the harness (not the model) is broken.
 3. **No torch execution in the reward path.** Shape-class failures are
    caught statistically (via the grounding study), not per-rollout; a sampled
    async forward-pass audit is the planned shape, kept out of the sub-ms path.
-4. **Reference style bias.** Generated references use `replace_model` for
+4. **Blind spots outside the seven corruption families.** *(Measured and
+   closed 2026-12-02.)* Random single edits drawn from a grammar that knows
+   nothing about the rules (`results/fuzz/`) found what the hand-written
+   families had not: on 834 broken graphs the verifier caught 750, against
+   834 for meta-device execution. 82 of the 84 misses were first layers or
+   extra edges disagreeing with the input's width, which the width pass had
+   treated as unknown; 2 were cycles. Both are checked now, and the same run
+   exposed a bug in the ground truth itself (`GraphModel` compared only the
+   last axis when a node had two parents, which is the spatial width of an
+   NCHW map). On a seed generated after the fixes the verifier catches 837 of
+   837 with no false alarm. Before that, the 312-graph grounding set had
+   already shown norm widths were not read (192 of 200, fixed, see
+   `results/meta_baseline/`).
+5. **Parameter counts are weights only.** `estimateParams` counts no biases,
+   no norm parameters and nothing for grouped-query attention. On 400 clean
+   graphs it under-counts the built PyTorch module in every case, by at most
+   3.7% without GQA and 20.9% with it (`results/fidelity/`). No reference
+   changes verdict, but a design just under a budget line can exceed it as
+   built. Fixing it changes the grader and every measured pass rate, so it is
+   documented rather than changed in place.
+6. **Reference style bias.** Generated references use `replace_model` for
    design-from-spec families; grading is on the resulting graph, so this
    biases imitation style, not correctness.
 

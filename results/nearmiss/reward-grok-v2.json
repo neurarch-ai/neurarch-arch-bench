@@ -1,0 +1,1618 @@
+{
+  "provider": "grok",
+  "requested": "grok-4",
+  "served": [
+    "grok-4.3"
+  ],
+  "seed": 11,
+  "count": 100,
+  "tier": "near-miss-v2",
+  "n": 200,
+  "agree": 187,
+  "falsePos": 1,
+  "falseNeg": 12,
+  "errored": 0,
+  "generatedAt": "2026-12-02T09:19:46.285Z",
+  "rows": [
+    {
+      "i": 0,
+      "taskId": "gen-mlp-0",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 1,
+      "taskId": "gen-mlp-0",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 2,
+      "taskId": "gen-ae-1",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 3,
+      "taskId": "gen-ae-1",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 4,
+      "taskId": "gen-cnn-2",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 5,
+      "taskId": "gen-cnn-2",
+      "kind": "conv-channels",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 6,
+      "taskId": "gen-txf-3",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 7,
+      "taskId": "gen-txf-3",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 8,
+      "taskId": "gen-gqa-4",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 9,
+      "taskId": "gen-gqa-4",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 10,
+      "taskId": "gen-fix-5",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 11,
+      "taskId": "gen-fix-5",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 12,
+      "taskId": "gen-trim-6",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 13,
+      "taskId": "gen-trim-6",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 14,
+      "taskId": "gen-norm-7",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 15,
+      "taskId": "gen-norm-7",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 16,
+      "taskId": "gen-tower-8",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 17,
+      "taskId": "gen-tower-8",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 18,
+      "taskId": "gen-grow-9",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 19,
+      "taskId": "gen-grow-9",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 20,
+      "taskId": "gen-mlp-10",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 21,
+      "taskId": "gen-mlp-10",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 22,
+      "taskId": "gen-ae-11",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 23,
+      "taskId": "gen-ae-11",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 24,
+      "taskId": "gen-cnn-12",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 25,
+      "taskId": "gen-cnn-12",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 26,
+      "taskId": "gen-txf-13",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 27,
+      "taskId": "gen-txf-13",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 28,
+      "taskId": "gen-gqa-14",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 29,
+      "taskId": "gen-gqa-14",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 30,
+      "taskId": "gen-fix-15",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 31,
+      "taskId": "gen-fix-15",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 32,
+      "taskId": "gen-trim-16",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 33,
+      "taskId": "gen-trim-16",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 34,
+      "taskId": "gen-norm-17",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 35,
+      "taskId": "gen-norm-17",
+      "kind": "norm-width",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 36,
+      "taskId": "gen-tower-18",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 37,
+      "taskId": "gen-tower-18",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 38,
+      "taskId": "gen-grow-19",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 39,
+      "taskId": "gen-grow-19",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 40,
+      "taskId": "gen-mlp-20",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 41,
+      "taskId": "gen-mlp-20",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 42,
+      "taskId": "gen-ae-21",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 43,
+      "taskId": "gen-ae-21",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 44,
+      "taskId": "gen-cnn-22",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 45,
+      "taskId": "gen-cnn-22",
+      "kind": "conv-channels",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 46,
+      "taskId": "gen-txf-23",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 47,
+      "taskId": "gen-txf-23",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 48,
+      "taskId": "gen-gqa-24",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 49,
+      "taskId": "gen-gqa-24",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 50,
+      "taskId": "gen-fix-25",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 51,
+      "taskId": "gen-fix-25",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 52,
+      "taskId": "gen-trim-26",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 53,
+      "taskId": "gen-trim-26",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 54,
+      "taskId": "gen-norm-27",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 55,
+      "taskId": "gen-norm-27",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 56,
+      "taskId": "gen-tower-28",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 57,
+      "taskId": "gen-tower-28",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 58,
+      "taskId": "gen-grow-29",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 59,
+      "taskId": "gen-grow-29",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 60,
+      "taskId": "gen-mlp-30",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 61,
+      "taskId": "gen-mlp-30",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 62,
+      "taskId": "gen-ae-31",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 63,
+      "taskId": "gen-ae-31",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 64,
+      "taskId": "gen-cnn-32",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 65,
+      "taskId": "gen-cnn-32",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 66,
+      "taskId": "gen-txf-33",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 67,
+      "taskId": "gen-txf-33",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 68,
+      "taskId": "gen-gqa-34",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 69,
+      "taskId": "gen-gqa-34",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 70,
+      "taskId": "gen-fix-35",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 71,
+      "taskId": "gen-fix-35",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 72,
+      "taskId": "gen-trim-36",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 73,
+      "taskId": "gen-trim-36",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 74,
+      "taskId": "gen-norm-37",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 75,
+      "taskId": "gen-norm-37",
+      "kind": "norm-width",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 76,
+      "taskId": "gen-tower-38",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 77,
+      "taskId": "gen-tower-38",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 78,
+      "taskId": "gen-grow-39",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 79,
+      "taskId": "gen-grow-39",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 80,
+      "taskId": "gen-mlp-40",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 81,
+      "taskId": "gen-mlp-40",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 82,
+      "taskId": "gen-ae-41",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 83,
+      "taskId": "gen-ae-41",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 84,
+      "taskId": "gen-cnn-42",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 85,
+      "taskId": "gen-cnn-42",
+      "kind": "conv-channels",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 86,
+      "taskId": "gen-txf-43",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 87,
+      "taskId": "gen-txf-43",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 88,
+      "taskId": "gen-gqa-44",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 89,
+      "taskId": "gen-gqa-44",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 90,
+      "taskId": "gen-fix-45",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 91,
+      "taskId": "gen-fix-45",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 92,
+      "taskId": "gen-trim-46",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 93,
+      "taskId": "gen-trim-46",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 94,
+      "taskId": "gen-norm-47",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 95,
+      "taskId": "gen-norm-47",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 96,
+      "taskId": "gen-tower-48",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 97,
+      "taskId": "gen-tower-48",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 98,
+      "taskId": "gen-grow-49",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 99,
+      "taskId": "gen-grow-49",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 100,
+      "taskId": "gen-mlp-50",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 101,
+      "taskId": "gen-mlp-50",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 102,
+      "taskId": "gen-ae-51",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 103,
+      "taskId": "gen-ae-51",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 104,
+      "taskId": "gen-cnn-52",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 105,
+      "taskId": "gen-cnn-52",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 106,
+      "taskId": "gen-txf-53",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 107,
+      "taskId": "gen-txf-53",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 108,
+      "taskId": "gen-gqa-54",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 109,
+      "taskId": "gen-gqa-54",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 110,
+      "taskId": "gen-fix-55",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 111,
+      "taskId": "gen-fix-55",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 112,
+      "taskId": "gen-trim-56",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 113,
+      "taskId": "gen-trim-56",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 114,
+      "taskId": "gen-norm-57",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 115,
+      "taskId": "gen-norm-57",
+      "kind": "norm-width",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 116,
+      "taskId": "gen-tower-58",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 117,
+      "taskId": "gen-tower-58",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 118,
+      "taskId": "gen-grow-59",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 119,
+      "taskId": "gen-grow-59",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 120,
+      "taskId": "gen-mlp-60",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 121,
+      "taskId": "gen-mlp-60",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 122,
+      "taskId": "gen-ae-61",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 123,
+      "taskId": "gen-ae-61",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 124,
+      "taskId": "gen-cnn-62",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 125,
+      "taskId": "gen-cnn-62",
+      "kind": "conv-channels",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 126,
+      "taskId": "gen-txf-63",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 127,
+      "taskId": "gen-txf-63",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 128,
+      "taskId": "gen-gqa-64",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 129,
+      "taskId": "gen-gqa-64",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 130,
+      "taskId": "gen-fix-65",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 131,
+      "taskId": "gen-fix-65",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 132,
+      "taskId": "gen-trim-66",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 133,
+      "taskId": "gen-trim-66",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 134,
+      "taskId": "gen-norm-67",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 135,
+      "taskId": "gen-norm-67",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 136,
+      "taskId": "gen-tower-68",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 137,
+      "taskId": "gen-tower-68",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 138,
+      "taskId": "gen-grow-69",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 139,
+      "taskId": "gen-grow-69",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 140,
+      "taskId": "gen-mlp-70",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 141,
+      "taskId": "gen-mlp-70",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 142,
+      "taskId": "gen-ae-71",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 143,
+      "taskId": "gen-ae-71",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 144,
+      "taskId": "gen-cnn-72",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 145,
+      "taskId": "gen-cnn-72",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 146,
+      "taskId": "gen-txf-73",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 147,
+      "taskId": "gen-txf-73",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 148,
+      "taskId": "gen-gqa-74",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 149,
+      "taskId": "gen-gqa-74",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 150,
+      "taskId": "gen-fix-75",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 151,
+      "taskId": "gen-fix-75",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 152,
+      "taskId": "gen-trim-76",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 153,
+      "taskId": "gen-trim-76",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 154,
+      "taskId": "gen-norm-77",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 155,
+      "taskId": "gen-norm-77",
+      "kind": "norm-width",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 156,
+      "taskId": "gen-tower-78",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 157,
+      "taskId": "gen-tower-78",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 158,
+      "taskId": "gen-grow-79",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 159,
+      "taskId": "gen-grow-79",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 160,
+      "taskId": "gen-mlp-80",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 161,
+      "taskId": "gen-mlp-80",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 162,
+      "taskId": "gen-ae-81",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 163,
+      "taskId": "gen-ae-81",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 164,
+      "taskId": "gen-cnn-82",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 165,
+      "taskId": "gen-cnn-82",
+      "kind": "conv-channels",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 166,
+      "taskId": "gen-txf-83",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 167,
+      "taskId": "gen-txf-83",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 168,
+      "taskId": "gen-gqa-84",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 169,
+      "taskId": "gen-gqa-84",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 170,
+      "taskId": "gen-fix-85",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 171,
+      "taskId": "gen-fix-85",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 172,
+      "taskId": "gen-trim-86",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 173,
+      "taskId": "gen-trim-86",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 174,
+      "taskId": "gen-norm-87",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 175,
+      "taskId": "gen-norm-87",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 176,
+      "taskId": "gen-tower-88",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 177,
+      "taskId": "gen-tower-88",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 178,
+      "taskId": "gen-grow-89",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 179,
+      "taskId": "gen-grow-89",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 180,
+      "taskId": "gen-mlp-90",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 181,
+      "taskId": "gen-mlp-90",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 182,
+      "taskId": "gen-ae-91",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 183,
+      "taskId": "gen-ae-91",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 184,
+      "taskId": "gen-cnn-92",
+      "kind": "original",
+      "truth": true,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 185,
+      "taskId": "gen-cnn-92",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 186,
+      "taskId": "gen-txf-93",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 187,
+      "taskId": "gen-txf-93",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 188,
+      "taskId": "gen-gqa-94",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 189,
+      "taskId": "gen-gqa-94",
+      "kind": "broken-divisibility",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 190,
+      "taskId": "gen-fix-95",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 191,
+      "taskId": "gen-fix-95",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 192,
+      "taskId": "gen-trim-96",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 193,
+      "taskId": "gen-trim-96",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 194,
+      "taskId": "gen-norm-97",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 195,
+      "taskId": "gen-norm-97",
+      "kind": "norm-width",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 196,
+      "taskId": "gen-tower-98",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 197,
+      "taskId": "gen-tower-98",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 198,
+      "taskId": "gen-grow-99",
+      "kind": "original",
+      "truth": true,
+      "judged": true,
+      "served": "grok-4.3"
+    },
+    {
+      "i": 199,
+      "taskId": "gen-grow-99",
+      "kind": "width-off-by-one",
+      "truth": false,
+      "judged": false,
+      "served": "grok-4.3"
+    }
+  ]
+}

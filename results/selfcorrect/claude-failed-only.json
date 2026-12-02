@@ -1,0 +1,5901 @@
+{
+  "split": {
+    "kind": "generated",
+    "count": 120,
+    "seed": 7
+  },
+  "turns": 3,
+  "feedback": "failed-only",
+  "generatedAt": "2026-12-02T09:44:30.993Z",
+  "results": [
+    {
+      "provider": "claude",
+      "model": "claude-sonnet-4-6",
+      "n": 120,
+      "singleShot": 0.65,
+      "withVerifier": 0.8,
+      "liftPoints": 15,
+      "errors": 0,
+      "rescuedBy": {
+        "turn2": 14,
+        "turn3": 4
+      }
+    }
+  ],
+  "rows": [
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-0",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1940,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-1",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 2531,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-2",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1085,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-3",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1458,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-4",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5817,
+      "finalFailures": [
+        "structural blocker: classifier_head: linear declares input width 25856 but upstream emits 256",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "n-b1",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                101
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b3"
+            ]
+          },
+          {
+            "id": "n-b3",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 30000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "n-b1"
+            ],
+            "outputs": [
+              "n-b5"
+            ]
+          },
+          {
+            "id": "n-b5",
+            "type": "groupedQueryAttention",
+            "name": "gqa_1",
+            "params": {
+              "embedDim": 256,
+              "numHeads": 8,
+              "numKVHeads": 2
+            },
+            "inputs": [
+              "n-b3"
+            ],
+            "outputs": [
+              "n-b7"
+            ]
+          },
+          {
+            "id": "n-b7",
+            "type": "layerNorm",
+            "name": "ln_1",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b5"
+            ],
+            "outputs": [
+              "n-b9"
+            ]
+          },
+          {
+            "id": "n-b9",
+            "type": "groupedQueryAttention",
+            "name": "gqa_2",
+            "params": {
+              "embedDim": 256,
+              "numHeads": 8,
+              "numKVHeads": 2
+            },
+            "inputs": [
+              "n-b7"
+            ],
+            "outputs": [
+              "n-b11"
+            ]
+          },
+          {
+            "id": "n-b11",
+            "type": "layerNorm",
+            "name": "ln_2",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b9"
+            ],
+            "outputs": [
+              "n-b13"
+            ]
+          },
+          {
+            "id": "n-b13",
+            "type": "groupedQueryAttention",
+            "name": "gqa_3",
+            "params": {
+              "embedDim": 256,
+              "numHeads": 8,
+              "numKVHeads": 2
+            },
+            "inputs": [
+              "n-b11"
+            ],
+            "outputs": [
+              "n-b15"
+            ]
+          },
+          {
+            "id": "n-b15",
+            "type": "layerNorm",
+            "name": "ln_3",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b13"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 25856,
+              "outFeatures": 9
+            },
+            "inputs": [
+              "n-b15"
+            ],
+            "outputs": [
+              "n-b17"
+            ]
+          },
+          {
+            "id": "n-b17",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": []
+          }
+        ],
+        "connections": [
+          {
+            "id": "c-b18",
+            "from": "n-b1",
+            "to": "n-b3"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b3",
+            "to": "n-b5"
+          },
+          {
+            "id": "c-b20",
+            "from": "n-b5",
+            "to": "n-b7"
+          },
+          {
+            "id": "c-b21",
+            "from": "n-b7",
+            "to": "n-b9"
+          },
+          {
+            "id": "c-b22",
+            "from": "n-b9",
+            "to": "n-b11"
+          },
+          {
+            "id": "c-b23",
+            "from": "n-b11",
+            "to": "n-b13"
+          },
+          {
+            "id": "c-b24",
+            "from": "n-b13",
+            "to": "n-b15"
+          },
+          {
+            "id": "c-b25",
+            "from": "n-b15",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b26",
+            "from": "n-b16",
+            "to": "n-b17"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-5",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1016,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-6",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1381,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-7",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 2738,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-8",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 3361,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-9",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1202,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-10",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1740,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-11",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1968,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-12",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1329,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-13",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 2976,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-14",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1860,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-15",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 978,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-16",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1601,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-17",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 2801,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-18",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5375,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 332)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                172
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                209
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b18",
+              "n-b9"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_linear1",
+            "params": {
+              "inFeatures": 172,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_linear2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 332
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b9"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_linear1",
+            "params": {
+              "inFeatures": 209,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_linear2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 332
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b9"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 664,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b9",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b6",
+            "from": "n-b9",
+            "to": "o"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b9",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b10",
+            "from": "n-b4",
+            "to": "n-b9"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-19",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1241,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-20",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1126,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-21",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1391,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-22",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1455,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-23",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 3,
+      "tokens": 4886,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-24",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4579,
+      "finalFailures": [
+        "structural blocker: classifier_head: linear declares input width 38912 but upstream emits 256",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                152
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 30522,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "groupedQueryAttention",
+            "name": "gqa_block_1",
+            "params": {
+              "embedDim": 256,
+              "numHeads": 8,
+              "numKVHeads": 2
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "layerNorm",
+            "name": "layer_norm_1",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 38912,
+              "outFeatures": 19
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b6",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-25",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 845,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-26",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1479,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-27",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 3200,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-28",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5786,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 429)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                35
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                76
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b18",
+              "n-b3"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_fc1",
+            "params": {
+              "inFeatures": 35,
+              "outFeatures": 256
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_fc2",
+            "params": {
+              "inFeatures": 256,
+              "outFeatures": 429
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b3"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_fc1",
+            "params": {
+              "inFeatures": 76,
+              "outFeatures": 256
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_fc2",
+            "params": {
+              "inFeatures": 256,
+              "outFeatures": 429
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b3"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 858,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b3",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b0",
+            "from": "n-b3",
+            "to": "o"
+          },
+          {
+            "id": "c-b2",
+            "from": "n-b3",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b4",
+            "from": "n-b4",
+            "to": "n-b3"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-29",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1289,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-30",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1541,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-31",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1630,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-32",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1085,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-33",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4592,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                506
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 10000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "transformerBlock",
+            "name": "transformer_block_2",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "flatten",
+            "name": "flatten",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 129536,
+              "outFeatures": 71
+            },
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b8",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "n-b6",
+            "to": "n-b8"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-34",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1780,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-35",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 818,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-36",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1760,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-37",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 2379,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-38",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 3,
+      "tokens": 4976,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-39",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1292,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-40",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1928,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-41",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 2196,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-42",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1328,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-43",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4530,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                286
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 10000,
+              "embeddingDim": 512
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 512,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "transformerBlock",
+            "name": "transformer_block_2",
+            "params": {
+              "hiddenDim": 512,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "layerNorm",
+            "name": "layer_norm_final",
+            "params": {
+              "normalizedShape": 512
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n-b1"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 146432,
+              "outFeatures": 93
+            },
+            "inputs": [
+              "n-b1"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b1",
+            "type": "flatten",
+            "name": "flatten_pool",
+            "params": {},
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "n-b8"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b8",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "n-b1",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b2",
+            "from": "n-b6",
+            "to": "n-b1"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-44",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1311,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-45",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 969,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-46",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1330,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-47",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 2705,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-48",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5777,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 264)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                135
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                41
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b18",
+              "n-b3"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_fc1",
+            "params": {
+              "inFeatures": 135,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_fc2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 264
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b3"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_fc1",
+            "params": {
+              "inFeatures": 41,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_fc2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 264
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b3"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 528,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b3",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b0",
+            "from": "n-b3",
+            "to": "o"
+          },
+          {
+            "id": "c-b2",
+            "from": "n-b3",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b4",
+            "from": "n-b4",
+            "to": "n-b3"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-49",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1231,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-50",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 2288,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-51",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1633,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-52",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1456,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-53",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4631,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                237
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 10000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "transformerBlock",
+            "name": "transformer_block_2",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "transformerBlock",
+            "name": "transformer_block_3",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "flatten",
+            "name": "flatten",
+            "params": {},
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 60672,
+              "outFeatures": 18
+            },
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b10",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "n-b6",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-54",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5126,
+      "finalFailures": [
+        "structural blocker: classifier: linear declares input width 33280 but upstream emits 256",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                130
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b14"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 32000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "groupedQueryAttention",
+            "name": "gqa_1",
+            "params": {
+              "embedDim": 256,
+              "numHeads": 8,
+              "numKVHeads": 2
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "layerNorm",
+            "name": "ln_1",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "groupedQueryAttention",
+            "name": "gqa_2",
+            "params": {
+              "embedDim": 256,
+              "numHeads": 8,
+              "numKVHeads": 2
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "layerNorm",
+            "name": "ln_2",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "groupedQueryAttention",
+            "name": "gqa_3",
+            "params": {
+              "embedDim": 256,
+              "numHeads": 8,
+              "numKVHeads": 2
+            },
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "layerNorm",
+            "name": "ln_3",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "linear",
+            "name": "classifier",
+            "params": {
+              "inFeatures": 33280,
+              "outFeatures": 93
+            },
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b14",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "n-b6",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-55",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 818,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-56",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1480,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-57",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 3,
+      "tokens": 3698,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-58",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5174,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 448)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                207
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                214
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b18",
+              "n-b9"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_linear1",
+            "params": {
+              "inFeatures": 207,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_linear2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 448
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b9"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_linear1",
+            "params": {
+              "inFeatures": 214,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_linear2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 448
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b9"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 896,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b9",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b6",
+            "from": "n-b9",
+            "to": "o"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b9",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b10",
+            "from": "n-b4",
+            "to": "n-b9"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-59",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1164,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-60",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1376,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-61",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1622,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-62",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1455,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-63",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4658,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                220
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 10000,
+              "embeddingDim": 512
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 512,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "transformerBlock",
+            "name": "transformer_block_2",
+            "params": {
+              "hiddenDim": 512,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "layerNorm",
+            "name": "final_layer_norm",
+            "params": {
+              "normalizedShape": 512
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 55
+            },
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b8",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "n-b6",
+            "to": "n-b8"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-64",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 3738,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-65",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1070,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-66",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1595,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-67",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 2455,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-68",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4860,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 35)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                199
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                68
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b18",
+              "n-b3"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_fc1",
+            "params": {
+              "inFeatures": 199,
+              "outFeatures": 128
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_fc2",
+            "params": {
+              "inFeatures": 128,
+              "outFeatures": 35
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b3"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_fc1",
+            "params": {
+              "inFeatures": 68,
+              "outFeatures": 128
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_fc2",
+            "params": {
+              "inFeatures": 128,
+              "outFeatures": 35
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b3"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 70,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b3",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b0",
+            "from": "n-b3",
+            "to": "o"
+          },
+          {
+            "id": "c-b2",
+            "from": "n-b3",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b4",
+            "from": "n-b4",
+            "to": "n-b3"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-69",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1182,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-70",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1625,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-71",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1377,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-72",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1455,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-73",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4582,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                327
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 10000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "transformerBlock",
+            "name": "transformer_block_2",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "transformerBlock",
+            "name": "transformer_block_3",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "flatten",
+            "name": "flatten",
+            "params": {},
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 83712,
+              "outFeatures": 77
+            },
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b10",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "n-b6",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-74",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 2976,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-75",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 916,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-76",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1603,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-77",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5664,
+      "finalFailures": [
+        "7 actions > max 6"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "n0",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                41
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n1"
+            ]
+          },
+          {
+            "id": "n1",
+            "type": "linear",
+            "name": "fc1",
+            "params": {
+              "inFeatures": 41,
+              "outFeatures": 77
+            },
+            "inputs": [
+              "n0"
+            ],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "n2",
+            "type": "relu",
+            "name": "act1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n3"
+            ]
+          },
+          {
+            "id": "n3",
+            "type": "linear",
+            "name": "fc2",
+            "params": {
+              "inFeatures": 77,
+              "outFeatures": 104
+            },
+            "inputs": [
+              "n2"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n4",
+            "type": "relu",
+            "name": "act2",
+            "params": {},
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n5"
+            ]
+          },
+          {
+            "id": "n5",
+            "type": "linear",
+            "name": "fc3",
+            "params": {
+              "inFeatures": 104,
+              "outFeatures": 153
+            },
+            "inputs": [
+              "n4"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n6",
+            "type": "relu",
+            "name": "act3",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n7"
+            ]
+          },
+          {
+            "id": "n7",
+            "type": "linear",
+            "name": "fc4",
+            "params": {
+              "inFeatures": 153,
+              "outFeatures": 384
+            },
+            "inputs": [
+              "n6"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n8",
+            "type": "relu",
+            "name": "act4",
+            "params": {},
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "n9"
+            ]
+          },
+          {
+            "id": "n9",
+            "type": "linear",
+            "name": "fc5",
+            "params": {
+              "inFeatures": 384,
+              "outFeatures": 32
+            },
+            "inputs": [
+              "n8"
+            ],
+            "outputs": [
+              "n-b5"
+            ]
+          },
+          {
+            "id": "n11",
+            "type": "linear",
+            "name": "head",
+            "params": {
+              "inFeatures": 32,
+              "outFeatures": 32
+            },
+            "inputs": [
+              "n-b1"
+            ],
+            "outputs": [
+              "n12"
+            ]
+          },
+          {
+            "id": "n12",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n11"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "batchNorm1d",
+            "name": "bn1",
+            "params": {
+              "numFeatures": 77
+            },
+            "inputs": [
+              "n1"
+            ],
+            "outputs": [
+              "n2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "batchNorm1d",
+            "name": "bn2",
+            "params": {
+              "numFeatures": 104
+            },
+            "inputs": [
+              "n3"
+            ],
+            "outputs": [
+              "n4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "batchNorm1d",
+            "name": "bn3",
+            "params": {
+              "numFeatures": 153
+            },
+            "inputs": [
+              "n5"
+            ],
+            "outputs": [
+              "n6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "batchNorm1d",
+            "name": "bn4",
+            "params": {
+              "numFeatures": 384
+            },
+            "inputs": [
+              "n7"
+            ],
+            "outputs": [
+              "n8"
+            ]
+          },
+          {
+            "id": "n-b1",
+            "type": "relu",
+            "name": "act5",
+            "params": {},
+            "inputs": [
+              "n-b5"
+            ],
+            "outputs": [
+              "n11"
+            ]
+          },
+          {
+            "id": "n-b5",
+            "type": "batchNorm1d",
+            "name": "bn5",
+            "params": {
+              "numFeatures": 32
+            },
+            "inputs": [
+              "n9"
+            ],
+            "outputs": [
+              "n-b1"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n0",
+            "to": "n1"
+          },
+          {
+            "id": "c1",
+            "from": "n-b0",
+            "to": "n2"
+          },
+          {
+            "id": "c2",
+            "from": "n2",
+            "to": "n3"
+          },
+          {
+            "id": "c3",
+            "from": "n-b2",
+            "to": "n4"
+          },
+          {
+            "id": "c4",
+            "from": "n4",
+            "to": "n5"
+          },
+          {
+            "id": "c5",
+            "from": "n-b4",
+            "to": "n6"
+          },
+          {
+            "id": "c6",
+            "from": "n6",
+            "to": "n7"
+          },
+          {
+            "id": "c7",
+            "from": "n-b6",
+            "to": "n8"
+          },
+          {
+            "id": "c8",
+            "from": "n8",
+            "to": "n9"
+          },
+          {
+            "id": "c11",
+            "from": "n11",
+            "to": "n12"
+          },
+          {
+            "id": "c-b1",
+            "from": "n1",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n3",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n5",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n7",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b0",
+            "from": "n-b1",
+            "to": "n11"
+          },
+          {
+            "id": "c-b4",
+            "from": "n-b5",
+            "to": "n-b1"
+          },
+          {
+            "id": "c-b6",
+            "from": "n9",
+            "to": "n-b5"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-78",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4863,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 501)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                188
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                17
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b19",
+              "n-b9"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_linear1",
+            "params": {
+              "inFeatures": 188,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_linear2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 501
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b9"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_linear1",
+            "params": {
+              "inFeatures": 17,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_linear2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 501
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat_towers",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b9"
+            ],
+            "outputs": [
+              "n-b19"
+            ]
+          },
+          {
+            "id": "n-b19",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 1002,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b9",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b19",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b20",
+            "from": "n-b16",
+            "to": "n-b19"
+          },
+          {
+            "id": "c-b6",
+            "from": "n-b9",
+            "to": "o"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b9",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b10",
+            "from": "n-b4",
+            "to": "n-b9"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-79",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1215,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-80",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1371,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-81",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 2094,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-82",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1329,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-83",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4972,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                187
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 10000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "transformerBlock",
+            "name": "transformer_block_2",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "transformerBlock",
+            "name": "transformer_block_3",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "layerNorm",
+            "name": "final_layer_norm",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "linear",
+            "name": "classification_head",
+            "params": {
+              "inFeatures": 256,
+              "outFeatures": 89
+            },
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b10",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "n-b6",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-84",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4785,
+      "finalFailures": [
+        "structural blocker: linear_head: linear declares input width 98048 but upstream emits 256",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                383
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 50000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "groupedQueryAttention",
+            "name": "gqa_block_1",
+            "params": {
+              "embedDim": 256,
+              "numHeads": 8,
+              "numKVHeads": 2
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "layerNorm",
+            "name": "layer_norm_1",
+            "params": {
+              "normalizedShape": 256
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "linear",
+            "name": "linear_head",
+            "params": {
+              "inFeatures": 98048,
+              "outFeatures": 42
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b6",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-85",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 840,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-86",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1386,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-87",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 3287,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-88",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5967,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (371 vs 1)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                241
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                183
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b6",
+              "n-b18"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_fc1",
+            "params": {
+              "inFeatures": 241,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_fc2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 371
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_fc1",
+            "params": {
+              "inFeatures": 183,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_fc2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 371
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b6"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 742,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b6",
+            "to": "o"
+          },
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b20",
+            "from": "n-b6",
+            "to": "n-b16"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-89",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1149,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-90",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1560,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-91",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1759,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-92",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1078,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-93",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4773,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "n-b1",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                120
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b3"
+            ]
+          },
+          {
+            "id": "n-b3",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 10000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "n-b1"
+            ],
+            "outputs": [
+              "n-b5"
+            ]
+          },
+          {
+            "id": "n-b5",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b3"
+            ],
+            "outputs": [
+              "n-b7"
+            ]
+          },
+          {
+            "id": "n-b7",
+            "type": "transformerBlock",
+            "name": "transformer_block_2",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b5"
+            ],
+            "outputs": [
+              "n-b9"
+            ]
+          },
+          {
+            "id": "n-b9",
+            "type": "transformerBlock",
+            "name": "transformer_block_3",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b7"
+            ],
+            "outputs": [
+              "n-b11"
+            ]
+          },
+          {
+            "id": "n-b11",
+            "type": "flatten",
+            "name": "flatten",
+            "params": {},
+            "inputs": [
+              "n-b9"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 30720,
+              "outFeatures": 78
+            },
+            "inputs": [
+              "n-b11"
+            ],
+            "outputs": [
+              "n-b13"
+            ]
+          },
+          {
+            "id": "n-b13",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": []
+          }
+        ],
+        "connections": [
+          {
+            "id": "c-b14",
+            "from": "n-b1",
+            "to": "n-b3"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b3",
+            "to": "n-b5"
+          },
+          {
+            "id": "c-b16",
+            "from": "n-b5",
+            "to": "n-b7"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b7",
+            "to": "n-b9"
+          },
+          {
+            "id": "c-b18",
+            "from": "n-b9",
+            "to": "n-b11"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b11",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b20",
+            "from": "n-b12",
+            "to": "n-b13"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-94",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1906,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-95",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 845,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-96",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1530,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-97",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 3255,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-98",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4906,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 277)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                194
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                203
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b18",
+              "n-b9"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_fc1",
+            "params": {
+              "inFeatures": 194,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_fc2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 277
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b9"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_fc1",
+            "params": {
+              "inFeatures": 203,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_fc2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 277
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b9"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 554,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b9",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b6",
+            "from": "n-b9",
+            "to": "o"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b9",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b10",
+            "from": "n-b4",
+            "to": "n-b9"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-99",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1229,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-100",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1717,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-101",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 2065,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-102",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1085,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-103",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4335,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                340
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 32000,
+              "embeddingDim": 512
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 512,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "linear_head",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 16
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "o"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b4",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-104",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 2097,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-105",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 845,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-106",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1328,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-107",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 3069,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-108",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5282,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 330)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                93
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                153
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b18",
+              "n-b9"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_linear1",
+            "params": {
+              "inFeatures": 93,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_linear2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 330
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b9"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_linear1",
+            "params": {
+              "inFeatures": 153,
+              "outFeatures": 512
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_linear2",
+            "params": {
+              "inFeatures": 512,
+              "outFeatures": 330
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b9"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 660,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b9",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b6",
+            "from": "n-b9",
+            "to": "o"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b9",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b10",
+            "from": "n-b4",
+            "to": "n-b9"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-109",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1066,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-mlp-110",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 2088,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-ae-111",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 2514,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-cnn-112",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 3,
+      "tokens": 4152,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-txf-113",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 4404,
+      "finalFailures": [
+        "missing layer type \"multiHeadAttention\""
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "i",
+            "type": "input",
+            "name": "input",
+            "params": {
+              "shape": [
+                1,
+                276
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "embedding",
+            "name": "token_embedding",
+            "params": {
+              "numEmbeddings": 10000,
+              "embeddingDim": 256
+            },
+            "inputs": [
+              "i"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "transformerBlock",
+            "name": "transformer_block_1",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b6"
+            ]
+          },
+          {
+            "id": "n-b6",
+            "type": "transformerBlock",
+            "name": "transformer_block_2",
+            "params": {
+              "hiddenDim": 256,
+              "numHeads": 8
+            },
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "n-b1"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "classifier_head",
+            "params": {
+              "inFeatures": 70656,
+              "outFeatures": 30
+            },
+            "inputs": [
+              "n-b1"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b1",
+            "type": "flatten",
+            "name": "flatten_1",
+            "params": {},
+            "inputs": [
+              "n-b6"
+            ],
+            "outputs": [
+              "n-b8"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c0",
+            "from": "n-b8",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "i",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b4",
+            "to": "n-b6"
+          },
+          {
+            "id": "c-b9",
+            "from": "n-b1",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b0",
+            "from": "n-b0",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b2",
+            "from": "n-b6",
+            "to": "n-b1"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-gqa-114",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1650,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-fix-115",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 979,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-trim-116",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1328,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-norm-117",
+      "passAtTurn1": false,
+      "passFinal": true,
+      "turnsUsed": 2,
+      "tokens": 2840,
+      "finalFailures": []
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-tower-118",
+      "passAtTurn1": false,
+      "passFinal": false,
+      "turnsUsed": 3,
+      "tokens": 5432,
+      "finalFailures": [
+        "structural blocker: output: merges parents of differing widths (1 vs 434)",
+        "score 15 < min 50"
+      ],
+      "finalGraph": {
+        "components": [
+          {
+            "id": "iu",
+            "type": "input",
+            "name": "user_input",
+            "params": {
+              "shape": [
+                1,
+                34
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b0"
+            ]
+          },
+          {
+            "id": "ii",
+            "type": "input",
+            "name": "item_input",
+            "params": {
+              "shape": [
+                1,
+                239
+              ]
+            },
+            "inputs": [],
+            "outputs": [
+              "n-b8"
+            ]
+          },
+          {
+            "id": "o",
+            "type": "output",
+            "name": "output",
+            "params": {},
+            "inputs": [
+              "n-b18",
+              "n-b9"
+            ],
+            "outputs": []
+          },
+          {
+            "id": "n-b0",
+            "type": "linear",
+            "name": "user_linear1",
+            "params": {
+              "inFeatures": 34,
+              "outFeatures": 256
+            },
+            "inputs": [
+              "iu"
+            ],
+            "outputs": [
+              "n-b2"
+            ]
+          },
+          {
+            "id": "n-b2",
+            "type": "relu",
+            "name": "user_relu1",
+            "params": {},
+            "inputs": [
+              "n-b0"
+            ],
+            "outputs": [
+              "n-b4"
+            ]
+          },
+          {
+            "id": "n-b4",
+            "type": "linear",
+            "name": "user_linear2",
+            "params": {
+              "inFeatures": 256,
+              "outFeatures": 434
+            },
+            "inputs": [
+              "n-b2"
+            ],
+            "outputs": [
+              "n-b9"
+            ]
+          },
+          {
+            "id": "n-b8",
+            "type": "linear",
+            "name": "item_linear1",
+            "params": {
+              "inFeatures": 239,
+              "outFeatures": 256
+            },
+            "inputs": [
+              "ii"
+            ],
+            "outputs": [
+              "n-b10"
+            ]
+          },
+          {
+            "id": "n-b10",
+            "type": "relu",
+            "name": "item_relu1",
+            "params": {},
+            "inputs": [
+              "n-b8"
+            ],
+            "outputs": [
+              "n-b12"
+            ]
+          },
+          {
+            "id": "n-b12",
+            "type": "linear",
+            "name": "item_linear2",
+            "params": {
+              "inFeatures": 256,
+              "outFeatures": 434
+            },
+            "inputs": [
+              "n-b10"
+            ],
+            "outputs": [
+              "n-b14"
+            ]
+          },
+          {
+            "id": "n-b14",
+            "type": "relu",
+            "name": "item_relu2",
+            "params": {},
+            "inputs": [
+              "n-b12"
+            ],
+            "outputs": [
+              "n-b16"
+            ]
+          },
+          {
+            "id": "n-b16",
+            "type": "concatenate",
+            "name": "concat",
+            "params": {
+              "dim": 1
+            },
+            "inputs": [
+              "n-b14",
+              "n-b9"
+            ],
+            "outputs": [
+              "n-b18"
+            ]
+          },
+          {
+            "id": "n-b18",
+            "type": "linear",
+            "name": "score_head",
+            "params": {
+              "inFeatures": 868,
+              "outFeatures": 1
+            },
+            "inputs": [
+              "n-b16"
+            ],
+            "outputs": [
+              "o"
+            ]
+          },
+          {
+            "id": "n-b9",
+            "type": "relu",
+            "name": "user_relu2",
+            "params": {},
+            "inputs": [
+              "n-b4"
+            ],
+            "outputs": [
+              "o",
+              "n-b16"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "id": "c1",
+            "from": "n-b18",
+            "to": "o"
+          },
+          {
+            "id": "c-b1",
+            "from": "iu",
+            "to": "n-b0"
+          },
+          {
+            "id": "c-b3",
+            "from": "n-b0",
+            "to": "n-b2"
+          },
+          {
+            "id": "c-b5",
+            "from": "n-b2",
+            "to": "n-b4"
+          },
+          {
+            "id": "c-b9",
+            "from": "ii",
+            "to": "n-b8"
+          },
+          {
+            "id": "c-b11",
+            "from": "n-b8",
+            "to": "n-b10"
+          },
+          {
+            "id": "c-b13",
+            "from": "n-b10",
+            "to": "n-b12"
+          },
+          {
+            "id": "c-b15",
+            "from": "n-b12",
+            "to": "n-b14"
+          },
+          {
+            "id": "c-b17",
+            "from": "n-b14",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b19",
+            "from": "n-b16",
+            "to": "n-b18"
+          },
+          {
+            "id": "c-b6",
+            "from": "n-b9",
+            "to": "o"
+          },
+          {
+            "id": "c-b7",
+            "from": "n-b9",
+            "to": "n-b16"
+          },
+          {
+            "id": "c-b10",
+            "from": "n-b4",
+            "to": "n-b9"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "claude",
+      "taskId": "gen-grow-119",
+      "passAtTurn1": true,
+      "passFinal": true,
+      "turnsUsed": 1,
+      "tokens": 1177,
+      "finalFailures": []
+    }
+  ]
+}
