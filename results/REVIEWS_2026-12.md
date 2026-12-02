@@ -116,7 +116,7 @@ components (8). On txf, gqa and tower it rebuilds, as Qwen2.5 did.
 |---|---|---|
 | verifier failure list | 80 -> 111 | 86 -> 113 |
 | "did not pass" only | 78 -> 96 | 87 -> 103 |
-| none (every turn spent) | 80 -> 83 | pending |
+| none (every turn spent) | 80 -> 83 | 86 -> 88 |
 
 About 58% of the lift with the list comes from the single bit that the design
 failed. No arm turned a passing first answer into a failing one. Records:
