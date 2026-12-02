@@ -306,8 +306,8 @@ node debate.mjs --panel=grok,claude,deepseek --curated         # heterogeneous p
 ```
 
 Frontier inference is moving to multi-agent debate — and every debate system
-needs a judge. LLM judges inherit the near-miss false-positive problem the
-reward-model audit measures; here the judge is the deterministic verifier
+needs a judge. An LLM judge's verdict is not reproducible and, in our audit,
+rejects about one valid design in ten (`results/nearmiss/`); here the judge is the deterministic verifier
 (same rule as the arena: pass > score > fewer tokens). N agents propose
 independently, each with its own verifier-feedback repair rounds, and the
 arbiter selects reproducibly. Reports solo-mean vs arbitrated best-of-N pass
