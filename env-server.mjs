@@ -17,7 +17,7 @@
  *   GET  /health
  *     -> { ok: true }
  *
- *   GET  /tasks?count=256&seed=123&split=generated
+ *   GET  /tasks?count=256&seed=123&split=generated   (or frontier, edge, composition)
  *     -> [{ index, id, spec, observation, constraints }]
  *     Deterministic: the same (count, seed) always yields the same split, so
  *     train/held-out splits are just different seeds.
@@ -48,6 +48,7 @@ import { loadBenchmark, buildFixture, applyActions, gradeTask, serializeModel } 
 import { generateCases } from './generate.mjs';
 import { generateFrontierCases } from './generate-frontier.mjs';
 import { generateEdgeCases } from './generate-edge.mjs';
+import { generateCompositionCases } from './generate-compose.mjs';
 
 const PORT = Number(process.env.PORT || 8737);
 const BENCH = loadBenchmark();
@@ -58,7 +59,8 @@ function getSplit(count, seed, tier = 'generated') {
   const key = `${tier}:${count}:${seed}`;
   if (!splitCache.has(key)) {
     if (splitCache.size > 16) splitCache.delete(splitCache.keys().next().value);
-    const gen = tier === 'frontier' ? generateFrontierCases : tier === 'edge' ? generateEdgeCases : generateCases;
+    const gen = tier === 'frontier' ? generateFrontierCases : tier === 'edge' ? generateEdgeCases
+      : tier === 'composition' ? generateCompositionCases : generateCases;
     splitCache.set(key, gen(count, seed));
   }
   return splitCache.get(key);

@@ -53,14 +53,14 @@ def http_json(url: str, payload=None):
         return json.loads(r.read())
 
 
-def fetch_tasks(env_url: str, count: int, seed: int):
-    return http_json(f"{env_url}/tasks?count={count}&seed={seed}")
+def fetch_tasks(env_url: str, count: int, seed: int, split: str = "generated"):
+    return http_json(f"{env_url}/tasks?count={count}&seed={seed}&split={split}")
 
 
-def grade(env_url: str, seed: int, count: int, index: int, actions):
+def grade(env_url: str, seed: int, count: int, index: int, actions, split: str = "generated"):
     return http_json(
         f"{env_url}/grade",
-        {"seed": seed, "count": count, "index": index, "actions": actions},
+        {"seed": seed, "count": count, "index": index, "actions": actions, "split": split},
     )
 
 
@@ -164,7 +164,7 @@ def run_eval(args):
         tasks = http_json(f"{args.env_url}/tasks?split=curated")
         print(f"evaluating on the curated split ({len(tasks)} hand-authored tasks)")
     else:
-        tasks = fetch_tasks(args.env_url, args.count, args.seed)
+        tasks = fetch_tasks(args.env_url, args.count, args.seed, args.split)
         if getattr(args, "families", None):
             # Family-holdout evaluation: keep only the families this run asks
             # for, so a model fine-tuned on the complement is measured out of
@@ -201,10 +201,15 @@ def run_eval(args):
         tok = AutoTokenizer.from_pretrained(args.model)
         model = AutoModelForCausalLM.from_pretrained(args.model, **load_kw)
     passed, parse_failures, total_reward = 0, 0, 0.0
+    # --dump keeps every reply, so a failure can be read rather than counted.
+    dump = open(args.dump, "w") if getattr(args, "dump", None) else None
     for t in tasks:
+        # enable_thinking=False: Qwen3's template would otherwise open a
+        # <think> block that eats the completion budget. Templates that do not
+        # read the variable (Qwen2.5) render the same text either way.
         text = tok.apply_chat_template(
             build_repair_prompt(t["_repair"]) if "_repair" in t else build_prompt(t),
-            tokenize=False, add_generation_prompt=True,
+            tokenize=False, add_generation_prompt=True, enable_thinking=False,
         )
         inputs = tok(text, return_tensors="pt").to(model.device)
         with torch.no_grad():
@@ -220,6 +225,8 @@ def run_eval(args):
             parse_failures += 1
             total_reward += PARSE_FAILURE_REWARD
             print(f"[PARSE-FAIL] {t['id']}")
+            if dump:
+                dump.write(json.dumps({"id": t["id"], "reply": reply, "parsed": False}) + "\n")
             continue
         if "_repair" in t:
             r0 = t["_repair"]
@@ -227,9 +234,12 @@ def run_eval(args):
         elif getattr(args, "curated", False):
             g = http_json(f"{args.env_url}/grade", {"taskId": t["id"], "actions": actions})
         else:
-            g = grade(args.env_url, args.seed, args.count, t["index"], actions)
+            g = grade(args.env_url, args.seed, args.count, t["index"], actions, args.split)
         passed += 1 if g["pass"] else 0
         total_reward += g["reward"]
+        if dump:
+            dump.write(json.dumps({"id": t["id"], "reply": reply, "parsed": True, "pass": g["pass"],
+                                   "failures": g["failures"], "actions": actions}) + "\n")
         status = "PASS" if g["pass"] else "FAIL"
         print(f"[{status}] {t['id']} score={g['score']} reward={g['reward']:.2f}"
               + ("" if g["pass"] else f"  ({'; '.join(g['failures'][:2])})"))
@@ -239,6 +249,8 @@ def run_eval(args):
     print(f"pass@1: {passed}/{n} = {passed / n:.3f}")
     print(f"parse failures: {parse_failures}/{n}")
     print(f"mean reward: {total_reward / n:.3f}")
+    if dump:
+        dump.close()
 
 
 # ── GRPO training ────────────────────────────────────────────────────────────
@@ -261,6 +273,17 @@ def run_train(args):
         print(f"REPAIR-CONDITIONED training: {len(ds)} prompts from {args.repair_prompts}")
     else:
         tasks = fetch_tasks(args.env_url, args.count, args.seed)
+        # Drop any training task whose spec is also an eval task. The seed-123
+        # training split and the seed-999 eval split share 10 of 192 specs
+        # verbatim (all gen-fix: its spec space is small), and nothing removed
+        # them before 2026-12-02. The SFT minter already excludes the eval
+        # split; RL now does the same.
+        if args.exclude_eval_count > 0:
+            held = {t["spec"] for t in fetch_tasks(args.env_url, args.exclude_eval_count, args.exclude_eval_seed)}
+            before = len(tasks)
+            tasks = [t for t in tasks if t["spec"] not in held]
+            print(f"excluded {before - len(tasks)} training tasks that appear in the eval split "
+                  f"(seed={args.exclude_eval_seed}, count={args.exclude_eval_count})")
         ds = Dataset.from_list([
             {
                 "prompt": build_prompt(t),
@@ -407,6 +430,13 @@ def main():
                         "checkpoint trained on the complement to measure out-of-distribution "
                         "transfer rather than in-distribution recall.")
     p.add_argument("--curated", action="store_true", help="eval on the 12 curated tasks instead of a generated split")
+    p.add_argument("--split", default="generated",
+                   help="generated (default), frontier, edge or composition: which generator the env server draws the eval split from")
+    p.add_argument("--exclude-eval-seed", type=int, default=999,
+                   help="training only: drop tasks whose spec appears in this eval split")
+    p.add_argument("--exclude-eval-count", type=int, default=192,
+                   help="size of that eval split; 0 disables the exclusion")
+    p.add_argument("--dump", default=None, help="eval only: write every reply, its parse and its grade to this jsonl")
     p.add_argument("--repair-prompts", default=None,
                    help="jsonl from mint_repair_prompts.mjs: repair-conditioned mode (failed attempt + verifier failures in-context) for train and eval")
     args = p.parse_args()

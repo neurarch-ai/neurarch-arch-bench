@@ -222,6 +222,34 @@ describe('width propagation and orphan detection', () => {
     expect(findBlockers(m).join(' ')).toMatch(/attn: multiHeadAttention declares input width 512/);
   });
 
+  it('reads the input width from a batch-axis shape (results/fuzz)', () => {
+    const vec = chain([
+      { t: 'input', name: 'input', params: { shape: [1, 40] } },
+      { t: 'linear', name: 'fc1', params: { inFeatures: 39, outFeatures: 8 } },
+      { t: 'output', name: 'output' },
+    ]);
+    expect(findBlockers(vec).join(' ')).toMatch(/fc1: linear declares input width 39 but upstream emits 40/);
+    const img = chain([
+      { t: 'input', name: 'input', params: { shape: [1, 3, 32, 32] } },
+      { t: 'conv2d', name: 'c1', params: { inChannels: 4, outChannels: 8, kernelSize: 3 } },
+      { t: 'output', name: 'output' },
+    ]);
+    expect(findBlockers(img).join(' ')).toMatch(/c1: conv2d declares input width 4 but upstream emits 3/);
+  });
+
+  it('blocks a cycle instead of skipping the nodes on it (results/fuzz)', () => {
+    const m = chain([
+      { t: 'input', name: 'input', params: { shape: [1, 8] } },
+      { t: 'linear', name: 'a', params: { inFeatures: 8, outFeatures: 8 } },
+      { t: 'linear', name: 'b', params: { inFeatures: 8, outFeatures: 8 } },
+      { t: 'output', name: 'output' },
+    ]);
+    const a = m.components.find((c: any) => c.name === 'a');
+    const b = m.components.find((c: any) => c.name === 'b');
+    m.connections.push({ id: 'loop', from: b.id, to: a.id });
+    expect(findBlockers(m).join(' ')).toMatch(/cycle through/);
+  });
+
   it('stays silent when the upstream width is not statically known', () => {
     // conv2d straight off a raw input tensor: the rubric cannot tell channels
     // from spatial dims, so it must not guess. No false positive.

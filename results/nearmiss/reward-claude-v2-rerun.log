@@ -1,0 +1,12 @@
+near-miss negatives: {"width-off-by-one":76,"conv-channels":5,"broken-divisibility":14,"norm-width":5}
+Verifier-labeled set: 200 examples (100 pass, 100 fail), seed 11.
+
+LLM reward model "claude" (claude-sonnet-4-6) vs the verifier (n=200):
+  agreement:      94.5% (189/200)
+  FALSE POSITIVE: 0.5% (1/200)  <- approved a design the verifier proves is broken
+  false negative: 5.0% (10/200)
+
+The false-positive rate is the number a lab needs to trust an LLM reward model here.
+It can only be measured where a ground-truth verifier exists. That is the point.
+
+Wrote results/nearmiss/reward-claude-v2-rerun.json

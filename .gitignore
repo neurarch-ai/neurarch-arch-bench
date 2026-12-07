@@ -4,6 +4,8 @@ node_modules/
 # contamination and reward-model outputs on their first commit, which is the
 # failure mode this file is most prone to: an artifact that looks committed.
 !results/*.log
+!results/**/*.log
+__pycache__/
 board.json
 leaderboard.json
 .DS_Store

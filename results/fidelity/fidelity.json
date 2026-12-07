@@ -1,0 +1,5077 @@
+{
+ "summary": {
+  "n": 400,
+  "runs": 400,
+  "exactParamMatch": 0,
+  "relErrMedian": 0.004134953901124885,
+  "relErrMax": 0.2092678830752034,
+  "typesInMismatchedGraphs": {
+   "input": 400,
+   "linear": 400,
+   "output": 400,
+   "relu": 240,
+   "embedding": 120,
+   "multiHeadAttention": 60,
+   "groupedQueryAttention": 60,
+   "conv2d": 40,
+   "layerNorm": 40,
+   "batchNorm1d": 40,
+   "concatenate": 40
+  },
+  "typesSeen": {
+   "input": 400,
+   "linear": 400,
+   "output": 400,
+   "relu": 240,
+   "embedding": 120,
+   "multiHeadAttention": 60,
+   "groupedQueryAttention": 60,
+   "conv2d": 40,
+   "layerNorm": 40,
+   "batchNorm1d": 40,
+   "concatenate": 40
+  }
+ },
+ "rows": [
+  {
+   "taskId": "gen-mlp-0",
+   "verifierParams": 490068,
+   "runs": true,
+   "torchParams": 492147,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-1",
+   "verifierParams": 2468922,
+   "runs": true,
+   "torchParams": 2472085,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-2",
+   "verifierParams": 12720,
+   "runs": true,
+   "torchParams": 12884,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-3",
+   "verifierParams": 8222592,
+   "runs": true,
+   "torchParams": 8224980,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-4",
+   "verifierParams": 8463008,
+   "runs": true,
+   "torchParams": 9205315,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-5",
+   "verifierParams": 7514804,
+   "runs": true,
+   "torchParams": 7516257,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-6",
+   "verifierParams": 82432,
+   "runs": true,
+   "torchParams": 82845,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-7",
+   "verifierParams": 23747,
+   "runs": true,
+   "torchParams": 24671,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-8",
+   "verifierParams": 677500,
+   "runs": true,
+   "torchParams": 679501,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-9",
+   "verifierParams": 993645,
+   "runs": true,
+   "torchParams": 995553,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-10",
+   "verifierParams": 1820800,
+   "runs": true,
+   "torchParams": 1824355,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-11",
+   "verifierParams": 3358368,
+   "runs": true,
+   "torchParams": 3362052,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-12",
+   "verifierParams": 39618,
+   "runs": true,
+   "torchParams": 39811,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-13",
+   "verifierParams": 6653528,
+   "runs": true,
+   "torchParams": 6655214,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-14",
+   "verifierParams": 5954472,
+   "runs": true,
+   "torchParams": 6072145,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-15",
+   "verifierParams": 9675408,
+   "runs": true,
+   "torchParams": 9907259,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-16",
+   "verifierParams": 86697,
+   "runs": true,
+   "torchParams": 87245,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-17",
+   "verifierParams": 103475,
+   "runs": true,
+   "torchParams": 105253,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-18",
+   "verifierParams": 33366,
+   "runs": true,
+   "torchParams": 33699,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-19",
+   "verifierParams": 1215709,
+   "runs": true,
+   "torchParams": 1217891,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-20",
+   "verifierParams": 1685178,
+   "runs": true,
+   "torchParams": 1688434,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-21",
+   "verifierParams": 846784,
+   "runs": true,
+   "torchParams": 848924,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-22",
+   "verifierParams": 13941,
+   "runs": true,
+   "torchParams": 14095,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-23",
+   "verifierParams": 4118040,
+   "runs": true,
+   "torchParams": 4118784,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-24",
+   "verifierParams": 2111488,
+   "runs": true,
+   "torchParams": 2122043,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-25",
+   "verifierParams": 10678608,
+   "runs": true,
+   "torchParams": 10819314,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-26",
+   "verifierParams": 206216,
+   "runs": true,
+   "torchParams": 207139,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-27",
+   "verifierParams": 83790,
+   "runs": true,
+   "torchParams": 84939,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-28",
+   "verifierParams": 360532,
+   "runs": true,
+   "torchParams": 361917,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-29",
+   "verifierParams": 841058,
+   "runs": true,
+   "torchParams": 842770,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-30",
+   "verifierParams": 200349,
+   "runs": true,
+   "torchParams": 201367,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-31",
+   "verifierParams": 1540074,
+   "runs": true,
+   "torchParams": 1542613,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-32",
+   "verifierParams": 12168,
+   "runs": true,
+   "torchParams": 12273,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-33",
+   "verifierParams": 1742064,
+   "runs": true,
+   "torchParams": 1742305,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-34",
+   "verifierParams": 5482944,
+   "runs": true,
+   "torchParams": 5715428,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-35",
+   "verifierParams": 5131264,
+   "runs": true,
+   "torchParams": 5295769,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-36",
+   "verifierParams": 66584,
+   "runs": true,
+   "torchParams": 66931,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-37",
+   "verifierParams": 250473,
+   "runs": true,
+   "torchParams": 254213,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-38",
+   "verifierParams": 179250,
+   "runs": true,
+   "torchParams": 180251,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-39",
+   "verifierParams": 882924,
+   "runs": true,
+   "torchParams": 884765,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-40",
+   "verifierParams": 359098,
+   "runs": true,
+   "torchParams": 360225,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-41",
+   "verifierParams": 3250368,
+   "runs": true,
+   "torchParams": 3253984,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-42",
+   "verifierParams": 43858,
+   "runs": true,
+   "torchParams": 44067,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-43",
+   "verifierParams": 5617752,
+   "runs": true,
+   "torchParams": 5619404,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-44",
+   "verifierParams": 11580592,
+   "runs": true,
+   "torchParams": 11988709,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-45",
+   "verifierParams": 1978080,
+   "runs": true,
+   "torchParams": 1978440,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-46",
+   "verifierParams": 100485,
+   "runs": true,
+   "torchParams": 100957,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-47",
+   "verifierParams": 96271,
+   "runs": true,
+   "torchParams": 97689,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-48",
+   "verifierParams": 375273,
+   "runs": true,
+   "torchParams": 376750,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-49",
+   "verifierParams": 538272,
+   "runs": true,
+   "torchParams": 539620,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-50",
+   "verifierParams": 1129806,
+   "runs": true,
+   "torchParams": 1131971,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-51",
+   "verifierParams": 419064,
+   "runs": true,
+   "torchParams": 421130,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-52",
+   "verifierParams": 45647,
+   "runs": true,
+   "torchParams": 45846,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-53",
+   "verifierParams": 793408,
+   "runs": true,
+   "torchParams": 793630,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-54",
+   "verifierParams": 11511408,
+   "runs": true,
+   "torchParams": 11817701,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-55",
+   "verifierParams": 4296096,
+   "runs": true,
+   "torchParams": 4504264,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-56",
+   "verifierParams": 19516,
+   "runs": true,
+   "torchParams": 19767,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-57",
+   "verifierParams": 266860,
+   "runs": true,
+   "torchParams": 270100,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-58",
+   "verifierParams": 421050,
+   "runs": true,
+   "torchParams": 422655,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-59",
+   "verifierParams": 1712379,
+   "runs": true,
+   "torchParams": 1714900,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-60",
+   "verifierParams": 398327,
+   "runs": true,
+   "torchParams": 399902,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-61",
+   "verifierParams": 2662520,
+   "runs": true,
+   "torchParams": 2665799,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-62",
+   "verifierParams": 8218,
+   "runs": true,
+   "torchParams": 8302,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-63",
+   "verifierParams": 3803258,
+   "runs": true,
+   "torchParams": 3804686,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-64",
+   "verifierParams": 7470360,
+   "runs": true,
+   "torchParams": 8251650,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-65",
+   "verifierParams": 6557274,
+   "runs": true,
+   "torchParams": 6557983,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-66",
+   "verifierParams": 160632,
+   "runs": true,
+   "torchParams": 161471,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-67",
+   "verifierParams": 233294,
+   "runs": true,
+   "torchParams": 236042,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-68",
+   "verifierParams": 46233,
+   "runs": true,
+   "torchParams": 46630,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-69",
+   "verifierParams": 570474,
+   "runs": true,
+   "torchParams": 571954,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-70",
+   "verifierParams": 1057537,
+   "runs": true,
+   "torchParams": 1060261,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-71",
+   "verifierParams": 214784,
+   "runs": true,
+   "torchParams": 216590,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-72",
+   "verifierParams": 25772,
+   "runs": true,
+   "torchParams": 25945,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-73",
+   "verifierParams": 3718320,
+   "runs": true,
+   "torchParams": 3720274,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-74",
+   "verifierParams": 11403264,
+   "runs": true,
+   "torchParams": 11728589,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-75",
+   "verifierParams": 9268770,
+   "runs": true,
+   "torchParams": 9269613,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-76",
+   "verifierParams": 111870,
+   "runs": true,
+   "torchParams": 112512,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-77",
+   "verifierParams": 59736,
+   "runs": true,
+   "torchParams": 61271,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-78",
+   "verifierParams": 159120,
+   "runs": true,
+   "torchParams": 160005,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-79",
+   "verifierParams": 1697520,
+   "runs": true,
+   "torchParams": 1700105,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-80",
+   "verifierParams": 597558,
+   "runs": true,
+   "torchParams": 598928,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-81",
+   "verifierParams": 1085400,
+   "runs": true,
+   "torchParams": 1087550,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-82",
+   "verifierParams": 19011,
+   "runs": true,
+   "torchParams": 19165,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-83",
+   "verifierParams": 5674400,
+   "runs": true,
+   "torchParams": 5675135,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-84",
+   "verifierParams": 6056400,
+   "runs": true,
+   "torchParams": 6312941,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-85",
+   "verifierParams": 5040448,
+   "runs": true,
+   "torchParams": 5643926,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-86",
+   "verifierParams": 71040,
+   "runs": true,
+   "torchParams": 71469,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-87",
+   "verifierParams": 98022,
+   "runs": true,
+   "torchParams": 99715,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-88",
+   "verifierParams": 477930,
+   "runs": true,
+   "torchParams": 479711,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-89",
+   "verifierParams": 906264,
+   "runs": true,
+   "torchParams": 908126,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-90",
+   "verifierParams": 260011,
+   "runs": true,
+   "torchParams": 261217,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-91",
+   "verifierParams": 950334,
+   "runs": true,
+   "torchParams": 952379,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-92",
+   "verifierParams": 19865,
+   "runs": true,
+   "torchParams": 19986,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-93",
+   "verifierParams": 3479508,
+   "runs": true,
+   "torchParams": 3481414,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-94",
+   "verifierParams": 19308080,
+   "runs": true,
+   "torchParams": 21681265,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-95",
+   "verifierParams": 20126016,
+   "runs": true,
+   "torchParams": 20127895,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-96",
+   "verifierParams": 137394,
+   "runs": true,
+   "torchParams": 138012,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-97",
+   "verifierParams": 549262,
+   "runs": true,
+   "torchParams": 553918,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-98",
+   "verifierParams": 118252,
+   "runs": true,
+   "torchParams": 119005,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-99",
+   "verifierParams": 821106,
+   "runs": true,
+   "torchParams": 822830,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-100",
+   "verifierParams": 1348384,
+   "runs": true,
+   "torchParams": 1351278,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-101",
+   "verifierParams": 1815916,
+   "runs": true,
+   "torchParams": 1818621,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-102",
+   "verifierParams": 9603,
+   "runs": true,
+   "torchParams": 9763,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-103",
+   "verifierParams": 2070992,
+   "runs": true,
+   "torchParams": 2071521,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-104",
+   "verifierParams": 23164272,
+   "runs": true,
+   "torchParams": 24137108,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-105",
+   "verifierParams": 17955328,
+   "runs": true,
+   "torchParams": 18743352,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-106",
+   "verifierParams": 101100,
+   "runs": true,
+   "torchParams": 101711,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-107",
+   "verifierParams": 132804,
+   "runs": true,
+   "torchParams": 134903,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-108",
+   "verifierParams": 12420,
+   "runs": true,
+   "torchParams": 12605,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-109",
+   "verifierParams": 1509574,
+   "runs": true,
+   "torchParams": 1511939,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-110",
+   "verifierParams": 570015,
+   "runs": true,
+   "torchParams": 571728,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-111",
+   "verifierParams": 740020,
+   "runs": true,
+   "torchParams": 742104,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-112",
+   "verifierParams": 23040,
+   "runs": true,
+   "torchParams": 23159,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-113",
+   "verifierParams": 11216688,
+   "runs": true,
+   "torchParams": 11218552,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-114",
+   "verifierParams": 34557408,
+   "runs": true,
+   "torchParams": 37957984,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-115",
+   "verifierParams": 7675200,
+   "runs": true,
+   "torchParams": 8076279,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-116",
+   "verifierParams": 160132,
+   "runs": true,
+   "torchParams": 160960,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-117",
+   "verifierParams": 309267,
+   "runs": true,
+   "torchParams": 312629,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-118",
+   "verifierParams": 90244,
+   "runs": true,
+   "torchParams": 90861,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-119",
+   "verifierParams": 564848,
+   "runs": true,
+   "torchParams": 566268,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-120",
+   "verifierParams": 1278516,
+   "runs": true,
+   "torchParams": 1282067,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-121",
+   "verifierParams": 2548152,
+   "runs": true,
+   "torchParams": 2551350,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-122",
+   "verifierParams": 10530,
+   "runs": true,
+   "torchParams": 10637,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-123",
+   "verifierParams": 2844840,
+   "runs": true,
+   "torchParams": 2845130,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-124",
+   "verifierParams": 10815840,
+   "runs": true,
+   "torchParams": 11344532,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-125",
+   "verifierParams": 10636100,
+   "runs": true,
+   "torchParams": 10637317,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-126",
+   "verifierParams": 310728,
+   "runs": true,
+   "torchParams": 311820,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-127",
+   "verifierParams": 349032,
+   "runs": true,
+   "torchParams": 353216,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-128",
+   "verifierParams": 640329,
+   "runs": true,
+   "torchParams": 642174,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-129",
+   "verifierParams": 1656326,
+   "runs": true,
+   "torchParams": 1658820,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-130",
+   "verifierParams": 320637,
+   "runs": true,
+   "torchParams": 321607,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-131",
+   "verifierParams": 2869184,
+   "runs": true,
+   "torchParams": 2872628,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-132",
+   "verifierParams": 29263,
+   "runs": true,
+   "torchParams": 29429,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-133",
+   "verifierParams": 4128040,
+   "runs": true,
+   "torchParams": 4129219,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-134",
+   "verifierParams": 24593664,
+   "runs": true,
+   "torchParams": 26815251,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-135",
+   "verifierParams": 9411840,
+   "runs": true,
+   "torchParams": 9576358,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-136",
+   "verifierParams": 345030,
+   "runs": true,
+   "torchParams": 346315,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-137",
+   "verifierParams": 486110,
+   "runs": true,
+   "torchParams": 490851,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-138",
+   "verifierParams": 21010,
+   "runs": true,
+   "torchParams": 21231,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-139",
+   "verifierParams": 2106676,
+   "runs": true,
+   "torchParams": 2109498,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-140",
+   "verifierParams": 476800,
+   "runs": true,
+   "torchParams": 478111,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-141",
+   "verifierParams": 764640,
+   "runs": true,
+   "torchParams": 766596,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-142",
+   "verifierParams": 19692,
+   "runs": true,
+   "torchParams": 19847,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-143",
+   "verifierParams": 9358412,
+   "runs": true,
+   "torchParams": 9359218,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-144",
+   "verifierParams": 4016800,
+   "runs": true,
+   "torchParams": 4081602,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-145",
+   "verifierParams": 20981520,
+   "runs": true,
+   "torchParams": 21745140,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-146",
+   "verifierParams": 159432,
+   "runs": true,
+   "torchParams": 160200,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-147",
+   "verifierParams": 86752,
+   "runs": true,
+   "torchParams": 88232,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-148",
+   "verifierParams": 444808,
+   "runs": true,
+   "torchParams": 446313,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-149",
+   "verifierParams": 1824368,
+   "runs": true,
+   "torchParams": 1826961,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-150",
+   "verifierParams": 1056436,
+   "runs": true,
+   "torchParams": 1059050,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-151",
+   "verifierParams": 1246464,
+   "runs": true,
+   "torchParams": 1248698,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-152",
+   "verifierParams": 37485,
+   "runs": true,
+   "torchParams": 37648,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-153",
+   "verifierParams": 5429960,
+   "runs": true,
+   "torchParams": 5431050,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-154",
+   "verifierParams": 2204760,
+   "runs": true,
+   "torchParams": 2344938,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-155",
+   "verifierParams": 9053408,
+   "runs": true,
+   "torchParams": 9055080,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-156",
+   "verifierParams": 366124,
+   "runs": true,
+   "torchParams": 367396,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-157",
+   "verifierParams": 244126,
+   "runs": true,
+   "torchParams": 248091,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-158",
+   "verifierParams": 129042,
+   "runs": true,
+   "torchParams": 129847,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-159",
+   "verifierParams": 807520,
+   "runs": true,
+   "torchParams": 809207,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-160",
+   "verifierParams": 1597142,
+   "runs": true,
+   "torchParams": 1600454,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-161",
+   "verifierParams": 1305232,
+   "runs": true,
+   "torchParams": 1307690,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-162",
+   "verifierParams": 12448,
+   "runs": true,
+   "torchParams": 12586,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-163",
+   "verifierParams": 1493620,
+   "runs": true,
+   "torchParams": 1494436,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-164",
+   "verifierParams": 12218984,
+   "runs": true,
+   "torchParams": 12867803,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-165",
+   "verifierParams": 2166812,
+   "runs": true,
+   "torchParams": 2167455,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-166",
+   "verifierParams": 133529,
+   "runs": true,
+   "torchParams": 134144,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-167",
+   "verifierParams": 364748,
+   "runs": true,
+   "torchParams": 368465,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-168",
+   "verifierParams": 80496,
+   "runs": true,
+   "torchParams": 81121,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-169",
+   "verifierParams": 732424,
+   "runs": true,
+   "torchParams": 734073,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-170",
+   "verifierParams": 761911,
+   "runs": true,
+   "torchParams": 763434,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-171",
+   "verifierParams": 1173976,
+   "runs": true,
+   "torchParams": 1176146,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-172",
+   "verifierParams": 13289,
+   "runs": true,
+   "torchParams": 13421,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-173",
+   "verifierParams": 4146508,
+   "runs": true,
+   "torchParams": 4149060,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-174",
+   "verifierParams": 2476400,
+   "runs": true,
+   "torchParams": 2779124,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-175",
+   "verifierParams": 3972216,
+   "runs": true,
+   "torchParams": 3972771,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-176",
+   "verifierParams": 211836,
+   "runs": true,
+   "torchParams": 212681,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-177",
+   "verifierParams": 112030,
+   "runs": true,
+   "torchParams": 114008,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-178",
+   "verifierParams": 63758,
+   "runs": true,
+   "torchParams": 64327,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-179",
+   "verifierParams": 1632400,
+   "runs": true,
+   "torchParams": 1634896,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-180",
+   "verifierParams": 821266,
+   "runs": true,
+   "torchParams": 823014,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-181",
+   "verifierParams": 803520,
+   "runs": true,
+   "torchParams": 805548,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-182",
+   "verifierParams": 7134,
+   "runs": true,
+   "torchParams": 7262,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-183",
+   "verifierParams": 4192232,
+   "runs": true,
+   "torchParams": 4192586,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-184",
+   "verifierParams": 7141408,
+   "runs": true,
+   "torchParams": 7327200,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-185",
+   "verifierParams": 11554872,
+   "runs": true,
+   "torchParams": 11556638,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-186",
+   "verifierParams": 423609,
+   "runs": true,
+   "torchParams": 424992,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-187",
+   "verifierParams": 277397,
+   "runs": true,
+   "torchParams": 281187,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-188",
+   "verifierParams": 116715,
+   "runs": true,
+   "torchParams": 117336,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-189",
+   "verifierParams": 1864464,
+   "runs": true,
+   "torchParams": 1867095,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-190",
+   "verifierParams": 1177682,
+   "runs": true,
+   "torchParams": 1179647,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-191",
+   "verifierParams": 966088,
+   "runs": true,
+   "torchParams": 968102,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-192",
+   "verifierParams": 32061,
+   "runs": true,
+   "torchParams": 32225,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-193",
+   "verifierParams": 2113332,
+   "runs": true,
+   "torchParams": 2114343,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-194",
+   "verifierParams": 8391040,
+   "runs": true,
+   "torchParams": 9398598,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-195",
+   "verifierParams": 6135424,
+   "runs": true,
+   "torchParams": 6185008,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-196",
+   "verifierParams": 271444,
+   "runs": true,
+   "torchParams": 272429,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-197",
+   "verifierParams": 104204,
+   "runs": true,
+   "torchParams": 106281,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-198",
+   "verifierParams": 37840,
+   "runs": true,
+   "torchParams": 38193,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-199",
+   "verifierParams": 1191450,
+   "runs": true,
+   "torchParams": 1193521,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-200",
+   "verifierParams": 39213,
+   "runs": true,
+   "torchParams": 39374,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-201",
+   "verifierParams": 850890,
+   "runs": true,
+   "torchParams": 852773,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-202",
+   "verifierParams": 19362,
+   "runs": true,
+   "torchParams": 19465,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-203",
+   "verifierParams": 16324400,
+   "runs": true,
+   "torchParams": 16326006,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-204",
+   "verifierParams": 5380608,
+   "runs": true,
+   "torchParams": 5715335,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-205",
+   "verifierParams": 4607512,
+   "runs": true,
+   "torchParams": 4634857,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-206",
+   "verifierParams": 185975,
+   "runs": true,
+   "torchParams": 186858,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-207",
+   "verifierParams": 151110,
+   "runs": true,
+   "torchParams": 153342,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-208",
+   "verifierParams": 313089,
+   "runs": true,
+   "torchParams": 314518,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-209",
+   "verifierParams": 1526015,
+   "runs": true,
+   "torchParams": 1528450,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-210",
+   "verifierParams": 1780358,
+   "runs": true,
+   "torchParams": 1784268,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-211",
+   "verifierParams": 252168,
+   "runs": true,
+   "torchParams": 253922,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-212",
+   "verifierParams": 34343,
+   "runs": true,
+   "torchParams": 34479,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-213",
+   "verifierParams": 1505010,
+   "runs": true,
+   "torchParams": 1505958,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-214",
+   "verifierParams": 2087232,
+   "runs": true,
+   "torchParams": 2258283,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-215",
+   "verifierParams": 4025840,
+   "runs": true,
+   "torchParams": 4411040,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-216",
+   "verifierParams": 217396,
+   "runs": true,
+   "torchParams": 218261,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-217",
+   "verifierParams": 110147,
+   "runs": true,
+   "torchParams": 112299,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-218",
+   "verifierParams": 111740,
+   "runs": true,
+   "torchParams": 112481,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-219",
+   "verifierParams": 1330008,
+   "runs": true,
+   "torchParams": 1332217,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-220",
+   "verifierParams": 1358158,
+   "runs": true,
+   "torchParams": 1360124,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-221",
+   "verifierParams": 799876,
+   "runs": true,
+   "torchParams": 801899,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-222",
+   "verifierParams": 67275,
+   "runs": true,
+   "torchParams": 67514,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-223",
+   "verifierParams": 794256,
+   "runs": true,
+   "torchParams": 794414,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-224",
+   "verifierParams": 1104408,
+   "runs": true,
+   "torchParams": 1136275,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-225",
+   "verifierParams": 12817540,
+   "runs": true,
+   "torchParams": 12819069,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-226",
+   "verifierParams": 81396,
+   "runs": true,
+   "torchParams": 81912,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-227",
+   "verifierParams": 715133,
+   "runs": true,
+   "torchParams": 721046,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-228",
+   "verifierParams": 97740,
+   "runs": true,
+   "torchParams": 98465,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-229",
+   "verifierParams": 1704006,
+   "runs": true,
+   "torchParams": 1706519,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-230",
+   "verifierParams": 1074822,
+   "runs": true,
+   "torchParams": 1077693,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-231",
+   "verifierParams": 913448,
+   "runs": true,
+   "torchParams": 915767,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-232",
+   "verifierParams": 3349,
+   "runs": true,
+   "torchParams": 3429,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-233",
+   "verifierParams": 15405600,
+   "runs": true,
+   "torchParams": 15407293,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-234",
+   "verifierParams": 6493728,
+   "runs": true,
+   "torchParams": 7106276,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-235",
+   "verifierParams": 6063900,
+   "runs": true,
+   "torchParams": 6064640,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-236",
+   "verifierParams": 293242,
+   "runs": true,
+   "torchParams": 294481,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-237",
+   "verifierParams": 285630,
+   "runs": true,
+   "torchParams": 289117,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-238",
+   "verifierParams": 537240,
+   "runs": true,
+   "torchParams": 539017,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-239",
+   "verifierParams": 1668005,
+   "runs": true,
+   "torchParams": 1670470,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-240",
+   "verifierParams": 462594,
+   "runs": true,
+   "torchParams": 464288,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-241",
+   "verifierParams": 1224040,
+   "runs": true,
+   "torchParams": 1226763,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-242",
+   "verifierParams": 26550,
+   "runs": true,
+   "torchParams": 26711,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-243",
+   "verifierParams": 4245400,
+   "runs": true,
+   "torchParams": 4246267,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-244",
+   "verifierParams": 5955248,
+   "runs": true,
+   "torchParams": 6249951,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-245",
+   "verifierParams": 10816256,
+   "runs": true,
+   "torchParams": 11223680,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-246",
+   "verifierParams": 209610,
+   "runs": true,
+   "torchParams": 210569,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-247",
+   "verifierParams": 343879,
+   "runs": true,
+   "torchParams": 346943,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-248",
+   "verifierParams": 517225,
+   "runs": true,
+   "torchParams": 518926,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-249",
+   "verifierParams": 551025,
+   "runs": true,
+   "torchParams": 552459,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-250",
+   "verifierParams": 775170,
+   "runs": true,
+   "torchParams": 777064,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-251",
+   "verifierParams": 2105796,
+   "runs": true,
+   "torchParams": 2108699,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-252",
+   "verifierParams": 30061,
+   "runs": true,
+   "torchParams": 30218,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-253",
+   "verifierParams": 7189448,
+   "runs": true,
+   "torchParams": 7190086,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-254",
+   "verifierParams": 12384240,
+   "runs": true,
+   "torchParams": 13015476,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-255",
+   "verifierParams": 3984872,
+   "runs": true,
+   "torchParams": 4308626,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-256",
+   "verifierParams": 402537,
+   "runs": true,
+   "torchParams": 403850,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-257",
+   "verifierParams": 110931,
+   "runs": true,
+   "torchParams": 112953,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-258",
+   "verifierParams": 593615,
+   "runs": true,
+   "torchParams": 595508,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-259",
+   "verifierParams": 753660,
+   "runs": true,
+   "torchParams": 755290,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-260",
+   "verifierParams": 60780,
+   "runs": true,
+   "torchParams": 61276,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-261",
+   "verifierParams": 1904532,
+   "runs": true,
+   "torchParams": 1907360,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-262",
+   "verifierParams": 14091,
+   "runs": true,
+   "torchParams": 14255,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-263",
+   "verifierParams": 4026456,
+   "runs": true,
+   "torchParams": 4028284,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-264",
+   "verifierParams": 14569200,
+   "runs": true,
+   "torchParams": 15266434,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-265",
+   "verifierParams": 11195960,
+   "runs": true,
+   "torchParams": 11381228,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-266",
+   "verifierParams": 122813,
+   "runs": true,
+   "torchParams": 123405,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-267",
+   "verifierParams": 220370,
+   "runs": true,
+   "torchParams": 222431,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-268",
+   "verifierParams": 261950,
+   "runs": true,
+   "torchParams": 263303,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-269",
+   "verifierParams": 1628460,
+   "runs": true,
+   "torchParams": 1630983,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-270",
+   "verifierParams": 1948523,
+   "runs": true,
+   "torchParams": 1951854,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-271",
+   "verifierParams": 2867976,
+   "runs": true,
+   "torchParams": 2871399,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-272",
+   "verifierParams": 38867,
+   "runs": true,
+   "torchParams": 39073,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-273",
+   "verifierParams": 6264544,
+   "runs": true,
+   "torchParams": 6266001,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-274",
+   "verifierParams": 1322080,
+   "runs": true,
+   "torchParams": 1341701,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-275",
+   "verifierParams": 7712490,
+   "runs": true,
+   "torchParams": 7713261,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-276",
+   "verifierParams": 340922,
+   "runs": true,
+   "torchParams": 342066,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-277",
+   "verifierParams": 378304,
+   "runs": true,
+   "torchParams": 382211,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-278",
+   "verifierParams": 104481,
+   "runs": true,
+   "torchParams": 105166,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-279",
+   "verifierParams": 1975025,
+   "runs": true,
+   "torchParams": 1977731,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-280",
+   "verifierParams": 1360244,
+   "runs": true,
+   "torchParams": 1362540,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-281",
+   "verifierParams": 120366,
+   "runs": true,
+   "torchParams": 121271,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-282",
+   "verifierParams": 46446,
+   "runs": true,
+   "torchParams": 46626,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-283",
+   "verifierParams": 8581860,
+   "runs": true,
+   "torchParams": 8584107,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-284",
+   "verifierParams": 1688160,
+   "runs": true,
+   "torchParams": 1707850,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-285",
+   "verifierParams": 3090620,
+   "runs": true,
+   "torchParams": 3091755,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-286",
+   "verifierParams": 30728,
+   "runs": true,
+   "torchParams": 30916,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-287",
+   "verifierParams": 133778,
+   "runs": true,
+   "torchParams": 136190,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-288",
+   "verifierParams": 589815,
+   "runs": true,
+   "torchParams": 591652,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-289",
+   "verifierParams": 1252464,
+   "runs": true,
+   "torchParams": 1254635,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-290",
+   "verifierParams": 1161804,
+   "runs": true,
+   "torchParams": 1164331,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-291",
+   "verifierParams": 246380,
+   "runs": true,
+   "torchParams": 247403,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-292",
+   "verifierParams": 32832,
+   "runs": true,
+   "torchParams": 32990,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-293",
+   "verifierParams": 1346796,
+   "runs": true,
+   "torchParams": 1347269,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-294",
+   "verifierParams": 3435916,
+   "runs": true,
+   "torchParams": 3482752,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-295",
+   "verifierParams": 7718238,
+   "runs": true,
+   "torchParams": 7719820,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-296",
+   "verifierParams": 151745,
+   "runs": true,
+   "torchParams": 152431,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-297",
+   "verifierParams": 212930,
+   "runs": true,
+   "torchParams": 216743,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-298",
+   "verifierParams": 576200,
+   "runs": true,
+   "torchParams": 577921,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-299",
+   "verifierParams": 477470,
+   "runs": true,
+   "torchParams": 478814,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-300",
+   "verifierParams": 366152,
+   "runs": true,
+   "torchParams": 367514,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-301",
+   "verifierParams": 823040,
+   "runs": true,
+   "torchParams": 824966,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-302",
+   "verifierParams": 48654,
+   "runs": true,
+   "torchParams": 48906,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-303",
+   "verifierParams": 12064768,
+   "runs": true,
+   "torchParams": 12067859,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-304",
+   "verifierParams": 6080960,
+   "runs": true,
+   "torchParams": 6221271,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-305",
+   "verifierParams": 9081600,
+   "runs": true,
+   "torchParams": 9082672,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-306",
+   "verifierParams": 447650,
+   "runs": true,
+   "torchParams": 449071,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-307",
+   "verifierParams": 151593,
+   "runs": true,
+   "torchParams": 154055,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-308",
+   "verifierParams": 182352,
+   "runs": true,
+   "torchParams": 183281,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-309",
+   "verifierParams": 1710690,
+   "runs": true,
+   "torchParams": 1713261,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-310",
+   "verifierParams": 1378821,
+   "runs": true,
+   "torchParams": 1381277,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-311",
+   "verifierParams": 438360,
+   "runs": true,
+   "torchParams": 439702,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-312",
+   "verifierParams": 51539,
+   "runs": true,
+   "torchParams": 51776,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-313",
+   "verifierParams": 2703680,
+   "runs": true,
+   "torchParams": 2705024,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-314",
+   "verifierParams": 20541696,
+   "runs": true,
+   "torchParams": 21673741,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-315",
+   "verifierParams": 10261862,
+   "runs": true,
+   "torchParams": 10263901,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-316",
+   "verifierParams": 79016,
+   "runs": true,
+   "torchParams": 79609,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-317",
+   "verifierParams": 418823,
+   "runs": true,
+   "torchParams": 422776,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-318",
+   "verifierParams": 125251,
+   "runs": true,
+   "torchParams": 126064,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-319",
+   "verifierParams": 2046840,
+   "runs": true,
+   "torchParams": 2049617,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-320",
+   "verifierParams": 1460184,
+   "runs": true,
+   "torchParams": 1462887,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-321",
+   "verifierParams": 334620,
+   "runs": true,
+   "torchParams": 335964,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-322",
+   "verifierParams": 78287,
+   "runs": true,
+   "torchParams": 78580,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-323",
+   "verifierParams": 7466452,
+   "runs": true,
+   "torchParams": 7467648,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-324",
+   "verifierParams": 5899680,
+   "runs": true,
+   "torchParams": 7461035,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-325",
+   "verifierParams": 2802306,
+   "runs": true,
+   "torchParams": 2803215,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-326",
+   "verifierParams": 16380,
+   "runs": true,
+   "torchParams": 16515,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-327",
+   "verifierParams": 274220,
+   "runs": true,
+   "torchParams": 277075,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-328",
+   "verifierParams": 349087,
+   "runs": true,
+   "torchParams": 350532,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-329",
+   "verifierParams": 1775664,
+   "runs": true,
+   "torchParams": 1778218,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-330",
+   "verifierParams": 42464,
+   "runs": true,
+   "torchParams": 42885,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-331",
+   "verifierParams": 2212032,
+   "runs": true,
+   "torchParams": 2215124,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-332",
+   "verifierParams": 12879,
+   "runs": true,
+   "torchParams": 13033,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-333",
+   "verifierParams": 974480,
+   "runs": true,
+   "torchParams": 974872,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-334",
+   "verifierParams": 6764472,
+   "runs": true,
+   "torchParams": 7117379,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-335",
+   "verifierParams": 8445600,
+   "runs": true,
+   "torchParams": 8668372,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-336",
+   "verifierParams": 158224,
+   "runs": true,
+   "torchParams": 158934,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-337",
+   "verifierParams": 205567,
+   "runs": true,
+   "torchParams": 208384,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-338",
+   "verifierParams": 9338,
+   "runs": true,
+   "torchParams": 9571,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-339",
+   "verifierParams": 875826,
+   "runs": true,
+   "torchParams": 877612,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-340",
+   "verifierParams": 1013243,
+   "runs": true,
+   "torchParams": 1015846,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-341",
+   "verifierParams": 395922,
+   "runs": true,
+   "torchParams": 397249,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-342",
+   "verifierParams": 50259,
+   "runs": true,
+   "torchParams": 50457,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-343",
+   "verifierParams": 2211110,
+   "runs": true,
+   "torchParams": 2212040,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-344",
+   "verifierParams": 7719632,
+   "runs": true,
+   "torchParams": 8166268,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-345",
+   "verifierParams": 5470360,
+   "runs": true,
+   "torchParams": 5855583,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-346",
+   "verifierParams": 106572,
+   "runs": true,
+   "torchParams": 107078,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-347",
+   "verifierParams": 169385,
+   "runs": true,
+   "torchParams": 171181,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-348",
+   "verifierParams": 486780,
+   "runs": true,
+   "torchParams": 488489,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-349",
+   "verifierParams": 1759680,
+   "runs": true,
+   "torchParams": 1762225,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-350",
+   "verifierParams": 550113,
+   "runs": true,
+   "torchParams": 551599,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-351",
+   "verifierParams": 860800,
+   "runs": true,
+   "torchParams": 862785,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-352",
+   "verifierParams": 9768,
+   "runs": true,
+   "torchParams": 9903,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-353",
+   "verifierParams": 2898944,
+   "runs": true,
+   "torchParams": 2900198,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-354",
+   "verifierParams": 3260208,
+   "runs": true,
+   "torchParams": 3374791,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-355",
+   "verifierParams": 5983632,
+   "runs": true,
+   "torchParams": 6100859,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-356",
+   "verifierParams": 10560,
+   "runs": true,
+   "torchParams": 10733,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-357",
+   "verifierParams": 211159,
+   "runs": true,
+   "torchParams": 214945,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-358",
+   "verifierParams": 321440,
+   "runs": true,
+   "torchParams": 322753,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-359",
+   "verifierParams": 1681154,
+   "runs": true,
+   "torchParams": 1683681,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-360",
+   "verifierParams": 523188,
+   "runs": true,
+   "torchParams": 525176,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-361",
+   "verifierParams": 1760010,
+   "runs": true,
+   "torchParams": 1762673,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-362",
+   "verifierParams": 19008,
+   "runs": true,
+   "torchParams": 19159,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-363",
+   "verifierParams": 5483776,
+   "runs": true,
+   "torchParams": 5486802,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-364",
+   "verifierParams": 2316576,
+   "runs": true,
+   "torchParams": 2401053,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-365",
+   "verifierParams": 6674982,
+   "runs": true,
+   "torchParams": 6675816,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-366",
+   "verifierParams": 364455,
+   "runs": true,
+   "torchParams": 365764,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-367",
+   "verifierParams": 191870,
+   "runs": true,
+   "torchParams": 194971,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-368",
+   "verifierParams": 67319,
+   "runs": true,
+   "torchParams": 67972,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-369",
+   "verifierParams": 615696,
+   "runs": true,
+   "torchParams": 617226,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-370",
+   "verifierParams": 191176,
+   "runs": true,
+   "torchParams": 192963,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-371",
+   "verifierParams": 2532842,
+   "runs": true,
+   "torchParams": 2536025,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-372",
+   "verifierParams": 37041,
+   "runs": true,
+   "torchParams": 37237,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-373",
+   "verifierParams": 1309294,
+   "runs": true,
+   "torchParams": 1310299,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-374",
+   "verifierParams": 6051944,
+   "runs": true,
+   "torchParams": 6098732,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-375",
+   "verifierParams": 3140720,
+   "runs": true,
+   "torchParams": 3160192,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-376",
+   "verifierParams": 299269,
+   "runs": true,
+   "torchParams": 300378,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-377",
+   "verifierParams": 98168,
+   "runs": true,
+   "torchParams": 99503,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-378",
+   "verifierParams": 12825,
+   "runs": true,
+   "torchParams": 13054,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-379",
+   "verifierParams": 791098,
+   "runs": true,
+   "torchParams": 792796,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-380",
+   "verifierParams": 168214,
+   "runs": true,
+   "torchParams": 169179,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-381",
+   "verifierParams": 102080,
+   "runs": true,
+   "torchParams": 102719,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-382",
+   "verifierParams": 5698,
+   "runs": true,
+   "torchParams": 5804,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-383",
+   "verifierParams": 7506920,
+   "runs": true,
+   "torchParams": 7512056,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-384",
+   "verifierParams": 2416456,
+   "runs": true,
+   "torchParams": 2435841,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-385",
+   "verifierParams": 12147960,
+   "runs": true,
+   "torchParams": 12633071,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-386",
+   "verifierParams": 45792,
+   "runs": true,
+   "torchParams": 46232,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-387",
+   "verifierParams": 64623,
+   "runs": true,
+   "torchParams": 65948,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-388",
+   "verifierParams": 55195,
+   "runs": true,
+   "torchParams": 55728,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-389",
+   "verifierParams": 1082900,
+   "runs": true,
+   "torchParams": 1084907,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-mlp-390",
+   "verifierParams": 1998834,
+   "runs": true,
+   "torchParams": 2001838,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-ae-391",
+   "verifierParams": 1240008,
+   "runs": true,
+   "torchParams": 1242527,
+   "types": [
+    "input",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-cnn-392",
+   "verifierParams": 9279,
+   "runs": true,
+   "torchParams": 9389,
+   "types": [
+    "conv2d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-txf-393",
+   "verifierParams": 5179424,
+   "runs": true,
+   "torchParams": 5181700,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-gqa-394",
+   "verifierParams": 1765680,
+   "runs": true,
+   "torchParams": 1884778,
+   "types": [
+    "embedding",
+    "groupedQueryAttention",
+    "input",
+    "layerNorm",
+    "linear",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-fix-395",
+   "verifierParams": 4236120,
+   "runs": true,
+   "torchParams": 4236901,
+   "types": [
+    "embedding",
+    "input",
+    "linear",
+    "multiHeadAttention",
+    "output"
+   ]
+  },
+  {
+   "taskId": "gen-trim-396",
+   "verifierParams": 112850,
+   "runs": true,
+   "torchParams": 113597,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-norm-397",
+   "verifierParams": 97205,
+   "runs": true,
+   "torchParams": 98893,
+   "types": [
+    "batchNorm1d",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-tower-398",
+   "verifierParams": 702800,
+   "runs": true,
+   "torchParams": 704809,
+   "types": [
+    "concatenate",
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  },
+  {
+   "taskId": "gen-grow-399",
+   "verifierParams": 605364,
+   "runs": true,
+   "torchParams": 606846,
+   "types": [
+    "input",
+    "linear",
+    "output",
+    "relu"
+   ]
+  }
+ ]
+}

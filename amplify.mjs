@@ -37,6 +37,43 @@ const TURNS = Math.max(2, parseInt(args.turns ?? '3', 10) || 3);
 const GENERATE = args.curated ? 0 : Math.max(0, parseInt(args.generate ?? '30', 10) || 30);
 const SEED = parseInt(args.seed ?? '7', 10) || 7;
 const OUT = process.env.AMPLIFY_OUT;
+// The equal-budget control a reviewer (ICLR 2027, 3CtX) asked for. Same model,
+// same tasks, same number of calls; only what comes back between turns differs.
+//   verifier     the failure list (the study's arm)
+//   failed-only  "it did not pass", nothing about why; stops on a pass like
+//                the verifier arm, so it still gets one bit from the grader
+//   blind        no signal at all: every turn asks the model to check its own
+//                design, all TURNS are spent, and only the last graph is graded
+const FEEDBACK = args.feedback ?? 'verifier';
+if (!['verifier', 'failed-only', 'blind'].includes(FEEDBACK)) {
+  console.error(`--feedback must be verifier, failed-only or blind (got ${FEEDBACK})`); process.exit(2);
+}
+
+function followUp(task, model, grade) {
+  const head = `SPEC:\n${task.spec}\n\nCURRENT MODEL:\n${serializeModel(model)}\n\n`;
+  if (FEEDBACK === 'verifier') {
+    return head + `Your previous edits did not pass. Remaining issues:\n${grade.failures.map(f => `- ${f}`).join('\n')}\n\n`
+      + `Return only the additional or corrected actions that resolve these issues.`;
+  }
+  if (FEEDBACK === 'failed-only') {
+    return head + `Your previous edits did not pass. Check the model against the spec, find what is wrong, `
+      + `and return only the additional or corrected actions that fix it.`;
+  }
+  return head + `Check the current model against the spec. If anything is wrong or missing, return only the `
+    + `additional or corrected actions that fix it. If it already satisfies the spec, return {"actions": []}.`;
+}
+
+/** A dropped connection is not a failed design: retry it up to three times
+ *  with backoff (the same policy reward_anchor.mjs uses) before the task is
+ *  counted as an error. */
+async function callWithRetry(call, system, user) {
+  let lastErr;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try { return await call(system, user); }
+    catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 2000 * 2 ** attempt)); }
+  }
+  throw lastErr;
+}
 
 /** One episode: turn 1 is the single-shot measurement; later turns feed the
  *  verifier's failures back and accumulate edits on the mutated graph. */
@@ -52,19 +89,19 @@ async function episode(call, task, start) {
   for (let turn = 0; turn < TURNS; turn++) {
     const user = turn === 0
       ? `SPEC:\n${task.spec}\n\nCURRENT MODEL:\n${serializeModel(model)}\n\nReturn the actions that fulfil the spec.`
-      : `SPEC:\n${task.spec}\n\nCURRENT MODEL:\n${serializeModel(model)}\n\n`
-        + `Your previous edits did not pass. Remaining issues:\n${grade.failures.map(f => `- ${f}`).join('\n')}\n\n`
-        + `Return only the additional or corrected actions that resolve these issues.`;
-    const reply = await call(SYSTEM_PROMPT, user);
+      : followUp(task, model, grade);
+    const reply = await callWithRetry(call, SYSTEM_PROMPT, user);
     tokens += reply.tokens;
     const actions = parseActions(reply.text);
     model = applyActions(model, actions).model;
-    actionCount = actions.length; // per-turn: the repair loop's surgical budget applies to THIS correction, not the sum across turns (feedback must be able to recover action-constrained edit tasks)
+    // A blind turn that returns nothing keeps the previous turn's action
+    // count, so "no further change" cannot fail the surgical-budget check.
+    if (!(FEEDBACK === 'blind' && turn > 0 && actions.length === 0)) actionCount = actions.length; // per-turn: the repair loop's surgical budget applies to THIS correction, not the sum across turns (feedback must be able to recover action-constrained edit tasks)
     usedTypes.push(...actions.map(a => a?.type).filter(Boolean));
     grade = gradeTask(task, model, actionCount, usedTypes);
     turnsUsed = turn + 1;
     if (turn === 0) passAtTurn1 = grade.pass;
-    if (grade.pass) break;
+    if (grade.pass && FEEDBACK !== 'blind') break;
   }
   // Keep the graph behind a surviving failure. A blocker that ends an episode
   // is a claim about the model's output, and a reader is entitled to inspect
@@ -139,7 +176,7 @@ async function run() {
   if (OUT) {
     fs.writeFileSync(path.resolve(OUT), JSON.stringify({
       split: GENERATE > 0 ? { kind: 'generated', count: GENERATE, seed: SEED } : { kind: 'curated', count: cases.length },
-      turns: TURNS,
+      turns: TURNS, feedback: FEEDBACK,
       generatedAt: new Date().toISOString(),
       results, rows,
     }, null, 2));

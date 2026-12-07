@@ -154,11 +154,15 @@ class GraphModel(nn.Module):
             # error depending on the sequence its connections happen to be
             # emitted in. Refusing here keeps "it ran" a statement about the
             # graph rather than about the ordering.
-            widths = {s.shape[-1] for s in srcs}
+            # Compare every non-batch axis. Comparing only the last one checked
+            # the spatial width of an NCHW map and let two parents with
+            # different channel counts through, so the builder kept srcs[0]
+            # and "ran" a graph whose edge it had dropped (results/fuzz: 14).
+            widths = {tuple(s.shape[1:]) for s in srcs}
             if len(widths) > 1:
                 raise RuntimeError(
-                    f"node {c['name']} merges parents of differing widths "
-                    f"({', '.join(str(w) for w in sorted(widths))}); graph is under-determined")
+                    f"node {c['name']} merges parents of differing shapes "
+                    f"({', '.join(str(list(w)) for w in sorted(widths))}); graph is under-determined")
             x = srcs[0]
             if t == "output":
                 vals[cid] = x
